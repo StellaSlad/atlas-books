@@ -17,11 +17,14 @@ have to guess, and make it structurally hard for it to guess anyway.
 
 ## The working files
 
-| File | Who writes it | Purpose |
+| File | Status | Purpose |
 | --- | --- | --- |
-| `../work/canon-ledger.md` | Agent, in Stage 1 | Every sourced fact the site is allowed to state |
-| `../work/uncertain-facts.md` | Agent, in Stage 1 | Queue of claims the owner must verify against Books 1–2 |
-| `../work/BUILD-REPORT.md` | Agent, in Stage 4 | What got built, what didn't, what needs a human |
+| `../work/canon-ledger.md` | **Complete** — 28 entries, 2026-09-20 | Every sourced fact the site is allowed to state |
+| `../work/uncertain-facts.md` | **Owner pass 1 done** — 13 open, none blocking | Claims awaiting verification against Books 1–2 |
+| `../work/BUILD-REPORT.md` | Not yet written (Stage 4) | What got built, what didn't, what needs a human |
+
+Both work files are existing artifacts, not templates. Append to them; do not
+regenerate them.
 
 ## Why it's shaped this way
 
@@ -52,3 +55,21 @@ Three mechanisms do the work:
 None of this makes the output automatically publishable. It makes the output
 *auditable* — the owner can check every claim against a source in minutes rather
 than re-reading two novels.
+
+## Did it work?
+
+Stage 1 ran on 2026-09-20. Three things it caught that would otherwise have
+shipped:
+
+- **A source stated a main character's ability backwards.** SuperSummary called
+  Tristan Caine an illusionist; he sees *through* illusions. Fluent, confident,
+  wrong — and caught only by cross-checking against a trade review.
+- **The planning doc misattributed a source.** Its Locus review is credited to
+  Gary K. Wolfe; the byline is Adrienne Martini. The URL slug says Wolfe, which is
+  how the error propagated.
+- **The adaptation page was unpublishable.** Every source for it dated from
+  2021–2022. A page announcing an in-development Amazon series in 2026 would have
+  looked authoritative and been wrong.
+
+The cost is a long queue of things the site cannot yet say. That is the trade the
+design makes deliberately.

@@ -68,21 +68,27 @@ Real names, placeholder art. See `05-legal-and-placeholders.md`.
 | Slug | Content |
 | --- | --- |
 | `/characters` | Index with placeholder art tiles and one-line framings |
-| `/characters/[name]` | One page per confirmed roster member |
+| `/characters/[name]` | One page each for the six, per the ledger |
+
+**The roster is settled** — verified 2026-09-20 and logged as `c-006`–`c-011`.
+Take the names and specialties from the ledger verbatim. Do not re-derive them,
+and do not "correct" a spelling that looks unusual.
 
 **Constraints, tighter than for other pages:**
 
-- Verify the roster and every spelling before building these. Do not assume.
 - Include only what the ledger supports. A short page is fine; an invented page
   is not.
+- One ability claim in the ledger is **embargoed** as a major later-book spoiler.
+  It does not appear on these pages at all.
 - Do not include an ages/birthplaces stat block. That is wiki ground, it is the
   worst-sourced material available, and it is the single highest hallucination
   risk on the site. Cede it, as the positioning says.
 - Lead with framing and interpretation — what the character is *for* in the
   story — rather than a data dump. That is the differentiator and it is also the
   part you can actually source.
-- If the roster cannot be verified, build `/characters` as a stub and route the
-  whole section to the uncertain-facts queue.
+- Two open queue items touch this section (`uf-003` on which form of Nico's name
+  to use site-wide, `uf-004` on Reina Mori's detail). Neither blocks the pages;
+  both are noted so you don't silently resolve them by writing something.
 
 ### News
 

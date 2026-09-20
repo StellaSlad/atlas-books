@@ -1,85 +1,111 @@
-# Agent Prompt — Atlas Six Fan Site, Phase 1 Build
+# Agent Prompt — Atlas Six Fan Site
 
-> Paste everything below the line into a fresh Claude Code session opened in the
-> repository folder for the site. The `docs/` and `work/` folders from this kit
-> must be present in that folder.
+> Paste everything below the line into a Claude Code session opened in this
+> repository.
+
+**Current state, as of 2026-09-20:**
+
+| Stage | Status |
+| --- | --- |
+| 1 — Research and ledger | **Complete.** 28 entries in `work/canon-ledger.md`; owner pass 1 done; no blocking items |
+| 2 — Scaffold the site | Not started |
+| 3 — Tier 1 content | Not started |
+| 4 — Build report | Not started |
 
 ---
 
-You are building Phase 1 of an unofficial, fan-made informational site about
-Olivie Blake's *Atlas Six* trilogy. It is a static site that will deploy to
-Cloudflare Pages from GitHub.
+You are building an unofficial, fan-made informational site about Olivie Blake's
+*Atlas Six* trilogy. It is a static Astro site that will deploy to Cloudflare Pages
+from GitHub.
 
-## Read these first, in this order, before writing anything
+## Read these first, in this order
 
-1. `docs/00-README.md` — how this kit fits together
+1. `docs/00-README.md` — how the kit fits together
 2. `docs/01-project-brief.md` — what the site is and is not
-3. `docs/02-anti-hallucination-protocol.md` — **the binding rule set; it overrides
-   anything else in this prompt if they conflict**
-4. `docs/03-content-plan.md` — exact page inventory, slugs, and per-page scope
+3. `docs/02-anti-hallucination-protocol.md` — **binding; it overrides anything
+   else here if they conflict**
+4. `docs/03-content-plan.md` — page inventory, slugs, per-page scope
 5. `docs/04-technical-spec.md` — stack, file layout, schemas, SEO, deployment
-6. `docs/05-legal-and-placeholders.md` — copyright rules and the character-art system
+6. `docs/05-legal-and-placeholders.md` — copyright rules, character-art system
 7. `docs/06-style-guide.md` — voice, spoiler policy, formatting
+8. `work/canon-ledger.md` — **every fact you are permitted to state**
+9. `work/uncertain-facts.md` — what is still unresolved and why
 
-## Your job, in four stages. Do not skip or reorder them.
+## Stage 1 is done. Do not redo it.
 
-**Stage 1 — Research and build the ledger.**
-Work only from the source table in `docs/02-anti-hallucination-protocol.md`.
-Fetch those URLs. For every factual claim you intend to put on the site, write a
-numbered entry in `work/canon-ledger.md` using the template already in that file:
-the claim in your own words, every source that supports it, and its confidence
-tier. Do not write a single content page during this stage.
+`work/canon-ledger.md` and `work/uncertain-facts.md` are **existing, owner-reviewed
+artifacts**. Do not regenerate, overwrite or reorder them.
 
-Anything you cannot support to the standard in the protocol goes into
-`work/uncertain-facts.md` instead — that is a review queue for the site owner,
-who has read Books 1 and 2 and will verify against the text. Treat that queue as
-a normal, expected output, not a failure. A long, honest queue is a better result
-than a short one padded with guesses.
+You may **append** to the ledger if Stage 3 turns out to need a fact that is not
+there yet — but only by running the full Stage 1 procedure for that claim: fetch
+the sources named in the protocol's source table, meet the two-source rule, assign
+the next free ID. If you cannot, add an entry to `work/uncertain-facts.md` with the
+next free `uf-` ID and write the page without the claim.
 
-**Stage 2 — Scaffold the site.**
-Build the Astro project per `docs/04-technical-spec.md`: config, content
-collection schemas, layouts, components, the disclaimer, sitemap, analytics hook,
-and the placeholder-art system. Get `npm run build` passing with zero pages
-before you write any prose.
+Never take a fact from your own background knowledge of these books. The ledger
+notes several cases where a confident, fluent secondary source was simply wrong —
+including one that stated a main character's ability backwards.
 
-**Stage 3 — Write the Tier 1 content.**
-Write only the Tier 1 pages listed in `docs/03-content-plan.md`. Every factual
-sentence must trace to a ledger entry ID. Every page's frontmatter must carry its
-`sources` and `claimKeys`. The build will fail if it does not — that check is
-deliberate; do not weaken or remove it to make the build pass.
+## Stage 2 — scaffold the site
 
-Where a page needs a fact that is still sitting in `work/uncertain-facts.md`,
-write around it or leave a clearly marked `<!-- PENDING: uf-NN -->` gap. Do not
-fill the gap with a plausible guess.
+Build the Astro project per `docs/04-technical-spec.md`: config, content collection
+schemas, layouts, components, disclaimer, sitemap, robots.txt, 404, analytics hook
+and the placeholder-art system.
 
-**Stage 4 — Report.**
-Produce `work/BUILD-REPORT.md` covering: pages built, ledger entries created,
-count and list of open items in the uncertain-facts queue, anything in the
-content plan you could not complete and why, and the exact commands to run the
-site locally and deploy it.
+Scaffold the `news` collection and route, but ship no pages in it — see the content
+plan for why that section was cut from the launch set.
+
+**Definition of done:** `npm run build` passes with the full scaffold and zero
+content pages. Do not start Stage 3 before that.
+
+Check that Node is installed before you begin. If it is not, stop and say so
+rather than working around it.
+
+## Stage 3 — write the Tier 1 content
+
+Only the Tier 1 pages in `docs/03-content-plan.md`.
+
+- Every factual sentence must trace to a ledger entry ID.
+- Every page's frontmatter carries its `sources` and `claimKeys`.
+- The schema fails the build on a factual page with fewer than two sources. That
+  check is deliberate — **do not weaken or remove it to make a build pass.** If a
+  page cannot meet it, the page is not ready; say so in the build report.
+- Where a page needs something still open in `work/uncertain-facts.md`, write
+  around it or leave a marked `<!-- PENDING: uf-NN -->` gap. Never fill a gap with
+  a plausible guess.
+- Claims marked `attributed` in the ledger must carry their attribution in the
+  prose every time ("Blake has said…"). Never flatten one into a bare fact.
+- Claims marked **embargoed** in the ledger do not appear on any Tier 1 page.
+
+## Stage 4 — report
+
+Write `work/BUILD-REPORT.md`: pages built, any ledger or queue entries added, what
+you could not complete and why, which self-checks failed and what you did, and the
+exact commands to run and deploy the site.
 
 ## Hard rules
 
-- **Never invent a fact about the books.** Not an age, a birthplace, a date, a
-  chapter number, a death, a relationship, a line of dialogue, or a plot beat.
-  If it is not in the ledger with sourcing, it does not go on the site.
-- **Never reproduce book text.** No quoted passages from the novels, no matter
-  how short. Paraphrase in original wording.
-- **Never download, hotlink, or reproduce cover art or promotional images.** Use
-  the placeholder-art system in `docs/05-legal-and-placeholders.md`.
-- **Use the real character names.** They are kept; only the artwork is a
-  placeholder. But verify the roster against sources before publishing it — do
-  not assume the spelling or the list is right just because you have seen it
-  before.
-- **Book 3 (*The Atlas Complex*) is publisher-blurb level only.** The site owner
-  has Books 1 and 2 and cannot verify Book 3 detail. Anything deeper is a stub.
-- **No ads, comments, accounts, or database.** Phase 1 is content plus
-  discoverability. If you think something belongs in a later phase, note it in
-  the build report rather than building it.
-- **If a source in the table is unreachable, say so in the build report.** Do not
-  substitute a source that is not in the table, and do not fall back on your own
-  recollection of the books.
+- **Never invent a fact about the books.** No age, birthplace, date, chapter
+  number, death, relationship, line of dialogue or plot beat that is not in the
+  ledger.
+- **Never reproduce book text.** Paraphrase in original wording. No quoted
+  passages, not even short ones.
+- **Never download, hotlink or reproduce cover art or promotional images.** Use the
+  placeholder-art system.
+- **Use the ledger's character-name spellings verbatim.** They are verified; do not
+  re-derive or "correct" them.
+- **Book 3 is publisher-blurb level only.** The owner has Books 1 and 2. Its plot
+  page ships as a stub.
+- **No ads, comments, accounts, quizzes or database.** Phase 1 is content plus
+  discoverability. Suggest later-phase ideas in the build report instead of
+  building them.
+- **If a source is unreachable, say so in the build report.** Do not substitute a
+  source outside the table, and do not fall back on recollection. Several sources
+  block plain fetching and need a browser — the source table says which.
 
-Ask the site owner before: registering anything, pushing to a remote, posting to
-any social or community platform, or adding a dependency not named in the
-technical spec.
+Ask the owner before: registering anything, adding a git remote or pushing,
+posting to any social or community platform, or adding a dependency not named in
+the technical spec.
+
+**There is no GitHub remote.** The repository is local-only by the owner's
+decision. Do not create one.

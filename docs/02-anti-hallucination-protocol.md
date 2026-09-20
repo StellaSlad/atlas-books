@@ -27,9 +27,9 @@ document exists to prevent.
 | [Wikipedia: The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) / [Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) | Publication history, reception, adaptation status | Book 1 mainly | `high` for facts, thin on plot |
 | [Publishers Weekly](https://publishersweekly.com/9781250854513) / [Locus](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake) | Professional reviews with plot description | Book 1 | `high` — editorially reviewed. **The Locus review is by Adrienne Martini** (11 May 2022, April 2022 issue) despite the URL slug naming Gary K. Wolfe. Cite Martini. Blocks the plain fetcher with HTTP 403; retrieve it in a browser |
 | [Olivie Blake interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) | Author commentary on characters, symbolism, intent | Books 1–2 | `high` — author's own words. **Evidence of intent, not of plot fact** |
-| [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) | Chapter summaries, character analysis, themes | All 3 | `medium-high` — commercial, partly paywalled; labels the book YA, which conflicts with the publisher's "adult" framing. Do not repeat the YA classification |
-| [Atlas Six Fandom Wiki](https://the-atlas-six.fandom.com/wiki/The_Atlas_Six_Wiki) | Character bios, abilities, ages, medeian types, Society lore | All 3 | `medium` — deepest character detail available, but fan-written, ~29 pages, many TBA, known typos. **Use as a lead to verify elsewhere, never as a citation on its own** |
-| [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) | Full plot recap | Book 1 | `medium` — purpose-built recap blog, single author |
+| [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) | Chapter summaries, character analysis, themes | All 3 | `medium` — **downgraded 2026-09-20 from medium-high.** Commercial and mostly paywalled (only the overview and plot summary are free). Labels the book YA, which conflicts with the publisher's adult framing — do not repeat that. **It also stated a main character's ability backwards** (`c-011`), the only source in this set to do so. Never cite it alone on character detail. Blocks the plain fetcher with HTTP 429; retrieve in a browser |
+| [Atlas Six Fandom Wiki](https://the-atlas-six.fandom.com/wiki/Category:Characters) | Character bios, abilities, ages, medeian types, Society lore | All 3 | `medium` — deepest character detail available, but fan-written and uneven, with visible TBA sections. As of 2026-09-20 it carries 17 character articles; the planning doc's "29 pages" figure covers the whole wiki and has not been verified here. **Use as a lead to verify elsewhere, never as a citation on its own.** Blocks the plain fetcher with HTTP 402; retrieve in a browser |
+| [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) | Full plot recap | Book 1 | `medium` — purpose-built recap blog, single author. Accurate where checked, but **its scope labelling is not trustworthy**: its Book 1 recap leaks a later-book reveal (`uf-002`). Check whether a detail actually belongs to the book the page claims to cover |
 | [Storiluna](https://storiluna.com/books/2a3b26c6-4df1-47a7-8f79-ba478ec44545) | Granular plot beats | Book 1 | `medium-low` — unclear provenance, possibly AI-generated |
 | ursummary, booklovingnut, newbookrecommendation | Summaries, character arcs | Book 1 | `low` — SEO content farms. **Do not count toward the two-source minimum** |
 | Goodreads | Reader sentiment, popular theories | All 3 | `low` as a fact source. Usable only to describe *what readers say*, never as a fact about the text |
@@ -124,16 +124,41 @@ genre, regardless of how confident you feel:
 If a page seems to need one of these, it goes to the uncertain queue, or the page
 gets written without it.
 
-## The character roster is not exempt
+## The character roster — verified 2026-09-20
 
-You may believe you already know the six names and their spellings. Verify the
-roster against the publisher and Wikipedia sources before publishing it anyway,
-and log each name as its own ledger entry.
+**Settled.** The six are logged individually as `c-006`–`c-011`, sourced to
+Publishers Weekly and corroborated elsewhere. Use the ledger spellings verbatim
+and do not re-derive them.
 
-The Fandom wiki contains at least one known character-name typo, which is a
-useful demonstration of why a name that "looks right" in several places is not
-therefore verified. Spelling errors in character names are among the most visible
-possible mistakes to the actual fandom.
+Two things that run is worth remembering:
+
+- **Wikipedia does not list the six characters at all.** The obvious reference
+  source was useless here, and the roster came from a trade review. Assume nothing
+  about which source covers what until you have fetched it.
+- **The one source that named an ability got it backwards.** SuperSummary called
+  Tristan Caine an illusionist; he sees *through* illusions. A confident,
+  well-written secondary source stated the opposite of the truth, and only
+  cross-checking caught it.
+
+The planning doc cites a "Tristan Cane" typo on the Fandom wiki as evidence of its
+unreliability. On the character category page the spelling is correct as of
+2026-09-20 — the typo may have been fixed or may sit elsewhere. Do not repeat the
+typo claim as current fact; the general caution stands on its own.
+
+## What owner verification does and does not settle
+
+The site owner has read Books 1 and 2. Their answer about **what happens in those
+books** is `definitive` and outranks every other source.
+
+That authority does not extend past the text. On publishing industry news,
+adaptation status, sales figures or awards, the owner is not a primary source, and
+their recollection needs a citation like anything else. This is not pedantry: it
+came up immediately in Stage 1, when the owner correctly reported that Amazon had
+dropped the adaptation and no source for it could be found. The page was cut
+rather than published on private knowledge.
+
+When owner input resolves a queue item, record the verdict, the date, and promote
+the claim in the ledger with `owner-verified` in the confidence field.
 
 ## Book 3 restriction
 
