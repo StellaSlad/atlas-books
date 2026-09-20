@@ -96,9 +96,14 @@ Six people in a house with a library. If what you want from dark academia is
 seminar rooms and the rhythm of terms, that is an aesthetic attachment the book
 will not feed.
 
-**It is not atmospheric in the cosy sense.** Publishers Weekly noted that it
-runs on cerebral and emotional beats rather than action, and Blake has described
-the books as essentially psychological thrillers. Both point at the same thing:
+**It is not atmospheric in the cosy sense.** Publishers Weekly noted that it runs
+on cerebral and emotional beats rather than action.
+
+> These are essentially psychological thrillers.
+>
+> Olivie Blake, paraphrased — In Between Drafts, 2022
+
+Both point at the same thing:
 the mood is close and argumentative rather than moody and autumnal. Locus's
 reviewer called it compulsively readable; that is a compliment about drama, not
 about ambience.

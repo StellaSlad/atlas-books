@@ -1,0 +1,76 @@
+---
+import Sigil from './Sigil.astro';
+
+interface Props {
+  data: any;
+  /** Section eyebrow: "Analysis", "Guides", ... */
+  section: string;
+}
+
+const { data, section } = Astro.props;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<header class="masthead">
+  <p class="masthead__eyebrow">
+    <Sigil size={13} />
+    <span>{section}</span>
+    {data.isInterpretation && <span class="masthead__tag">Interpretation</span>}
+  </p>
+
+  <h1>{data.title}</h1>
+
+  <p class="masthead__standfirst">{data.description}</p>
+
+  <p class="masthead__meta">
+    {fmt(data.pubDate)}
+    {data.updatedDate && <> &middot; updated {fmt(data.updatedDate)}</>}
+    {data.draftStatus === 'needs-review' && <> &middot; awaiting review</>}
+  </p>
+</header>
+
+<style>
+  .masthead {
+    margin-block-end: 2.5rem;
+  }
+
+  .masthead__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-block-end: 0.9rem;
+    font-family: var(--font-display-stack);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .masthead__tag {
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  /* The ornamental rule from global.css hangs off h1; it is the divider between
+     the title and the standfirst, so nothing else is needed here. */
+  .masthead__standfirst {
+    margin-block: 1.1rem 0.9rem;
+    font-size: 1.16rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .masthead__meta {
+    margin: 0;
+    font-size: 0.8rem;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+</style>

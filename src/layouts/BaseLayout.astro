@@ -4,6 +4,7 @@ import '../styles/global.css';
 import { SITE, NAV } from '../config';
 import Disclaimer from '../components/Disclaimer.astro';
 import Sigil from '../components/Sigil.astro';
+import ReadingLevel from '../components/ReadingLevel.astro';
 
 interface Props {
   title: string;
@@ -27,6 +28,22 @@ const analyticsToken = import.meta.env.PUBLIC_ANALYTICS_TOKEN;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+
+    {/* Applies the reader's stored spoiler preference BEFORE first paint, so
+        someone who has already said they finished book two never sees a flash
+        of gated content. Must stay inline and stay here, above the stylesheet. */}
+    <script is:inline>
+      (function () {
+        var e = document.documentElement;
+        e.classList.add('js');
+        try {
+          var v = localStorage.getItem('asn:read-level');
+          if (v) e.setAttribute('data-read-level', v);
+        } catch (err) {
+          /* blocked storage: everything simply stays gated, which is the safe way to fail */
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -99,6 +116,21 @@ const analyticsToken = import.meta.env.PUBLIC_ANALYTICS_TOKEN;
         <a href="/sources/">How we source</a>
       </p>
     </footer>
+    <script is:inline>
+      /* Reveals an inline ||spoiler|| on click or keyboard activation. */
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-spoiler]');
+        if (t) t.classList.add('is-revealed');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var t = document.activeElement;
+        if (t && t.hasAttribute && t.hasAttribute('data-spoiler')) {
+          e.preventDefault();
+          t.classList.add('is-revealed');
+        }
+      });
+    </script>
   </body>
 </html>
 

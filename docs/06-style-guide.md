@@ -37,9 +37,22 @@ forces you to notice when you are asserting something you cannot source.
 Every page declares `spoilerLevel` in frontmatter and renders a banner from it.
 
 - `none` — safe for someone who has not started. Newcomer guide, reading order,
-  most comparison pieces.
-- `book1` / `book2` — banner names the book above the fold, before any content.
+  most comparison pieces. Renders a "safe for new readers" note.
+- `book1` / `book2` — **the page ships gated**: content blurred until the reader
+  reveals it or their stored reading level covers it. Set this honestly; it is
+  now a real barrier rather than a label.
 - `book3` — avoid entirely in this build. The owner cannot verify Book 3.
+
+**Prefer an inline spoiler to gating a whole page.** If one paragraph is the only
+dangerous thing, wrap it in `||double pipes||` and leave the page at the level its
+*rest* deserves. Gating a page that is 90% safe costs you readers who would have
+been fine.
+
+**Author material goes in a display aside** — a Markdown blockquote, with an
+attribution line as a second paragraph. These render without quotation marks on
+purpose: the text is paraphrase, not Blake's exact words, and dressing a
+paraphrase as a quote would be a small lie in a very visible position. Always
+write the attribution as "paraphrased".
 
 Never put a spoiler in a page title, meta description, OG description, or the
 first paragraph above the banner. Search snippets are read by people who have not

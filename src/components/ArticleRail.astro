@@ -1,0 +1,161 @@
+---
+/**
+ * The margin rail — the critical-edition apparatus.
+ *
+ * On wide screens this sits in the left margin and stays put while you read:
+ * where you are in the piece, what it spoils, and what it rests on. It is the
+ * part that makes the site look like an annotated edition rather than a blog,
+ * which is the whole idea behind the name.
+ *
+ * Below 68rem it collapses to an ordinary "In this piece" block above the text,
+ * so nothing is lost on a phone.
+ */
+import { SPOILER_COPY } from '../config';
+
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  data: any;
+}
+
+const { headings, data } = Astro.props;
+
+const sections = headings.filter((h) => h.depth === 2);
+const spoiler = SPOILER_COPY[data.spoilerLevel as keyof typeof SPOILER_COPY];
+const strong = data.sources.filter(
+  (s: any) => s.tier === 'definitive' || s.tier === 'high',
+).length;
+---
+
+<aside class="rail" aria-label="About this piece">
+  {
+    sections.length > 1 && (
+      <nav class="rail__nav" aria-label="Sections">
+        <p class="rail__heading">In this piece</p>
+        <ol>
+          {sections.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+
+  <dl class="rail__facts">
+    <dt>Spoilers</dt>
+    <dd>{spoiler.label}</dd>
+
+    <dt>Sources</dt>
+    <dd>
+      <a href="#sources">{data.sources.length}</a>
+      {strong > 0 && <span class="rail__sub">{strong} high&nbsp;tier</span>}
+    </dd>
+
+    {
+      data.pendingItems && data.pendingItems.length > 0 && (
+        <>
+          <dt>Unverified</dt>
+          <dd class="rail__pending">{data.pendingItems.length} being checked</dd>
+        </>
+      )
+    }
+  </dl>
+</aside>
+
+<style>
+  .rail {
+    margin-block-end: 2.5rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .rail__heading {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display-stack);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .rail__nav ol {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: rail;
+  }
+  .rail__nav li {
+    counter-increment: rail;
+    margin-block-end: 0.4rem;
+    padding-inline-start: 1.5rem;
+    text-indent: -1.5rem;
+  }
+  .rail__nav li::before {
+    content: counter(rail) '.';
+    display: inline-block;
+    width: 1.5rem;
+    text-indent: 0;
+    color: var(--ink-soft);
+    font-variant-numeric: oldstyle-num;
+  }
+  .rail__nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .rail__nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .rail__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    padding-block-start: 0.9rem;
+    border-block-start: 1px solid var(--rule);
+  }
+  .rail__facts dt {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+  .rail__facts dd {
+    margin: 0;
+  }
+  .rail__sub {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+  }
+  .rail__pending {
+    color: var(--warn);
+  }
+
+  @media (min-width: 68rem) {
+    .rail {
+      position: sticky;
+      top: 2rem;
+      margin-block-end: 0;
+      /* A hairline separating apparatus from text, as in a printed edition. */
+      padding-inline-end: 1.5rem;
+      border-inline-end: 1px solid var(--rule);
+      text-align: end;
+    }
+    .rail__nav li {
+      padding-inline-start: 0;
+      text-indent: 0;
+    }
+    .rail__nav li::before {
+      display: none;
+    }
+    .rail__facts {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+    .rail__facts dt {
+      margin-block-start: 0.55rem;
+    }
+  }
+</style>

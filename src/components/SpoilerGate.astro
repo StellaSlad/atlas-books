@@ -1,0 +1,223 @@
+---
+/**
+ * Page-level spoiler gate.
+ *
+ * The old spoiler banner only *announced* a risk -- scroll past it and you have
+ * read the thing you were being warned about. This blocks it instead.
+ *
+ * Content is blurred and made unselectable, never removed. That is a deliberate
+ * SEO decision: blurred text is still rendered and in the DOM, so it indexes
+ * fully. `display: none` would risk being discounted.
+ *
+ * Reveal works three ways, in order of preference:
+ *   - the reader's stored reading level already covers this page (CSS, no click)
+ *   - they press Reveal (a checkbox; works with JavaScript disabled)
+ *   - they have set their level to "finished"
+ */
+import { SPOILER_COPY } from '../config';
+
+interface Props {
+  level: keyof typeof SPOILER_COPY;
+  id: string;
+}
+
+const { level, id } = Astro.props;
+
+const LEVEL_NUM = { none: 0, book1: 1, book2: 2, book3: 3 } as const;
+const n = LEVEL_NUM[level];
+const copy = SPOILER_COPY[level];
+const gateId = `gate-${id}`;
+---
+
+{
+  n === 0 ? (
+    <aside class="spoiler" data-tone="safe" role="note">
+      <strong class="spoiler__label">{copy.label}</strong>
+      <span class="spoiler__body">{copy.body}</span>
+    </aside>
+  ) : (
+    <div class="gate" data-level={n}>
+      <input type="checkbox" id={gateId} class="gate__toggle" />
+
+      <aside class="gate__notice" role="note">
+        <strong class="gate__label">{copy.label}</strong>
+        <span class="gate__body">{copy.body}</span>
+        <label class="gate__button" for={gateId}>Reveal this page</label>
+        <span class="gate__tip">
+          Or set how far you&rsquo;ve read at the foot of any page, and pages like
+          this will open on their own.
+        </span>
+      </aside>
+
+      <div class="gate__content">
+        <slot />
+      </div>
+    </div>
+  )
+}
+
+{n === 0 && <slot />}
+
+<style>
+  /* --- safe pages ------------------------------------------------------- */
+  .spoiler {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-block-end: 2rem;
+    padding: 0.85rem 1rem;
+    border-inline-start: 3px solid var(--safe);
+    background: var(--safe-bg);
+    font-size: 0.9rem;
+  }
+  .spoiler__label {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.05em;
+  }
+  .spoiler__body {
+    color: var(--ink-soft);
+  }
+
+  /* --- gated pages ------------------------------------------------------ */
+  .gate {
+    position: relative;
+  }
+  .gate__toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gate__notice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-block-end: 2rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--warn);
+    border-inline-start-width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--warn-bg);
+    font-size: 0.92rem;
+  }
+  .gate__label {
+    font-family: var(--font-display-stack);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--warn);
+  }
+  .gate__body {
+    color: var(--ink-soft);
+  }
+  .gate__tip {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .gate__button {
+    margin-block-start: 0.15rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--warn);
+    border-radius: 2px;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--warn);
+    cursor: pointer;
+  }
+  .gate__button:hover {
+    background: var(--warn);
+    color: var(--bg);
+  }
+  .gate__toggle:focus-visible + .gate__notice .gate__button {
+    outline: 2px solid var(--warn);
+    outline-offset: 2px;
+  }
+
+  .gate__content {
+    filter: blur(6px);
+    opacity: 0.55;
+    user-select: none;
+    pointer-events: none;
+    transition: filter 260ms ease, opacity 260ms ease;
+  }
+
+  /* Revealed by the button. */
+  .gate__toggle:checked ~ .gate__content {
+    filter: none;
+    opacity: 1;
+    user-select: auto;
+    pointer-events: auto;
+  }
+  .gate__toggle:checked ~ .gate__notice .gate__button,
+  .gate__toggle:checked ~ .gate__notice .gate__tip {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gate__content {
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Revealed by the reader's stored progress, before paint, with no click.
+
+     Enumerated rather than computed because CSS cannot compare attribute values
+     numerically -- and doing it in CSS is what avoids a flash of gated content. */
+  html[data-read-level='1'] .gate[data-level='1'] > .gate__content,
+  html[data-read-level='2'] .gate[data-level='1'] > .gate__content,
+  html[data-read-level='2'] .gate[data-level='2'] > .gate__content,
+  html[data-read-level='3'] .gate > .gate__content {
+    filter: none;
+    opacity: 1;
+    user-select: auto;
+    pointer-events: auto;
+  }
+
+  html[data-read-level='1'] .gate[data-level='1'] > .gate__notice,
+  html[data-read-level='2'] .gate[data-level='1'] > .gate__notice,
+  html[data-read-level='2'] .gate[data-level='2'] > .gate__notice,
+  html[data-read-level='3'] .gate > .gate__notice {
+    border-color: var(--rule);
+    background: transparent;
+    padding-inline: 0;
+  }
+  html[data-read-level='1'] .gate[data-level='1'] .gate__button,
+  html[data-read-level='2'] .gate[data-level='1'] .gate__button,
+  html[data-read-level='2'] .gate[data-level='2'] .gate__button,
+  html[data-read-level='3'] .gate .gate__button,
+  html[data-read-level='1'] .gate[data-level='1'] .gate__tip,
+  html[data-read-level='2'] .gate[data-level='1'] .gate__tip,
+  html[data-read-level='2'] .gate[data-level='2'] .gate__tip,
+  html[data-read-level='3'] .gate .gate__tip {
+    display: none;
+  }
+
+  /* Inline spoilers, from the ||...|| syntax. Same principle: obscured, present. */
+  .spoiler-inline {
+    background: var(--ink);
+    color: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: color 180ms ease, background 180ms ease;
+  }
+  .spoiler-inline.is-revealed,
+  .spoiler-inline:focus-visible {
+    background: var(--warn-bg);
+    color: inherit;
+  }
+  html[data-read-level='3'] .spoiler-inline {
+    background: transparent;
+    color: inherit;
+    cursor: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spoiler-inline {
+      transition: none;
+    }
+  }
+</style>

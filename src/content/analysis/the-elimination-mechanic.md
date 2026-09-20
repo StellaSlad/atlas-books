@@ -65,8 +65,11 @@ never has to hold the knife.
 
 ## Six is a structural choice, not a round number
 
-Blake has said the group is six because a hexagon is a naturally strong shape —
-it occurs everywhere in physics and nature — and that a five-sided figure is not.
+> The group numbers six because a hexagon is a naturally strong shape, occurring
+> throughout physics and nature. A five-sided figure is not.
+>
+> Olivie Blake, paraphrased — In Between Drafts, 2022
+
 Remove one point and the structure does not just shrink. It destabilises.
 
 I find this a more interesting comment than it first appears, because it reframes

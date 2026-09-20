@@ -180,9 +180,39 @@ should fail loudly rather than publish quietly.
 
 ## Spoiler handling
 
-`spoilerLevel` renders a visible banner at the top of the article, above the
-fold, before any content. `none` renders a "safe for new readers" note instead —
-that is a feature for the newcomer guide, not an absence.
+The original banner only *announced* a risk. Scroll past it and you have read the
+thing you were warned about. It is now a gate.
+
+**Three layers, degrading safely:**
+
+1. **No JavaScript** — a page with `spoilerLevel` above `none` ships with its
+   content blurred and a Reveal control that is a plain checkbox and label.
+   Nothing is unreadable, and nothing is accidentally read.
+2. **Reading preference** — the reader sets how far through the trilogy they are,
+   once, at the foot of any page. It is stored in `localStorage` on their own
+   device; nothing is transmitted, which matters on a site that runs cookieless
+   analytics precisely so it needs no consent banner.
+3. **No flash of gated content** — an inline script in `<head>`, above the
+   stylesheet, applies the stored level to `<html data-read-level>` before first
+   paint. The unlock rules are then plain CSS. They are enumerated rather than
+   computed because CSS cannot compare attribute values numerically, and doing it
+   in CSS is what avoids the flash.
+
+**Content is blurred, never removed.** That is an SEO decision as much as a design
+one: blurred text is still rendered and in the DOM, so it indexes fully.
+`display: none` would risk being discounted.
+
+Masthead and sources sit **outside** the gate. The title is already in search
+results, so hiding it protects nobody and makes the page look broken; and being
+able to check the sourcing without revealing the piece is the point of the site.
+
+**Inline spoilers.** `||double pipes||` in Markdown mask a single passage, so a
+mostly safe page need not gate itself entirely. Implemented as a local rehype
+plugin (`src/plugins/rehype-inline-spoiler.mjs`) rather than by switching content
+to MDX — content files stay plain Markdown and no dependency is added.
+
+`spoilerLevel: none` still renders the "safe for new readers" note. That is a
+feature for the newcomer guide, not an absence.
 
 ## SEO
 

@@ -1,15 +1,19 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import SpoilerBanner from '../components/SpoilerBanner.astro';
+import SpoilerGate from '../components/SpoilerGate.astro';
 import SourcesBlock from '../components/SourcesBlock.astro';
+import ArticleMasthead from '../components/ArticleMasthead.astro';
+import ArticleRail from '../components/ArticleRail.astro';
 import { SITE } from '../config';
 
 interface Props {
   data: any;
   pageId: string;
+  section: string;
+  headings?: { depth: number; slug: string; text: string }[];
 }
 
-const { data, pageId } = Astro.props;
+const { data, pageId, section, headings = [] } = Astro.props;
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -22,9 +26,6 @@ const jsonLd = JSON.stringify({
   // Deliberately no Review or Book schema, and no aggregateRating. Claiming
   // ratings we do not have is structured-data spam and risks a manual action.
 });
-
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <BaseLayout
@@ -34,46 +35,43 @@ const fmt = (d: Date) =>
   jsonLd={jsonLd}
 >
   <article class="article">
-    <SpoilerBanner level={data.spoilerLevel} />
+    {/* The masthead sits outside the gate on purpose: the title and standfirst
+        are already in search results, so hiding them protects nobody and would
+        leave a gated page looking broken. */}
+    <ArticleMasthead data={data} section={section} />
 
-    <h1>{data.title}</h1>
+    <div class="article__body">
+      <ArticleRail headings={headings} data={data} />
 
-    {
-      data.isInterpretation && (
-        <p class="article__interpretation">
-          This page argues a reading of the books. It is interpretation, not a
-          statement of what the text says.
-        </p>
-      )
-    }
+      <div class="article__main">
+        {
+          data.isStub && (
+            <p class="article__stub">
+              This page is a placeholder. There is not yet enough verified
+              material to write it properly, and a thin guess would be worse than
+              nothing.
+            </p>
+          )
+        }
 
-    <p class="article__meta">
-      Published {fmt(data.pubDate)}
-      {data.updatedDate && <> &middot; updated {fmt(data.updatedDate)}</>}
-      {data.draftStatus === 'needs-review' && (
-        <span class="article__flag">awaiting review</span>
-      )}
-    </p>
+        <SpoilerGate level={data.spoilerLevel} id={pageId}>
+          <div class="prose">
+            <slot />
+          </div>
+        </SpoilerGate>
 
-    {
-      data.isStub && (
-        <p class="article__stub">
-          This page is a placeholder. There is not yet enough verified material to
-          write it properly, and a thin guess would be worse than nothing.
-        </p>
-      )
-    }
-
-    <div class="prose">
-      <slot />
+        {/* Sources stay outside the gate. Citations are not spoilers, and being
+            able to check the sourcing without revealing the piece is the point. */}
+        <div id="sources">
+          <SourcesBlock
+            sources={data.sources}
+            claimKeys={data.claimKeys}
+            pendingItems={data.pendingItems}
+            pageId={pageId}
+          />
+        </div>
+      </div>
     </div>
-
-    <SourcesBlock
-      sources={data.sources}
-      claimKeys={data.claimKeys}
-      pendingItems={data.pendingItems}
-      pageId={pageId}
-    />
   </article>
 </BaseLayout>
 
@@ -81,33 +79,33 @@ const fmt = (d: Date) =>
   .article {
     max-width: var(--measure);
     margin-inline: auto;
-    padding: 2.5rem var(--gutter) 0;
+    padding: 3rem var(--gutter) 0;
   }
-  .article__interpretation {
-    margin-block: -0.5rem 1.5rem;
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-  .article__meta {
-    margin-block-end: 2.5rem;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-  .article__flag {
-    margin-inline-start: 0.5rem;
-    padding: 0.05rem 0.4rem;
-    border: 1px solid var(--warn);
-    border-radius: 3px;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--warn);
-  }
+
   .article__stub {
     padding: 1rem 1.25rem;
     border: 1px dashed var(--rule);
-    border-radius: 4px;
+    border-radius: 3px;
     background: var(--surface);
     color: var(--ink-soft);
+  }
+
+  /* Wide screens get the apparatus in the margin. The article column keeps its
+     measure -- the rail is added beside it, not carved out of it. */
+  @media (min-width: 68rem) {
+    .article {
+      max-width: calc(var(--measure) + 15rem);
+    }
+    .article__body {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, var(--measure));
+      gap: 0 2.5rem;
+      align-items: start;
+    }
+    .article header.masthead,
+    .article > :global(.masthead) {
+      margin-inline-start: 13.5rem;
+      max-width: var(--measure);
+    }
   }
 </style>

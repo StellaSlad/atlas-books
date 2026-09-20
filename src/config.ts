@@ -20,6 +20,10 @@ export const SITE = {
 export const DISCLAIMER =
   'This is an unofficial fan site. It is not affiliated with or endorsed by Olivie Blake, Tor Books, or Macmillan. All book titles and character names are the property of their respective owners.';
 
+/** The homepage lead. Editorial choice, not "most recent" -- everything was
+ *  published on the same day, and one of these deserves the space more. */
+export const FEATURED = { collection: 'analysis', id: 'the-elimination-mechanic' } as const;
+
 export const NAV = [
   { href: '/analysis/', label: 'Analysis' },
   { href: '/compared/', label: 'Compared' },

@@ -34,11 +34,13 @@ It is wrong about what the evidence means.
 
 ## The book is not failing to make them likeable
 
-The clearest signal comes from Blake herself. She has said Libby Rhodes was built
-deliberately as the archetypal classic fantasy hero — the recognisable moral
-centre — specifically so the books could show what that path does to such a
-person. She describes Libby as a very moral person facing decisions that twist her
-convictions, and says her corruption arc has already begun.
+The clearest signal comes from Blake herself.
+
+> Libby was built deliberately as the archetypal classic fantasy hero, so the
+> books could show what this path does to such a person. A very moral person,
+> facing decisions that twist her convictions — a corruption arc already underway.
+>
+> Olivie Blake, paraphrased — In Between Drafts, 2022
 
 You do not construct an archetype on purpose unless you intend to put pressure on
 it. The conventional hero is in this story as a load-bearing element, not as a

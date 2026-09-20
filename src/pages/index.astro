@@ -1,85 +1,267 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config';
+import Sigil from '../components/Sigil.astro';
+import { SITE, FEATURED } from '../config';
 
-const collections = ['analysis', 'compared', 'guides'] as const;
+const COLLECTIONS = ['analysis', 'compared', 'guides'] as const;
+
 const all = (
   await Promise.all(
-    collections.map(async (name) =>
+    COLLECTIONS.map(async (name) =>
       (await getCollection(name)).map((entry) => ({ entry, name })),
     ),
   )
 ).flat();
 
-const latest = all
-  .sort((a, b) => b.entry.data.pubDate.valueOf() - a.entry.data.pubDate.valueOf())
-  .slice(0, 6);
+const featured = all.find(
+  (x) => x.name === FEATURED.collection && x.entry.id === FEATURED.id,
+);
+
+const rest = all
+  .filter((x) => x !== featured)
+  .sort((a, b) => b.entry.data.pubDate.valueOf() - a.entry.data.pubDate.valueOf());
+
+const guides = rest.filter((x) => x.name === 'guides');
+const essays = rest.filter((x) => x.name !== 'guides');
+
+const SECTION_LABEL: Record<string, string> = {
+  analysis: 'Analysis',
+  compared: 'Compared',
+  guides: 'Guide',
+};
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description}>
-  <div class="page page--wide">
-    <h1>{SITE.tagline}</h1>
+  <div class="home">
+    <header class="home__intro">
+      <h1>{SITE.tagline}</h1>
+      <p class="lede">
+        Essays, comparisons and guides for readers of <em>The Atlas Six</em>,
+        <em>The Atlas Paradox</em> and <em>The Atlas Complex</em>. Written by a
+        reader, sourced page by page, unaffiliated with anyone official.
+      </p>
+    </header>
 
-    <p class="lede">
-      Essays, comparisons and guides for readers of <em>The Atlas Six</em>,
-      <em>The Atlas Paradox</em> and <em>The Atlas Complex</em>. Written by a
-      reader, sourced page by page, and unaffiliated with anyone official.
-    </p>
-
-    <section class="intro">
-      <h2>Start here</h2>
-      <ul class="start">
-        <li><a href="/guides/">New to the series?</a> What you are getting into, spoiler-free.</li>
-        <li><a href="/analysis/">Finished book one?</a> What the elimination mechanic is actually doing.</li>
-        <li><a href="/compared/">Liked it?</a> What it really shares with the books it gets shelved beside.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Latest</h2>
-      {
-        latest.length === 0 ? (
-          <p class="empty">
-            Nothing published yet. The first pages are being written and checked.
+    {
+      featured && (
+        <a class="lead" href={`/${featured.name}/${featured.entry.id}/`}>
+          <p class="lead__eyebrow">
+            <Sigil size={13} />
+            <span>Start here</span>
           </p>
-        ) : (
-          <ul class="card-grid">
-            {latest.map(({ entry, name }) => (
+          <h2>{featured.entry.data.title}</h2>
+          <p class="lead__standfirst">{featured.entry.data.description}</p>
+          <span class="lead__cta">Read the essay</span>
+        </a>
+      )
+    }
+
+    {
+      essays.length > 0 && (
+        <section class="strip">
+          <h2 class="strip__heading">Essays</h2>
+          <ul class="strip__list">
+            {essays.map(({ entry, name }) => (
               <li>
-                <a class="card" href={`/${name}/${entry.id}/`}>
+                <a href={`/${name}/${entry.id}/`}>
+                  <span class="strip__label">{SECTION_LABEL[name]}</span>
                   <h3>{entry.data.title}</h3>
                   <p>{entry.data.description}</p>
                 </a>
               </li>
             ))}
           </ul>
-        )
-      }
-    </section>
+        </section>
+      )
+    }
 
-    <section class="sourcing">
+    {
+      guides.length > 0 && (
+        <section class="strip strip--guides">
+          <h2 class="strip__heading">Guides</h2>
+          <ul class="strip__list strip__list--compact">
+            {guides.map(({ entry, name }) => (
+              <li>
+                <a href={`/${name}/${entry.id}/`}>
+                  <h3>{entry.data.title}</h3>
+                  <p>{entry.data.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      all.length === 0 && (
+        <p class="empty">
+          Nothing published yet. The first pages are being written and checked.
+        </p>
+      )
+    }
+
+    <section class="home__sourcing">
       <h2>How this site works</h2>
       <p>
         Every factual claim here traces to a named source, listed at the foot of
         the page it appears on. Where something could not be verified, the page
         says so rather than guessing. <a href="/sources/">More on that</a>.
       </p>
+      <p class="home__spoilers">
+        Pages that spoil a book stay covered until you say you have read it. Set
+        how far you have got at the foot of any page.
+      </p>
     </section>
   </div>
 </BaseLayout>
 
 <style>
-  .start {
-    padding-inline-start: 1.1rem;
+  .home {
+    max-width: var(--measure-wide);
+    margin-inline: auto;
+    padding: 3rem var(--gutter) 0;
   }
-  .start li {
-    margin-block-end: 0.5rem;
+
+  .home__intro {
+    max-width: 34rem;
+    margin-block-end: 3.5rem;
   }
-  .sourcing {
+
+  /* --- the lead ---------------------------------------------------------- */
+
+  .lead {
+    display: block;
+    margin-block-end: 3.5rem;
+    padding: 2rem 0 2.25rem;
+    border-block: 1px solid var(--rule);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lead__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 1rem;
+    font-family: var(--font-display-stack);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .lead h2 {
+    margin-block: 0 0.9rem;
+    max-width: 22ch;
+    font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.7rem);
+    line-height: 1.15;
+  }
+
+  .lead__standfirst {
+    max-width: 44ch;
+    margin: 0 0 1.4rem;
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .lead__cta {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    border-block-end: 1px solid currentColor;
+  }
+
+  .lead:hover h2 {
+    color: var(--accent);
+  }
+
+  /* --- strips ------------------------------------------------------------ */
+
+  .strip {
+    margin-block-end: 3.25rem;
+  }
+
+  .strip__heading {
+    margin-block: 0 1.4rem;
+    font-family: var(--font-display-stack);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .strip__list {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .strip__list a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .strip__label {
+    font-family: var(--font-display-stack);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .strip__list h3 {
+    margin-block: 0.4rem 0.35rem;
+    font-family: var(--font-display-stack);
+    font-size: 1.12rem;
+    font-variant-caps: normal;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  .strip__list p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .strip__list a:hover h3 {
+    color: var(--accent);
+  }
+
+  @media (min-width: 46rem) {
+    .strip__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.25rem 2.5rem;
+    }
+    .strip__list--compact {
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.75rem 2.5rem;
+    }
+  }
+
+  /* --- footer note ------------------------------------------------------- */
+
+  .home__sourcing {
     max-width: var(--measure);
-    margin-block-start: 3.5rem;
-    padding-block-start: 1.5rem;
+    margin-block-start: 1rem;
+    padding-block-start: 1.75rem;
     border-block-start: 1px solid var(--rule);
+  }
+
+  .home__sourcing h2 {
+    margin-block-start: 0;
+  }
+
+  .home__spoilers {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
   }
 </style>

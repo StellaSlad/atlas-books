@@ -1,0 +1,130 @@
+---
+/**
+ * Reading-progress preference.
+ *
+ * The reader says how far through the trilogy they are, once, and every page
+ * thereafter unlocks or gates itself accordingly. Stored in localStorage on the
+ * reader's own device -- nothing is sent anywhere, which matters on a site that
+ * deliberately runs cookieless analytics so it needs no consent banner.
+ *
+ * Progressive enhancement, in three layers:
+ *   1. No JS at all -> spoiler pages ship gated, and the per-page checkbox in
+ *      SpoilerGate still reveals them. Nothing is unreadable.
+ *   2. JS -> the stored level is applied to <html> by an inline script in the
+ *      head, before paint, so a reader who has opted in never sees a flash of
+ *      gated content.
+ *   3. This control writes the preference and applies it live.
+ */
+const LEVELS = [
+  { value: '0', label: 'Not started' },
+  { value: '1', label: 'Book 1' },
+  { value: '2', label: 'Book 2' },
+  { value: '3', label: 'Finished' },
+];
+---
+
+<form class="readlevel" id="readlevel" aria-label="Spoiler preference">
+  <span class="readlevel__legend">I&rsquo;ve read up to</span>
+  <span class="readlevel__options">
+    {
+      LEVELS.map((l) => (
+        <span class="readlevel__opt">
+          <input type="radio" name="readlevel" id={`rl-${l.value}`} value={l.value} />
+          <label for={`rl-${l.value}`}>{l.label}</label>
+        </span>
+      ))
+    }
+  </span>
+  <span class="readlevel__hint">Kept on this device. Nothing is sent anywhere.</span>
+</form>
+
+<script is:inline>
+  (function () {
+    var KEY = 'asn:read-level';
+    var form = document.getElementById('readlevel');
+    if (!form) return;
+
+    var current = '0';
+    try {
+      current = localStorage.getItem(KEY) || '0';
+    } catch (e) {
+      /* private mode, blocked storage -- fall back to the default */
+    }
+
+    var checked = form.querySelector('input[value="' + current + '"]');
+    if (checked) checked.checked = true;
+
+    form.addEventListener('change', function (ev) {
+      var v = ev.target && ev.target.value;
+      if (!v) return;
+      try {
+        localStorage.setItem(KEY, v);
+      } catch (e) {
+        /* nothing to do; the change still applies for this page view */
+      }
+      document.documentElement.setAttribute('data-read-level', v);
+    });
+  })();
+</script>
+
+<style>
+  .readlevel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.75rem;
+    margin-block-start: 1.25rem;
+    padding-block-start: 1.1rem;
+    border-block-start: 1px solid var(--rule);
+    font-size: 0.85rem;
+  }
+  .readlevel__legend {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+  .readlevel__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .readlevel__opt input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .readlevel__opt label {
+    display: inline-block;
+    padding: 0.12rem 0.55rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .readlevel__opt label:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .readlevel__opt input:checked + label {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .readlevel__opt input:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .readlevel__hint {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  /* Without JS the control cannot store anything, so do not imply it can.
+     SpoilerGate's own checkbox still works, so no reader is stuck. */
+  :global(html:not(.js)) .readlevel {
+    display: none;
+  }
+</style>
