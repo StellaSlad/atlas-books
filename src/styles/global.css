@@ -6,24 +6,28 @@
    an explicit data-theme always wins.
 
    Every foreground/background pair below was checked against WCAG AA (4.5:1)
-   before being committed. Lowest ratio in either theme is 4.77:1. If you change
-   a colour, re-check it — dark academia palettes drift toward low contrast very
-   easily, and the spec requires 4.5:1 on body text.
+   before being committed, against BOTH --bg and --surface. Lowest ratio in
+   either theme is 4.72:1. If you change a colour, re-check it — dark academia
+   palettes drift toward low contrast very easily, and darkening the light
+   ground (as this palette does) pushes the accent colours closest to the line.
    --------------------------------------------------------------------------- */
 
 :root {
-  /* Light: aged paper and ink */
-  --bg: #f2ece0;
-  --surface: #e7dfce;
-  --ink: #1d1913;
-  --ink-soft: #5a5145;
-  --rule: #d3c8b2;
+  /* Light: a darker paper ground, so cards can sit LIGHTER on top of it.
+     The card/page relationship is deliberately this way round -- a card darker
+     than the page reads as a sunken panel, not a raised one, and at low contrast
+     it just looks like a mistake. */
+  --bg: #d3cab7;
+  --surface: #e8e2d4;       /* cards: lighter than the page */
+  --ink: #302d27;
+  --ink-soft: #5a5247;
+  --rule: #b5aa94;
   --accent: #6d2f2f;        /* oxblood */
   --accent-soft: #8a4444;
 
-  --safe: #2f6b4a;
+  --safe: #245538;
   --safe-bg: #e2e9df;
-  --warn: #8a4a1e;
+  --warn: #7a3d14;
   --warn-bg: #efe4d6;
 
   --vignette: rgba(90, 70, 40, 0.14);
@@ -42,10 +46,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --bg: #14110d;
-    --surface: #1e1a15;
+    --surface: #2b251c;     /* cards: lighter than the page, as in light mode */
     --ink: #e9e0cf;
     --ink-soft: #a89b84;
-    --rule: #3a3229;
+    --rule: #3d352b;
     --accent: #c9a227;      /* brass */
     --accent-soft: #a8861d;
 
@@ -61,10 +65,10 @@
 
 :root[data-theme='dark'] {
   --bg: #14110d;
-  --surface: #1e1a15;
+  --surface: #2b251c;
   --ink: #e9e0cf;
   --ink-soft: #a89b84;
-  --rule: #3a3229;
+  --rule: #3d352b;
   --accent: #c9a227;
   --accent-soft: #a8861d;
 
@@ -289,6 +293,17 @@ blockquote {
   line-height: 1.6;
 }
 
+/* A card is a raised surface. The page ground is darker than the card in both
+   themes, and a hairline plus a soft shadow does the rest.
+
+   On a dark ground a drop shadow is nearly invisible, so the separation there
+   comes from the surface lift and the border rather than from the shadow. Both
+   themes are tuned to roughly the same perceived step (about 1.25:1). */
+.callout,
+.card-surface {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.04);
+}
+
 .callout > :last-child {
   margin-block-end: 0;
 }
@@ -393,8 +408,29 @@ hr {
 
 .card {
   display: block;
+  height: 100%;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 2px 8px rgb(0 0 0 / 0.04);
   color: inherit;
   text-decoration: none;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.07), 0 6px 16px rgb(0 0 0 / 0.06);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
 }
 
 .card h3 {

@@ -79,6 +79,21 @@ blocking requests in the head. Astro emits a metric-adjusted Georgia fallback pe
 face, so text paints immediately and the swap barely shifts. If LCP ever needs it,
 add `preload` to the body face only, and measure.
 
+## Cards and surfaces
+
+`--surface` is **lighter** than `--bg` in both themes. That direction matters: a
+card darker than the page reads as a sunken panel rather than a raised one, and
+at low contrast it just looks like a rendering mistake. The first version had it
+backwards and the cards were effectively invisible.
+
+The light theme's ground is deliberately a fairly dark paper (`#d3cab7`) so cards
+have somewhere to lift to. Both themes are tuned to roughly the same perceived
+step, about 1.25:1 — measured, not eyeballed.
+
+Shadows carry part of the lift in light mode and almost none in dark, where a
+drop shadow on a near-black ground is invisible. There the surface difference and
+the hairline border do the work.
+
 ## Design tokens and contrast
 
 Dark-first: the dark theme is the showpiece, the light theme is aged paper rather
@@ -278,6 +293,11 @@ can edit because its source is gone.
 ```bash
 npm run rebuild   # clean + build, use this after deleting or renaming content
 ```
+
+**Do not run `npm run rebuild` while `npm run dev` is running.** They share that
+data store. Clearing it under a live dev server produced a build with every
+content collection empty — 8 pages instead of 29, no error, exit 0. Stop the dev
+server first, or use plain `npm run build`.
 
 `npm run clean` removes `dist/`, `.astro/` and the data store. If a page appears
 in `dist/` that has no corresponding file in `src/content/`, this is why.

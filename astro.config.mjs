@@ -28,14 +28,14 @@ export default defineConfig({
   experimental: {
     fonts: [
       {
-        // Roman inscriptional capitals. Used only for the wordmark and h1 --
-        // unreadable in quantity, and it loses its force if overused.
+        // Bookish transitional serif for headings and the wordmark. Replaced
+        // Cinzel, whose Roman inscriptional capitals were more theatrical than
+        // wanted -- this is a closer match to the reference the owner supplied,
+        // and unlike Cinzel it is readable at any size, not just in caps.
         provider: fontProviders.fontsource(),
-        name: 'Cinzel',
+        name: 'Lora',
         cssVariable: '--font-display',
-        // 600 only. Nothing on the site uses 700, and every extra weight is
-        // another file over the wire.
-        weights: [600],
+        weights: [500, 600],
         subsets: ['latin'],
         fallbacks: ['Georgia', 'serif'],
       },

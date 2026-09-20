@@ -134,10 +134,29 @@ const SECTION_LABEL: Record<string, string> = {
   .lead {
     display: block;
     margin-block-end: 3.5rem;
-    padding: 2rem 0 2.25rem;
-    border-block: 1px solid var(--rule);
+    padding: 2rem 1.75rem 2.25rem;
+    border: 1px solid var(--rule);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 4px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 14px rgb(0 0 0 / 0.05);
     color: inherit;
     text-decoration: none;
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .lead:hover {
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.08), 0 8px 22px rgb(0 0 0 / 0.07);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lead {
+      transition: none;
+    }
+    .lead:hover {
+      transform: none;
+    }
   }
 
   .lead__eyebrow {
@@ -195,7 +214,7 @@ const SECTION_LABEL: Record<string, string> = {
 
   .strip__list {
     display: grid;
-    gap: 2rem;
+    gap: 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -203,8 +222,29 @@ const SECTION_LABEL: Record<string, string> = {
 
   .strip__list a {
     display: block;
+    height: 100%;
+    padding: 1.25rem 1.35rem 1.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 2px 8px rgb(0 0 0 / 0.04);
     color: inherit;
     text-decoration: none;
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .strip__list a:hover {
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.07), 0 6px 16px rgb(0 0 0 / 0.06);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strip__list a {
+      transition: none;
+    }
+    .strip__list a:hover {
+      transform: none;
+    }
   }
 
   .strip__label {
@@ -239,11 +279,11 @@ const SECTION_LABEL: Record<string, string> = {
   @media (min-width: 46rem) {
     .strip__list {
       grid-template-columns: repeat(2, 1fr);
-      gap: 2.25rem 2.5rem;
+      gap: 1.5rem;
     }
     .strip__list--compact {
       grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-      gap: 1.75rem 2.5rem;
+      gap: 1.5rem;
     }
   }
 
