@@ -9,8 +9,12 @@ Olivie Blake, Tor Books, or Macmillan.**
 
 ## Status
 
-Pre-build. The repository currently holds the agent kit — the reference documents
-an AI agent reads before scaffolding and writing the site. No site code yet.
+Scaffolded and building. The site is **Atlas Six Notes** (atlas-six-notes.com —
+provisional, pending a trademark search and registration). Astro scaffold is in
+place and `npm run build` passes; no content pages written yet.
+
+The repository also holds the agent kit — the reference documents an AI agent
+reads before writing content.
 
 ## Layout
 

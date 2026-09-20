@@ -92,11 +92,44 @@ art; a generic site card is better than shipping monograms into social previews.
 - Any use of the word "official" in the site name, domain, or social handles
 - Downloads of any kind: no ebooks, no excerpts, no "summary PDF"
 
-## Naming
+## Naming — decided 2026-09-20 (provisional)
 
-The site name is not yet chosen. The checklist order is: keyword research →
-pick a descriptive, fan-coded name → trademark search → register.
+**Name: Atlas Six Notes. Domain: atlas-six-notes.com.**
 
-Use an obvious placeholder in the config (for example `SITE_NAME_TBD`) and list
-it in the build report as a blocker. Do not invent a final name, do not check
-domain availability, and do not register anything.
+Chosen on the keyword research in `work/keyword-research.md`. Reasons on record:
+
+- It keeps the head term in the brand. Autocomplete confirms readers use "The
+  Atlas Six" for the whole trilogy — `the atlas six series`, `the atlas six
+  series order` and `the atlas six trilogy` are all live suggestions — so a
+  book-one title does not misrepresent the scope.
+- "Notes" reads as commentary, not reference. It does not promise the wiki-style
+  completeness the brief deliberately cedes, the way *Wiki*, *Encyclopedia*,
+  *Database* or *Guide* would.
+- At 15 characters it costs 18 per title tag including the separator, leaving
+  about 40 for the page's own headline. Longer candidates left as few as 21.
+- Because the brand carries the series name, every page title self-disambiguates.
+  This matters concretely: `tristan caine` autocompletes entirely to a different
+  author's series, and `reina mori` gets autocorrected to an unrelated person.
+
+**Rejected, with reasons worth keeping:**
+
+- *Atlas Trilogy Notes* / anything with **The Atlas Series** or **The Atlas
+  Trilogy** — these are the author's own branding on olivieblake.com, which sells
+  "The Atlas Trilogy Boxed Set". Confirmed by direct fetch during Stage 1 and by
+  autocomplete. Using them invites exactly the official-endorsement confusion this
+  document exists to prevent.
+- *Atlas Six Wiki* — promises the reference content the brief cedes, and would
+  hand the site's own branded searches to the far more authoritative Fandom wiki.
+- *The Alexandrian Annex* — collides with real-world Alexandrian Societies.
+- *Medeian* — Google silently corrects it to "median". Unfindable by its own name.
+
+### Still outstanding
+
+**The trademark search has not been run, and the domain is not registered.** Both
+remain the owner's to do. Until the search clears, treat the name as provisional:
+it is wired into `src/config.ts` and `astro.config.mjs` so the site is coherent,
+not because it is final.
+
+A DNS check on 2026-09-20 found no record for `atlas-six-notes.com`,
+`atlassixnotes.com` or `atlas-six-notes.org`. That is a positive signal but **not
+proof of availability** — confirm at a registrar.

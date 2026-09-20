@@ -1,13 +1,14 @@
 /**
  * Site-wide constants.
  *
- * SITE_NAME is a deliberate placeholder. The pre-launch checklist puts keyword
- * research and a trademark search before picking a name, so nothing here should
- * be treated as final. Search for SITENAME-TBD across the repo to find every
- * place it has to change.
+ * The name was chosen on 2026-09-20 from the keyword research. It is PROVISIONAL
+ * until the trademark search clears and atlas-six-notes.com is registered --
+ * docs/05-legal-and-placeholders.md has the reasoning and what remains open.
  */
 export const SITE = {
-  name: 'SITENAME-TBD',
+  // Chosen 2026-09-20. PROVISIONAL until the trademark search clears and the
+  // domain is actually registered -- see docs/05-legal-and-placeholders.md.
+  name: 'Atlas Six Notes',
   // Use real typographic characters here, not HTML entities: this string is
   // rendered through an expression, which escapes entities into visible text.
   tagline: 'An unofficial guide to Olivie Blake’s Atlas trilogy',

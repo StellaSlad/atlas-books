@@ -2,11 +2,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// PLACEHOLDER. The site name and domain are not chosen yet -- the pre-launch
-// checklist puts keyword research and a trademark search first. Change this to
-// the real domain before launch; the sitemap and every canonical URL are built
-// from it, so a wrong value here quietly breaks SEO rather than failing loudly.
-const SITE_URL = 'https://SITENAME-TBD.pages.dev';
+// Chosen 2026-09-20, but PROVISIONAL: the domain is not registered yet and the
+// trademark search has not been run. Every canonical URL and the sitemap are
+// built from this, so a wrong value breaks SEO quietly rather than failing
+// loudly. Verify it matches the registered domain before launch.
+const SITE_URL = 'https://atlas-six-notes.com';
 
 export default defineConfig({
   site: SITE_URL,

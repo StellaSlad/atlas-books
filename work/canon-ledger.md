@@ -117,11 +117,24 @@ sixth is killed rather than merely dismissed.
 **Notes:** This is the premise the whole site rests on, so it is worth stating
 that it is the best-corroborated claim in the ledger.
 
-There is a wording difference worth not flattening: PW describes the six as
-initiated and then eliminating one; Locus describes only five as ever being
-initiated. That is a difference about *when* initiation happens, not about
-whether someone dies. Written up as `uf-005`; until resolved, write around the
-ordering rather than asserting it.
+**Sequencing settled 2026-09-20, owner-verified against Book 1 (`definitive`):**
+**the elimination happens first, and the remaining five are initiated after.**
+
+This resolves `uf-005` in Locus's favour. Publishers Weekly's phrasing — six
+"initiated" and then eliminating one — is misleading about the order, and is the
+looser wording of the two despite both being High tier. A useful reminder that
+High tier means the source is edited, not that every clause in it is precise.
+
+Write the order explicitly now; it is no longer something to work around. It
+matters for `/analysis/the-elimination-mechanic`, because what the six agree to is
+a year of candidacy ending in a killing, not membership they might lose.
+
+**EMBARGOED — do not publish on any Tier 1 page.** The owner adds that this
+particular cycle does not follow the rule: Libby disappears rather than being
+killed. That is the Book 1 ending, it is a major spoiler, and it partially
+answers `uf-008`. It does not belong anywhere outside a page explicitly tagged
+`spoilerLevel: book1` with the banner above the fold. The elimination essay
+describes how the mechanic is *supposed* to work and stops there.
 
 ---
 

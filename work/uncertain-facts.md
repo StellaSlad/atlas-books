@@ -8,9 +8,12 @@ and Correction, and hand the file back. Anything you can't check, mark `skip` an
 the claim stays off the site.
 
 **Stage 1 run:** 2026-09-20. 18 items raised.
-**Owner pass 1:** 2026-09-20 — 4 resolved (`uf-001`, `uf-002`, `uf-006`,
-`uf-014`). 14 open, **none blocking**. Tier 1 is clear to build, minus
-`/news/adaptation`, which was cut.
+**Owner pass 1:** 2026-09-20 — resolved `uf-001`, `uf-002`, `uf-006`, `uf-014`.
+**Owner pass 2:** 2026-09-20 — resolved `uf-003`, `uf-004`, `uf-005`, `uf-012`.
+
+**8 resolved, 6 open, none blocking.** Remaining: `uf-018` (content warnings —
+now the highest-value item, it unlocks the site's best page), `uf-016`, `uf-017`,
+and the Tier 2 plot items `uf-007`, `uf-008`, `uf-011`, `uf-015`.
 
 ---
 
@@ -169,26 +172,48 @@ Its spoiler discipline is not trustworthy — check scope before citing it again
 
 ### uf-003 — Which form of Nico's name to use
 
-"Nico de Varona". (edited by the project owner)
+**Verdict:** `confirmed` — owner, 2026-09-20
+
+**Correction:** Use **"Nico de Varona"** (owner's words: "Nico de Varona").
+Agrees with the fandom's own canonicalisation and with the autocomplete evidence.
+Slug `/characters/nico-de-varona`. The full form may appear once in the opening
+line; the short form everywhere else.
 
 ---
 
 ### uf-004 — Reina Mori's full name and specialty detail
 
 **Claim as drafted:** Reina Mori, a naturalist.
-correct (edited by the project owner)
+
+**Verdict:** `confirmed` — owner, 2026-09-20 (owner's words: "correct")
+
+**Correction:** None. Name and specialty stand. Promoted to `c-008`.
 
 ---
 
 ### uf-005 — Initiation before or after the elimination
 
-correct answer: first they eliminate one person, then 5 get initiated. However, in this particular cycle, something unexpected happened. Libby disappeared instead of being killed.
+**Verdict:** `confirmed` — owner, 2026-09-20. **Locus was right; PW was loose.**
+
+**Correction:** Owner's words: "first they eliminate one person, then 5 get
+initiated. However, in this particular cycle, something unexpected happened.
+Libby disappeared instead of being killed."
+
+The ordering is promoted to `c-002` as `definitive`. **The Libby detail is
+embargoed** — it is the Book 1 ending, a major spoiler, and partially answers
+`uf-008`. It appears on no Tier 1 page and only ever behind a `book1` spoiler
+banner.
 
 ---
 
 ### uf-012 — NYT debut position
 
-maybe not so important for now. (will check later)
+**Verdict:** `skip` for now — owner, 2026-09-20 (owner's words: "maybe not so
+important for now. (will check later)")
+
+**Correction:** The rank is not stated. `/about` and the newcomer guide say "a
+*New York Times* bestseller" per `c-018`, which is fully sourced and carries the
+same weight. Revisit only if the exact placing is ever wanted.
 
 ---
 
