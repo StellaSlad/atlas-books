@@ -178,6 +178,14 @@ it's site-wide and awkward to change later.
 **How to check:** your preference. Suggest full name once in the opening line,
 short form everywhere else — matches how the books and the fandom refer to him and
 captures both for search.
+
+**Added 2026-09-20 (keyword research, evidence only — does not resolve this):**
+the Fandom wiki carries `Nico Varona` as a 28-byte redirect stub and
+`Nico de Varona` as the full 11,665-byte article, and `nico de varona` returns a
+complete ten-suggestion autocomplete cluster. The fandom has canonicalised on
+**Nico de Varona**, which is also the better search target. The ledger and your
+preference still decide; this is just a thumb on the scale.
+
 **Verdict:**
 **Correction:**
 
