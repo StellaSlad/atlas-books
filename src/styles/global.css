@@ -17,11 +17,11 @@
      The card/page relationship is deliberately this way round -- a card darker
      than the page reads as a sunken panel, not a raised one, and at low contrast
      it just looks like a mistake. */
-  --bg: #d3cab7;
-  --surface: #e8e2d4;       /* cards: lighter than the page */
+  --bg: #dad2c0;
+  --surface: #f0ece3;       /* cards: lighter than the page */
   --ink: #302d27;
   --ink-soft: #5a5247;
-  --rule: #b5aa94;
+  --rule: #bfb49e;
   --accent: #6d2f2f;        /* oxblood */
   --accent-soft: #8a4444;
 

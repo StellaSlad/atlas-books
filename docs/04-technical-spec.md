@@ -86,9 +86,13 @@ card darker than the page reads as a sunken panel rather than a raised one, and
 at low contrast it just looks like a rendering mistake. The first version had it
 backwards and the cards were effectively invisible.
 
-The light theme's ground is deliberately a fairly dark paper (`#d3cab7`) so cards
+The light theme's ground is deliberately a mid-tone paper (`#dad2c0`) so cards
 have somewhere to lift to. Both themes are tuned to roughly the same perceived
-step, about 1.25:1 — measured, not eyeballed.
+step, about 1.28:1 — measured, not eyeballed.
+
+**If you change the ground, move the card with it.** Lightening the page alone
+squeezes the separation until the cards disappear again, which is how they became
+invisible the first time.
 
 Shadows carry part of the lift in light mode and almost none in dark, where a
 drop shadow on a near-black ground is invisible. There the surface difference and
