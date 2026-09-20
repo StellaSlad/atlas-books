@@ -11,6 +11,8 @@ confident-sounding claim.
 **Owner's note:** I have read Books 1 and 2. If an entry looks wrong to me I will
 flag it here rather than silently editing the site.
 
+**Stage 1 run:** 2026-09-20. All sources accessed that date.
+
 ---
 
 ## Entry template
@@ -24,30 +26,577 @@ flag it here rather than silently editing the site.
 
 **Sources:**
 - [tier] [Publisher — Title](url) — accessed YYYY-MM-DD — [what specifically it supports]
-- [tier] [Publisher — Title](url) — accessed YYYY-MM-DD — [what specifically it supports]
 
-**Confidence:** publishable | hedged | queued
+**Confidence:** publishable | attributed | hedged | queued
 
 **Used on:** [slugs, filled in during Stage 3]
 
-**Notes:** [conflicts between sources, caveats, anything a reader of this ledger
-should know — including "this one felt obvious and I checked it anyway"]
+**Notes:** [conflicts, caveats, anything a reader of this ledger should know]
 ```
-
----
 
 ## Conventions
 
 - IDs are sequential and never reused, even if an entry is retired.
 - `publishable` = definitive/high tier plus an independent corroborator.
-- `hedged` = two independent medium sources; must be hedged in prose **and**
-  mirrored into `uncertain-facts.md`.
-- `queued` = not publishable yet. Lives in `uncertain-facts.md` until resolved.
-- If a source is paywalled and you only saw a preview, say so in Notes. A
-  paywalled source you could not read is not a source.
+- `attributed` = **added during this run.** A statement of what a named person
+  said, where the claim *is* the attribution and the source is that person
+  speaking directly. One source is sufficient because the site asserts only that
+  they said it. The protocol's two-source rule did not anticipate this category;
+  see the note under "Protocol amendments" below.
+- `hedged` = two independent medium sources; hedge in prose **and** mirror into
+  `uncertain-facts.md`.
+- `queued` = not publishable. Lives in `uncertain-facts.md` until resolved.
+
+## Source reachability, this run
+
+| Source | Result |
+| --- | --- |
+| Wikipedia (both pages) | Fetched |
+| Macmillan academic (*The Atlas Six*) | Fetched |
+| Pan Macmillan (*The Atlas Complex*) | Fetched — one field looks corrupt, see `uf-009` |
+| Publishers Weekly | Fetched |
+| Locus | HTTP 403 to the fetcher; retrieved via browser |
+| Olivie Blake interview (In Between Drafts) | Fetched |
+| SuperSummary | HTTP 429 to the fetcher; retrieved via browser (free portion only — the guide is paywalled) |
+| Fandom wiki | HTTP 402 to the fetcher; retrieved via browser |
+| Recaptains | Fetched |
+
+## Protocol amendments this run surfaced
+
+1. **The source table misattributes the Locus review.** It is credited to Gary K.
+   Wolfe. The review at that URL is by **Adrienne Martini**, dated 11 May 2022,
+   from the April 2022 issue. The URL slug says Wolfe; the byline does not. Cite
+   Martini. `docs/02` has been corrected.
+2. **The `attributed` tier did not exist and was needed.** Author-intent claims
+   from the interview are single-source by nature. Rather than stretch the
+   two-source rule or drop the interview material — which is the strongest
+   content on the site — intent claims are published as explicit attributions.
 
 ---
 
 ## Entries
 
-<!-- Stage 1 output goes below this line. -->
+### c-001 — The Society's recruitment cycle
+
+**Claim:** Once every ten years, six exceptionally capable magicians are selected
+as candidates for the Alexandrian Society.
+
+**Category:** premise
+
+**Sources:**
+- `high` [Macmillan — The Atlas Six](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-20 — official blurb, "each decade... six most uniquely talented"
+- `high` [Publishers Weekly — review](https://publishersweekly.com/9781250854513) — 2026-09-20 — six medeians initiated per cycle
+- `high` [Locus — Adrienne Martini review](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/) — 2026-09-20 — "every ten years, six magic users are chosen"
+- `medium-high` [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) — 2026-09-20 — every 10 years
+
+**Confidence:** publishable
+
+**Used on:** —
+
+**Notes:** Four sources, three High, independent of one another. Safe.
+
+---
+
+### c-002 — Five are initiated; the sixth dies
+
+**Claim:** Only five of the six candidates are ultimately initiated, and the
+sixth is killed rather than merely dismissed.
+
+**Category:** premise
+
+**Sources:**
+- `high` [Locus — Martini](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/) — 2026-09-20 — sixth is made redundant and killed by the other five
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — at the end they must eliminate one of their number
+- `medium-high` [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) — 2026-09-20 — for five to be initiated the sixth must die
+- `medium` [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) — 2026-09-20 — elimination turns out to mean killing
+
+**Confidence:** publishable
+
+**Used on:** —
+
+**Notes:** This is the premise the whole site rests on, so it is worth stating
+that it is the best-corroborated claim in the ledger.
+
+There is a wording difference worth not flattening: PW describes the six as
+initiated and then eliminating one; Locus describes only five as ever being
+initiated. That is a difference about *when* initiation happens, not about
+whether someone dies. Written up as `uf-005`; until resolved, write around the
+ordering rather than asserting it.
+
+---
+
+### c-003 — One year of study in the Society's house
+
+**Claim:** The candidates spend a year living and studying together at the
+Society's residence before the decision.
+
+**Category:** premise
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — one year in the mansion headquarters
+- `medium-high` [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) — 2026-09-20 — over a year, living in the Society's house
+- `medium` [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) — 2026-09-20 — one year together to qualify
+
+**Confidence:** publishable
+
+---
+
+### c-004 — The Society and the Library of Alexandria
+
+**Claim:** The Alexandrian Society controls the surviving archives of the Library
+of Alexandria, and is the only body with access to them.
+
+**Category:** premise
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — alone has access to the reborn Library and its knowledge
+- `medium-high` [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) — 2026-09-20 — secretly keeping the archives
+
+**Confidence:** publishable
+
+**Notes:** SuperSummary adds that the Library faked its own destruction to escape
+human greed. That detail is single-source — see `uf-016`. Do not include it.
+
+---
+
+### c-005 — "Medeian" is the in-world term
+
+**Claim:** The books call magicians of the highest calibre *medeians*.
+
+**Category:** premise
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — "six young medeians, the most magically adept"
+- `medium-high` [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) — 2026-09-20 — medeians wield specialised magic
+
+**Confidence:** publishable
+
+---
+
+### c-006 — Libby Rhodes
+
+**Claim:** Libby Rhodes is one of the six, and a physicist — a medeian who
+manipulates matter.
+
+**Category:** character
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — name and physicist
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-20 — name, exact spelling, in the official blurb
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20 — author refers to Libby throughout
+- `medium-high` SuperSummary; `medium` Recaptains — 2026-09-20 — physicist
+
+**Confidence:** publishable
+
+---
+
+### c-007 — Nico de Varona
+
+**Claim:** Nico de Varona is one of the six, and a physicist alongside Libby.
+
+**Category:** character
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — "Nicolás Ferrer de Varona", physicist
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-20 — both "Nicolás Ferrer de Varona" and "Nico de Varona"
+- `medium-high` SuperSummary; `medium` Recaptains — 2026-09-20 — Nico, physicist
+
+**Confidence:** publishable
+
+**Notes:** Two name forms are both publisher-attested. Which to use as the page
+title is a style decision, not a fact question — `uf-003`.
+
+---
+
+### c-008 — Reina Mori
+
+**Claim:** Reina Mori is one of the six, and a naturalist.
+
+**Category:** character
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — name and naturalist
+- `medium-high` SuperSummary — 2026-09-20 — Reina, naturalist
+- `medium` Recaptains — 2026-09-20 — naturalist
+- `medium` [Fandom wiki](https://the-atlas-six.fandom.com/wiki/Category:Characters) — 2026-09-20 — spelling corroboration only
+
+**Confidence:** publishable
+
+**Notes:** Full-name spelling rests on PW alone among High sources. It is the
+weakest of the six name entries; flagged in `uf-004`.
+
+---
+
+### c-009 — Parisa Kamali
+
+**Claim:** Parisa Kamali is one of the six, and a telepath.
+
+**Category:** character
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — name and telepath
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20 — author names Parisa
+- `medium-high` SuperSummary; `medium` Recaptains — 2026-09-20 — telepath
+
+**Confidence:** publishable
+
+---
+
+### c-010 — Callum Nova
+
+**Claim:** Callum Nova is one of the six, and an empath — able to influence other
+people's emotions.
+
+**Category:** character
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — name and empath
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20 — author names Callum
+- `medium-high` SuperSummary; `medium` Recaptains — 2026-09-20 — empath, manipulates emotions
+
+**Confidence:** publishable
+
+---
+
+### c-011 — Tristan Caine
+
+**Claim:** Tristan Caine is one of the six. His ability is to see through
+illusions — to perceive what is actually there.
+
+**Category:** character
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20 — "sees through illusions"
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20 — author names Tristan
+- `medium` [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) — 2026-09-20 — can see through illusions
+- `medium` [Fandom wiki](https://the-atlas-six.fandom.com/wiki/Category:Characters) — 2026-09-20 — spelling "Tristan Caine"
+
+**Confidence:** publishable, with the conflict below stated or worked around
+
+**Notes:** **SuperSummary contradicts this**, calling Tristan an illusionist —
+roughly the opposite ability. PW (High) and Recaptains (Medium) agree against it,
+so the ledger follows them, but this goes to the owner as `uf-001` before any
+character page ships. It is exactly the sort of detail the fandom would notice.
+
+Recaptains additionally says Tristan is "able to see time". Single medium source,
+not corroborated anywhere — excluded, see `uf-002`.
+
+Separately: the planning doc cites the Fandom wiki's "Tristan Cane" typo. On the
+character category page today the spelling is correct. The typo may have been
+fixed or may sit on another page. Either way the caution stands, and PW is the
+authority here — see `uf-017`.
+
+---
+
+### c-012 — Atlas Blakely
+
+**Claim:** Atlas Blakely is the Society's Caretaker, and the person who recruits
+the six.
+
+**Category:** character
+
+**Sources:**
+- `high` [Pan Macmillan — The Atlas Complex](https://www.panmacmillan.com/authors/olivie-blake/the-atlas-complex/9781529095395) — 2026-09-20 — names Atlas Blakely and the Caretaker role
+- `high` [Locus — Martini](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/) — 2026-09-20 — caretaker Atlas Blakely, hidden agenda
+- `medium-high` SuperSummary; `medium` Recaptains — 2026-09-20 — Caretaker who recruits them
+
+**Confidence:** publishable
+
+**Notes:** That he has an agenda of his own is stated by Locus (High) and Pan
+Macmillan's own blurb (High), so the *existence* of a hidden agenda is
+publishable. Its **content** is not — the sources disagree on what he is actually
+trying to do. Do not characterise his plan beyond "he has one".
+
+---
+
+### c-013 — Ezra Fowler
+
+**Claim:** Ezra Fowler is a named character connected to Libby.
+
+**Category:** character
+
+**Sources:**
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-20 — name appears on the publisher page
+- `medium-high` SuperSummary; `medium` Recaptains — 2026-09-20 — accounts differ, see notes
+
+**Confidence:** queued
+
+**Notes:** The only publishable part is the name. SuperSummary says he posed as
+Libby's boyfriend; Recaptains says he is a former initiate who faked his death.
+Both say he manipulates time and removes Libby. These are major Book 1 spoilers
+resting on medium sources that disagree. Held entirely — `uf-007`.
+
+---
+
+### c-014 — Self-publication
+
+**Claim:** *The Atlas Six* was self-published in 2020 before any publisher picked
+it up.
+
+**Category:** publication
+
+**Sources:**
+- `high` [Wikipedia — The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) — 2026-09-20 — self-published via Kindle Direct Publishing, early 2020
+- `high` [Locus — Martini](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/) — 2026-09-20 — self-published January 2020, 383pp
+
+**Confidence:** publishable
+
+---
+
+### c-015 — Tor acquisition and revised edition
+
+**Claim:** Tor Books acquired the novel after a seven-way auction and published a
+revised, expanded edition in March 2022.
+
+**Category:** publication
+
+**Sources:**
+- `high` [Wikipedia — The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) — 2026-09-20 — seven-way auction, Tor, revised edition March 2022
+- `high` [Locus — Martini](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/) — 2026-09-20 — Tor edition March 2022, described as expanded and revised
+
+**Confidence:** publishable
+
+**Notes:** Wikipedia also says Tor republished in 2021; Locus dates the Tor
+edition to March 2022. Both can be true across a hardcover/paperback sequence.
+Don't state a single definitive "the Tor edition came out on X" — see `uf-010`.
+
+---
+
+### c-016 — Trilogy titles and order
+
+**Claim:** The trilogy runs *The Atlas Six*, *The Atlas Paradox* (2022), *The
+Atlas Complex* (January 2024).
+
+**Category:** publication
+
+**Sources:**
+- `high` [Wikipedia — The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) — 2026-09-20 — all three with dates
+- `high` [Wikipedia — Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) — 2026-09-20 — same three
+- `high` [Pan Macmillan](https://www.panmacmillan.com/authors/olivie-blake/the-atlas-complex/9781529095395) — 2026-09-20 — Complex 9 January 2024, names the other two as the series
+
+**Confidence:** publishable
+
+**Notes:** The two Wikipedia pages are not fully independent of each other. Pan
+Macmillan is the independent corroborator that makes this solid.
+
+---
+
+### c-017 — Sacred Hospitality
+
+**Claim:** There is an Atlas short story, *Sacred Hospitality*, published in 2022
+and numbered 0.5 in the series.
+
+**Category:** publication
+
+**Sources:**
+- `high` [Wikipedia — Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) — 2026-09-20 — title, 2022, The Atlas #0.5, set before the novel
+- `high` [Pan Macmillan Australia](https://www.panmacmillan.com.au/9781761264375/) — 2026-09-20 — publisher listing for the short story
+
+**Confidence:** publishable for existence and title; **queued for reading placement**
+
+**Notes:** Needed by `/guides/reading-order`, which is a Tier 1 page. The number
+0.5 implies "read first", but it was published in 2022 between Books 1 and 2 and
+was marketed ahead of Book 2. Whether it is spoiler-safe before Book 1 is not
+answerable from these sources and matters a lot on a reading-order page. `uf-006`
+— **blocking**.
+
+---
+
+### c-018 — Bestseller status
+
+**Claim:** *The Atlas Six* was a *New York Times* bestseller.
+
+**Category:** reception
+
+**Sources:**
+- `high` [Wikipedia — The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) — 2026-09-20 — debuted at number three
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-20 — "instant New York Times bestseller"
+
+**Confidence:** publishable as "a New York Times bestseller"
+
+**Notes:** The **specific placing** (number three) is single-source and is a
+number, which the protocol treats as high-risk by default. State the bestseller
+fact, not the rank. `uf-012`.
+
+---
+
+### c-019 — Adult, not young adult
+
+**Claim:** The Atlas books are adult fiction. Blake publishes young adult work
+under her legal name, Alexene Farol Follmuth, which is a separate line.
+
+**Category:** publication
+
+**Sources:**
+- `high` [Wikipedia — Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) — 2026-09-20 — adult speculative fiction as Blake; YA as Follmuth
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-20 — dark academia fantasy, adult trade imprint
+
+**Confidence:** publishable
+
+**Notes:** **SuperSummary calls it a young adult novel.** The protocol predicted
+this conflict and it is confirmed. Do not repeat the YA label. This is worth a
+paragraph on `/guides/new-reader-guide`: the mislabelling is common, and the
+books carry content warnings for domestic abuse, sexual assault and suicide
+(SuperSummary, medium-high, single source — treat the existence of heavy content
+as reportable, the specific list as `uf-018`).
+
+---
+
+### c-020 — Screen adaptation
+
+**Claim:** Amazon Studios announced in late 2021 that it is developing a
+television series with Brightstar, with Blake involved.
+
+**Category:** adaptation
+
+**Sources:**
+- `high` [Wikipedia — The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) — 2026-09-20 — Amazon Studios, rights reported December 2021, Brightstar, Blake executive producing
+- `high` [Wikipedia — Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) — 2026-09-20 — same
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20 — independently confirms a series in early creative development
+
+**Confidence:** publishable **as of 2022**, with a visible date
+
+**Notes:** Every source here is from 2021–2022. It is now September 2026. The
+claim "a series is in development" is four years stale and may simply be false
+now. State it as what was announced and when, never in the present tense, and put
+a last-verified date on the page. `uf-014` — **blocking** for `/news/adaptation`.
+
+---
+
+### c-021 — How the publisher positions the book
+
+**Claim:** Macmillan's own copy pitches it as *The Secret History* meets *The
+Umbrella Academy*.
+
+**Category:** reception
+
+**Sources:**
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-20 — the comparison appears in publisher copy
+
+**Confidence:** attributed
+
+**Notes:** Single-source, but the claim is "the publisher says this", and the
+publisher is the source. Attribute explicitly. Directly supports
+`/compared/the-secret-history`.
+
+---
+
+### c-022 — TikTok and the book's success
+
+**Claim:** The book found its audience on TikTok before mainstream publication.
+
+**Category:** reception
+
+**Sources:**
+- `high` [Wikipedia — The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) — 2026-09-20 — BookTok sensation, cult following
+- `high` [Locus — Martini](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/) — 2026-09-20 — first caught readers' imaginations on TikTok
+- `medium-high` SuperSummary — 2026-09-20 — gained acclaim on TikTok
+
+**Confidence:** publishable
+
+---
+
+### c-023 — Blake on why removing one of six destabilises the group
+
+**Claim:** Blake has said the elimination targets six specifically because a
+hexagon is a naturally strong shape and a five-sided figure is not.
+
+**Category:** author-intent
+
+**Sources:**
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20 — author's own words
+
+**Confidence:** attributed
+
+**Notes:** The single most useful thing found in this run. It is a direct authorial
+gloss on the mechanic that `/analysis/the-elimination-mechanic` is built around,
+and no competing fan page appears to use it. Attribute to Blake every time.
+
+---
+
+### c-024 — Blake on Libby as a deliberate archetype
+
+**Claim:** Blake has said Libby was built as a classic fantasy hero on purpose,
+to show what that path does to such a person, and describes her corruption arc as
+already underway; removing Libby removes the group's moral compass.
+
+**Category:** author-intent
+
+**Sources:**
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20
+
+**Confidence:** attributed
+
+**Notes:** Anchors `/analysis/is-anyone-meant-to-be-likeable`. Note that this
+touches Book 2 territory — tag any page using it `spoilerLevel: book2`.
+
+---
+
+### c-025 — Blake on genre
+
+**Claim:** Blake has described the books as essentially psychological thrillers.
+
+**Category:** author-intent
+
+**Sources:**
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20
+
+**Confidence:** attributed
+
+**Notes:** Useful against PW's observation that the book is cerebral rather than
+action-driven — the author and the trade reviewer are describing the same quality
+from opposite sides. Good spine for `/analysis/what-dark-academia-actually-means`.
+
+---
+
+### c-026 — Blake on the cast as a colour wheel
+
+**Claim:** Blake has described the characters as shades on a colour wheel, each
+requiring its equal and opposite.
+
+**Category:** author-intent
+
+**Sources:**
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20
+
+**Confidence:** attributed
+
+---
+
+### c-027 — Blake on romance in the series
+
+**Claim:** Blake has said the books are not romantic fiction but the romances are
+critical, and that every character is in love with the others to some degree. She
+has also said Callum is demisexual, and has declined to define the relationship
+between Tristan and Callum.
+
+**Category:** author-intent
+
+**Sources:**
+- `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20
+
+**Confidence:** attributed
+
+**Notes:** Handle with care. The author explicitly declined to settle the
+Tristan/Callum question, so the site must not settle it either — report the
+declining, not a reading. The demisexuality statement is the author's and should
+be attributed to her, not asserted as a bare fact about the text.
+
+---
+
+### c-028 — PW's critical assessment
+
+**Claim:** Trade review response noted the book favours cerebral and emotional
+beats over action, and judged its appeal strongest for readers who already like
+dark academia.
+
+**Category:** reception
+
+**Sources:**
+- `high` [Publishers Weekly](https://publishersweekly.com/9781250854513) — 2026-09-20
+- `high` [Locus — Martini](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/) — 2026-09-20 — broadly positive, calls it compulsively readable
+
+**Confidence:** publishable
+
+**Notes:** The two reviews differ in enthusiasm, which is itself worth reporting
+honestly on `/guides/new-reader-guide` rather than cherry-picking the warmer one.

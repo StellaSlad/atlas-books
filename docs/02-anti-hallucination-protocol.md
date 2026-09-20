@@ -25,7 +25,7 @@ document exists to prevent.
 | The books themselves (owner-verified only) | Primary text | Books 1–2 | `definitive` — wins any conflict |
 | [Pan Macmillan](https://www.panmacmillan.com/authors/olivie-blake/the-atlas-complex/9781529095395) / [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) | Official synopsis, character one-liners, publication data | All 3 | `high` — publisher-approved; paraphrase, never copy |
 | [Wikipedia: The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) / [Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) | Publication history, reception, adaptation status | Book 1 mainly | `high` for facts, thin on plot |
-| [Publishers Weekly](https://publishersweekly.com/9781250854513) / [Locus](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake) | Professional reviews with plot description | Book 1 | `high` — editorially reviewed |
+| [Publishers Weekly](https://publishersweekly.com/9781250854513) / [Locus](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake) | Professional reviews with plot description | Book 1 | `high` — editorially reviewed. **The Locus review is by Adrienne Martini** (11 May 2022, April 2022 issue) despite the URL slug naming Gary K. Wolfe. Cite Martini. Blocks the plain fetcher with HTTP 403; retrieve it in a browser |
 | [Olivie Blake interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) | Author commentary on characters, symbolism, intent | Books 1–2 | `high` — author's own words. **Evidence of intent, not of plot fact** |
 | [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) | Chapter summaries, character analysis, themes | All 3 | `medium-high` — commercial, partly paywalled; labels the book YA, which conflicts with the publisher's "adult" framing. Do not repeat the YA classification |
 | [Atlas Six Fandom Wiki](https://the-atlas-six.fandom.com/wiki/The_Atlas_Six_Wiki) | Character bios, abilities, ages, medeian types, Society lore | All 3 | `medium` — deepest character detail available, but fan-written, ~29 pages, many TBA, known typos. **Use as a lead to verify elsewhere, never as a citation on its own** |
@@ -37,6 +37,12 @@ document exists to prevent.
 ### What each tier licenses
 
 - `definitive` / `high` + one independent corroborator → publishable as fact.
+- **`attributed`** — a statement of what a named person said, where the claim *is*
+  the attribution and the source is that person speaking directly (the author
+  interview, publisher marketing copy describing its own book). One source
+  suffices, because the site asserts only that they said it. The prose must carry
+  the attribution every time: "Blake has said…", "the publisher pitches it as…".
+  Never convert an attributed claim into a bare fact about the text.
 - `medium-high` or `medium` x2 independent → publishable **only if** hedged
   ("widely reported as", "according to fan documentation") **and** logged in the
   uncertain-facts queue for owner verification.

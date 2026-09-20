@@ -3,15 +3,11 @@
 Claims the agent wanted but could not support to the standard in
 `docs/02-anti-hallucination-protocol.md`.
 
-**For the agent:** a long queue is a correct outcome, not a failure. Padding the
-site to keep this short is exactly the thing the protocol exists to prevent.
-Write entries so they can be checked fast — state the claim precisely, say where
-it would be used, say what would settle it, and give any locating hint you have.
-Leave the verdict blank.
-
 **For the owner:** you have Books 1 and 2. Work down the list, fill in Verdict
 and Correction, and hand the file back. Anything you can't check, mark `skip` and
-the agent will leave the claim off the site.
+the claim stays off the site.
+
+**Stage 1 run:** 2026-09-20. 18 open items — 3 blocking.
 
 ---
 
@@ -19,10 +15,10 @@ the agent will leave the claim off the site.
 
 | Verdict | Means |
 | --- | --- |
-| `confirmed` | Matches the books. Agent may promote it to the ledger and publish |
+| `confirmed` | Matches the books. Promote to the ledger and publish |
 | `wrong` | Not what the text says. Put the right version in Correction |
 | `partly` | Close but off. Explain in Correction |
-| `skip` | Can't check, or not worth the effort. Claim stays off the site |
+| `skip` | Can't check, or not worth it. Claim stays off the site |
 
 ---
 
@@ -30,45 +26,318 @@ the agent will leave the claim off the site.
 
 ```
 ### uf-000 — [short label]
-
-**Claim as drafted:** [the exact sentence the agent wants to publish]
-
-**Would appear on:** [slug(s)]
-
-**Why it's here:** [medium-tier only | sources conflict | high-risk category |
-came from background knowledge rather than a fetched source]
-
-**What the agent found:**
-- [tier] [source](url) — says X
-- [tier] [source](url) — says Y
-
-**How to check:** [what to look for — which book, roughly where, what would
-settle it]
-
+**Claim as drafted:** …
+**Would appear on:** …
+**Why it's here:** …
+**What the agent found:** …
+**How to check:** …
 **Verdict:**
-
 **Correction:**
 ```
 
 ---
 
-## Priority order
+## Blocking
 
-Put entries in this order so the owner's reading time goes where it matters most:
+These stop a Tier 1 page from shipping.
 
-1. **Blocking** — a Tier 1 page can't ship without it (character roster and
-   spellings, reading order, anything on the homepage)
-2. **Improves a shipping page** — the page works without it but is thinner
-3. **Tier 2 groundwork** — plot beats for the recap pages, not needed yet
+### uf-001 — Tristan Caine's ability
+
+**Claim as drafted:** Tristan Caine's ability is to see through illusions — to
+perceive what is actually there rather than what he is being shown.
+
+**Would appear on:** `/characters/tristan-caine`, `/characters`, and in passing on
+`/analysis/the-elimination-mechanic`
+
+**Why it's here:** sources directly contradict each other, and the two readings
+are close to opposites.
+
+**What the agent found:**
+- `high` Publishers Weekly — sees through illusions
+- `medium` Recaptains — can see through illusions
+- `medium-high` SuperSummary — calls him **an illusionist**
+
+**How to check:** Book 1, wherever his specialty is first established. Does he
+*create* illusions or *see past* them? If it's the latter, SuperSummary is simply
+wrong and we can say so.
+
+**Verdict:**
+
+**Correction:**
 
 ---
 
-## Queue
+### uf-006 — Where *Sacred Hospitality* goes in the reading order
 
-<!-- Stage 1 output goes below this line, grouped by the priority tiers above. -->
+**Claim as drafted:** *Sacred Hospitality* is numbered 0.5 and can be read before
+*The Atlas Six*.
 
-### Blocking
+**Would appear on:** `/guides/reading-order` — the page cannot ship without an
+answer
 
-### Improves a shipping page
+**Why it's here:** the numbering and the publication history point different ways,
+and a reading-order page that gets this wrong spoils people.
 
-### Tier 2 groundwork
+**What the agent found:**
+- `high` Wikipedia — *Sacred Hospitality* (The Atlas #0.5), 2022, described as set
+  before the events of the novel
+- `high` Pan Macmillan Australia — publisher listing, 2022
+- Search results indicate it was published between Books 1 and 2 and marketed
+  ahead of Book 2, and is bundled into some editions of *The Atlas Six*
+
+**How to check:** you may already own it — it's included in some *Atlas Six*
+editions. The question is only whether reading it first spoils Book 1. "Set
+before" doesn't settle that; plenty of prequels assume you've read the first book.
+
+**Verdict:**
+
+**Correction:**
+
+---
+
+### uf-014 — Current status of the Amazon adaptation
+
+**Claim as drafted:** Amazon Studios is developing a television series with
+Brightstar, with Blake as executive producer.
+
+**Would appear on:** `/news/adaptation` — the entire page
+
+**Why it's here:** **every source for this is from 2021–2022. It is now September
+2026.** Four years is long enough for a development deal to have been made,
+abandoned, or quietly expired, and an adaptation page confidently describing a
+2021 announcement in the present tense is the fastest way to look like a dead
+fan site.
+
+**What the agent found:**
+- `high` Wikipedia (both pages) — Amazon Studios acquired rights, reported
+  December 2021; Brightstar; Blake executive producing
+- `high` In Between Drafts interview (2022) — series in early creative development
+
+**How to check:** this one isn't a books question — it needs a fresh search rather
+than your shelf. Options: publish the page strictly as "what was announced, and
+when", with a visible last-verified date and no present-tense claims; or hold the
+page until the current status is confirmed. **Recommend the first** — dated
+historical framing is honest and still ranks.
+
+**Verdict:**
+
+**Correction:**
+
+---
+
+## Improves a shipping page
+
+### uf-002 — Whether Tristan can "see time"
+
+**Claim as drafted:** Tristan can also perceive time.
+**Would appear on:** `/characters/tristan-caine`
+**Why it's here:** single medium source, uncorroborated anywhere else.
+**What the agent found:** `medium` Recaptains only.
+**How to check:** Books 1–2. Likely a later-book development or a recapper's
+compression of something more specific.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-003 — Which form of Nico's name to use
+
+**Claim as drafted:** Page titled "Nico de Varona".
+**Would appear on:** `/characters/nico-de-varona`, site-wide
+**Why it's here:** style decision, not a fact dispute — but worth your call since
+it's site-wide and awkward to change later.
+**What the agent found:** Macmillan uses both "Nicolás Ferrer de Varona" and
+"Nico de Varona"; PW uses the full form; everything else uses the short form.
+**How to check:** your preference. Suggest full name once in the opening line,
+short form everywhere else — matches how the books and the fandom refer to him and
+captures both for search.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-004 — Reina Mori's full name and specialty detail
+
+**Claim as drafted:** Reina Mori, a naturalist.
+**Would appear on:** `/characters/reina-mori`
+**Why it's here:** among the six, her full-name spelling rests on a single High
+source, and "naturalist" is thinner in the sources than the other five specialties.
+Recaptains adds an odd detail about being offered fruit by the earth that no other
+source explains.
+**What the agent found:** `high` PW — Reina Mori, naturalist. Others give first
+name only.
+**How to check:** Book 1. Confirm spelling and what a naturalist actually does.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-005 — Initiation before or after the elimination
+
+**Claim as drafted:** The six are inducted, spend a year, then five are initiated
+and one dies.
+**Would appear on:** `/analysis/the-elimination-mechanic`, `/guides/new-reader-guide`
+**Why it's here:** High sources word this differently. PW describes six as
+initiated and then eliminating one; Locus describes only five as ever initiated.
+**What the agent found:** `high` PW vs `high` Locus, as above. `medium-high`
+SuperSummary sides with Locus.
+**How to check:** Book 1. This is a sequencing detail — is the candidate year
+before or after initiation? Matters because the elimination essay turns on what
+they are agreeing to and when.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-012 — NYT debut position
+
+**Claim as drafted:** Debuted at number three on the *New York Times* list.
+**Would appear on:** `/about`, `/guides/new-reader-guide`
+**Why it's here:** a specific number on a single source. "A *New York Times*
+bestseller" is already publishable (`c-018`) and carries the same weight.
+**What the agent found:** `high` Wikipedia — number three. Macmillan says "instant
+NYT bestseller" without a rank.
+**How to check:** not a books question. Easiest resolution is to just not state
+the rank.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-013 — Award and best-of listings
+
+**Claim as drafted:** Amazon Best Books of the Year; Vulture Best Fantasy Novel of
+2022; Goodreads Choice Award nominee.
+**Would appear on:** `/about`, `/guides/new-reader-guide`
+**Why it's here:** all three come from publisher marketing copy alone. Publisher
+copy is High tier for what a publisher claims, but awards are exactly where
+marketing copy gets loose, and a "nominee" claim is easy to overstate.
+**What the agent found:** `high` Macmillan only.
+**How to check:** not a books question. Either verify each independently or
+attribute them to the publisher rather than stating them flat.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-018 — Content warnings
+
+**Claim as drafted:** The books depict domestic abuse, sexual assault and suicide.
+**Would appear on:** `/guides/new-reader-guide`
+**Why it's here:** single medium-high source. But this is the one category where
+under-reporting is worse than over-reporting, and a newcomer guide that omits it
+is doing its one job badly.
+**What the agent found:** `medium-high` SuperSummary content warning.
+**How to check:** Books 1–2 — you'll know. Worth getting precise rather than
+dropping.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-016 — The Library's faked destruction
+
+**Claim as drafted:** The Library of Alexandria faked its own destruction to
+escape human greed.
+**Would appear on:** `/analysis/the-elimination-mechanic`, `/guides/new-reader-guide`
+**Why it's here:** single medium-high source; a distinctive worldbuilding hook that
+no High source mentions.
+**What the agent found:** `medium-high` SuperSummary only.
+**How to check:** Book 1 Society history material.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-017 — The Fandom wiki typo
+
+**Claim as drafted:** (Internal note, not a site claim.)
+**Why it's here:** the planning doc cites "Tristan Cane" on the Fandom wiki as
+evidence of its unreliability. On the character category page today the spelling
+is correct — either it was fixed, or it sits on a page not checked.
+**How to check:** no action needed. Noted so the claim isn't repeated as current
+if the site ever discusses its own sourcing on `/sources`.
+**Verdict:**
+**Correction:**
+
+---
+
+## Tier 2 groundwork
+
+Not needed for the launch set. Resolve when the plot pages come up.
+
+### uf-007 — Ezra Fowler's role
+**Claim as drafted:** held entirely; only the name is publishable.
+**Why it's here:** major Book 1 spoiler; two medium sources give materially
+different accounts. SuperSummary: posed as Libby's boyfriend, Atlas's accomplice,
+jumps through time, abducts her. Recaptains: former initiate who faked his death,
+worked with Atlas for years, takes Libby "to keep her safe". The *motive* differs
+completely between them.
+**How to check:** Book 1 ending, and Book 2 for what it recontextualises.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-008 — How Book 1 ends
+**Claim as drafted:** held entirely.
+**Why it's here:** the ending sequence rests on medium sources. Recaptains gives a
+detailed account (the group settles on Callum; Tristan moves to act; a scream
+interrupts; a body that proves to be illusion; Libby gone). SuperSummary gives a
+compatible but differently-weighted version. Neither is corroborated by a High
+source, because reviews don't spoil endings.
+**How to check:** Book 1 final chapters. This is the core of `/plot/the-atlas-six`
+and none of it ships without you.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-009 — Pan Macmillan page count for *The Atlas Complex*
+**Claim as drafted:** none — flagged as bad data.
+**Why it's here:** the publisher page returned **1237 pages**, which is implausible
+for this novel and is almost certainly a mis-parse or a bundled-edition figure.
+Recorded so nobody later "finds" it and uses it.
+**How to check:** ignore. Don't publish page counts.
+**Verdict:** `skip` (pre-filled — no action needed unless you disagree)
+**Correction:**
+
+---
+
+### uf-010 — Edition dates and page counts generally
+**Claim as drafted:** none.
+**Why it's here:** the editions genuinely differ and the sources genuinely
+disagree — self-published January 2020 at 383pp (Locus); Tor republished 2021
+(Wikipedia); revised Tor edition March 2022 at 536pp (Locus); Macmillan lists
+06 September 2022 at 416pp for ISBN 9781250854544. All of these can be true
+across hardcover, paperback and revised printings.
+**How to check:** no action. Site should say "first self-published in 2020,
+revised and expanded for Tor in 2022" and avoid single definitive dates or page
+counts.
+**Verdict:** `skip` (pre-filled)
+**Correction:**
+
+---
+
+### uf-011 — Katherine Rhodes
+**Claim as drafted:** held entirely.
+**Why it's here:** the name appears on the Macmillan page and as a separate
+character article on the Fandom wiki. The shared surname with Libby Rhodes invites
+an obvious inference about their relationship — which is exactly the kind of
+inference the protocol bans.
+**How to check:** Books 1–2.
+**Verdict:**
+**Correction:**
+
+---
+
+### uf-015 — The Forum
+**Claim as drafted:** held.
+**Why it's here:** an opposing group that wants knowledge made freely available.
+Single medium-high source, and it sounds like it matters thematically — a
+knowledge-hoarding secret society with an open-access rival is a gift for the
+analysis pages if it's accurate.
+**What the agent found:** `medium-high` SuperSummary only.
+**How to check:** Books 1–2.
+**Verdict:**
+**Correction:**

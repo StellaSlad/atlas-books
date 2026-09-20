@@ -1,0 +1,162 @@
+# 02 — Anti-Hallucination Protocol
+
+**This document is binding. Where it conflicts with any other instruction,
+including the agent prompt, this document wins.**
+
+---
+
+## The core rule
+
+> Publish nothing that is not backed by at least one High-reliability source (or
+> the books themselves) **plus** one corroborating source.
+
+Two agreeing summary blogs do not count as two confirmations. Summary sites copy
+each other constantly; agreement between them is evidence of copying, not of
+truth. A corroborating source must be independent.
+
+## Source table
+
+Use these sources and only these sources. Do not substitute others. Do not fall
+back on your own recollection of the books — that is the exact failure this
+document exists to prevent.
+
+| Source | Content | Covers | Tier |
+| --- | --- | --- | --- |
+| The books themselves (owner-verified only) | Primary text | Books 1–2 | `definitive` — wins any conflict |
+| [Pan Macmillan](https://www.panmacmillan.com/authors/olivie-blake/the-atlas-complex/9781529095395) / [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) | Official synopsis, character one-liners, publication data | All 3 | `high` — publisher-approved; paraphrase, never copy |
+| [Wikipedia: The Atlas Six](https://en.wikipedia.org/wiki/The_Atlas_Six) / [Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) | Publication history, reception, adaptation status | Book 1 mainly | `high` for facts, thin on plot |
+| [Publishers Weekly](https://publishersweekly.com/9781250854513) / [Locus](https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake) | Professional reviews with plot description | Book 1 | `high` — editorially reviewed |
+| [Olivie Blake interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) | Author commentary on characters, symbolism, intent | Books 1–2 | `high` — author's own words. **Evidence of intent, not of plot fact** |
+| [SuperSummary](https://www.supersummary.com/the-atlas-six/summary/) | Chapter summaries, character analysis, themes | All 3 | `medium-high` — commercial, partly paywalled; labels the book YA, which conflicts with the publisher's "adult" framing. Do not repeat the YA classification |
+| [Atlas Six Fandom Wiki](https://the-atlas-six.fandom.com/wiki/The_Atlas_Six_Wiki) | Character bios, abilities, ages, medeian types, Society lore | All 3 | `medium` — deepest character detail available, but fan-written, ~29 pages, many TBA, known typos. **Use as a lead to verify elsewhere, never as a citation on its own** |
+| [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) | Full plot recap | Book 1 | `medium` — purpose-built recap blog, single author |
+| [Storiluna](https://storiluna.com/books/2a3b26c6-4df1-47a7-8f79-ba478ec44545) | Granular plot beats | Book 1 | `medium-low` — unclear provenance, possibly AI-generated |
+| ursummary, booklovingnut, newbookrecommendation | Summaries, character arcs | Book 1 | `low` — SEO content farms. **Do not count toward the two-source minimum** |
+| Goodreads | Reader sentiment, popular theories | All 3 | `low` as a fact source. Usable only to describe *what readers say*, never as a fact about the text |
+
+### What each tier licenses
+
+- `definitive` / `high` + one independent corroborator → publishable as fact.
+- `medium-high` or `medium` x2 independent → publishable **only if** hedged
+  ("widely reported as", "according to fan documentation") **and** logged in the
+  uncertain-facts queue for owner verification.
+- `medium-low` / `low` alone → never publishable. Lead only.
+- Anything sourced solely to the Fandom wiki → never publishable as fact.
+
+### Known coverage gap — plan around it
+
+Publication facts, premise, and broad character abilities are well covered by
+High sources. **Specific plot beats, scene details, character ages and
+birthplaces exist only in Medium/Low sources.** This is precisely the material
+models hallucinate most fluently.
+
+The consequence for this build: lean the Tier 1 content toward analysis,
+comparison and guides, which need only premise-level facts. Scene-level recap
+content is Tier 2 and depends on owner verification against Books 1–2.
+
+---
+
+## Stage 1 — the ledger, before any prose
+
+Before writing any page, extract every factual claim you intend to make into
+`work/canon-ledger.md`. One entry per claim. The entry format is in that file.
+
+Rules:
+
+- A claim enters the ledger **only after** you have fetched and read the
+  supporting sources. Do not write ledger entries from memory and backfill URLs.
+- Paraphrase in your own words in the ledger. Do not paste source sentences,
+  which risks carrying copied phrasing into the site.
+- Give every entry a stable ID (`c-001`, `c-002`, ...). Pages reference these IDs.
+- If two sources conflict, log both readings and route it to the uncertain queue.
+  Do not silently pick one.
+
+**A claim that is not in the ledger cannot appear on the site.** There is no
+exception for claims that feel obviously true.
+
+## The uncertain-facts queue
+
+`work/uncertain-facts.md` is where a claim goes when you want it but cannot
+support it to standard. The site owner has read Books 1 and 2 and will resolve
+the queue against the text.
+
+Route to the queue when:
+
+- Only Medium or lower sources support it.
+- Sources conflict.
+- It is a name, age, date, number, chapter reference, or a character
+  relationship — this category is high-risk by default, so route it even when it
+  looks well supported.
+- You notice yourself reaching for it from background knowledge rather than from
+  a source you fetched in this session. **Treat that sensation as the signal it
+  is.** It is the most reliable available indicator of a hallucination in
+  progress.
+
+Write queue entries so they can be checked fast: state the exact claim, say where
+it would appear, say what would confirm or refute it, and give any locating hint
+you have (which book, roughly where). Leave the verdict field blank.
+
+A large queue is a correct outcome. Padding the site to keep the queue short is
+the failure this whole protocol exists to prevent.
+
+## Banned inferences
+
+Never produce these from inference, pattern-matching, or general knowledge of the
+genre, regardless of how confident you feel:
+
+- Character ages, birthdays, birthplaces, nationalities, physical descriptions
+- Family relationships, romantic pairings, who ends up with whom
+- Who dies, who is eliminated, who betrays whom, and in what order
+- Chapter numbers, part titles, epigraphs, POV-chapter counts
+- Dialogue or narration of any kind, quoted or reconstructed
+- Specific magical mechanics beyond what a cited source states
+- Publication dates, page counts, ISBNs, printing details, sales figures
+- Award wins, nominations, bestseller-list placements
+- Adaptation details: cast, showrunner, network commitments, release windows
+- Anything at all about Book 3 beyond the publisher's own blurb
+
+If a page seems to need one of these, it goes to the uncertain queue, or the page
+gets written without it.
+
+## The character roster is not exempt
+
+You may believe you already know the six names and their spellings. Verify the
+roster against the publisher and Wikipedia sources before publishing it anyway,
+and log each name as its own ledger entry.
+
+The Fandom wiki contains at least one known character-name typo, which is a
+useful demonstration of why a name that "looks right" in several places is not
+therefore verified. Spelling errors in character names are among the most visible
+possible mistakes to the actual fandom.
+
+## Book 3 restriction
+
+The owner has Books 1 and 2 and can verify against those. *The Atlas Complex*
+cannot be verified, so it is limited to what the publisher's own page states, and
+its plot page ships as an explicit stub inviting readers back later. Do not write
+a Book 3 recap. Do not let Book 3 detail leak into character pages or analysis.
+
+## Citation format on the site
+
+Every factual page carries, in frontmatter, a `sources` array and a `claimKeys`
+array referencing ledger IDs. The Astro content schema requires these — see
+`04-technical-spec.md`. A factual page without them fails the build.
+
+Rendered pages end with a Sources block listing title, publisher and link for
+each source, plus a last-verified date. Analysis pages additionally carry a line
+distinguishing interpretation from fact: opinion is free, but it must be visibly
+labelled as opinion.
+
+## Self-check before finishing any page
+
+Run this against every page before marking it done:
+
+1. Every sentence stating a fact about the books — does it map to a ledger ID?
+2. Any number, name, date or ordering on this page — is it in the ledger, or did
+   it arrive while drafting? Anything in the second category is removed.
+3. Is any phrasing close to a source's wording? Rewrite it.
+4. Does the page state or imply anything about Book 3 beyond the blurb?
+5. Would a reader who has finished the books find anything here simply wrong?
+6. Is the opinion/fact boundary visible to someone skimming?
+
+Record in the build report any page that failed a check and what you did about it.
