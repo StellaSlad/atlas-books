@@ -97,7 +97,7 @@ bestseller once Tor picked it up. The enthusiasm you will encounter online is
 genuine and slightly unhinged, which tells you something about the kind of hold
 it takes on the people it works for.
 
-## How to tell if it is for you, in one test
+## Is The Atlas Six worth reading? One test
 
 Read the first fifty pages and ask yourself: *am I enjoying being in these
 people's heads, even though I would not want to have dinner with any of them?*

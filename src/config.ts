@@ -44,6 +44,7 @@ export const DISCLAIMER =
 export const FEATURED = { collection: 'analysis', id: 'the-elimination-mechanic' } as const;
 
 export const NAV = [
+  { href: '/guides/questions/', label: 'Questions' },
   { href: '/analysis/', label: 'Analysis' },
   { href: '/compared/', label: 'Compared' },
   { href: '/guides/', label: 'Guides' },

@@ -47,7 +47,7 @@ people who like one dark academia novel so often bounce off the next.
 There is a narrower version that actually predicts something, and *The Atlas Six*
 is a clean example of it.
 
-## The useful definition
+## What is dark academia, actually?
 
 Dark academia, in the sense worth keeping, is fiction in which **the pursuit of
 knowledge is the source of the harm** — not the setting in which unrelated harm

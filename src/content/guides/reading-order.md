@@ -32,7 +32,7 @@ sources:
     accessed: 2026-09-20
 ---
 
-## The order
+## How many books are in The Atlas Six series, and in what order?
 
 1. ***The Atlas Six***
 2. ***The Atlas Paradox*** (2022)
@@ -70,7 +70,7 @@ by that is the commonest source of disappointment with this book.
 
 If you need a self-contained novel, this is not one.
 
-## Which edition should you read?
+## Which edition of The Atlas Six should you read?
 
 Worth knowing, because there is more than one version of book one.
 

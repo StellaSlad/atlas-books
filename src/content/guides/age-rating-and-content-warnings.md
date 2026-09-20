@@ -48,7 +48,7 @@ the other five. The violence is structural rather than constant.
 **Is it suitable for a young teenager?** No, and the most common reason people
 ask is a misunderstanding worth clearing up.
 
-## Why it gets mistaken for YA
+## Is The Atlas Six YA or adult?
 
 Olivie Blake writes adult speculative fiction. Her young adult work is published
 under her legal name, Alexene Farol Follmuth — two deliberately separate lines.
@@ -107,7 +107,7 @@ of the fantasy label.
 **Worth checking first** if you have specific triggers around abuse, assault or
 suicide. See the pending note above.
 
-## On "is it spicy"
+## Is The Atlas Six spicy?
 
 Enough people search this that it deserves a direct answer rather than a coy one.
 
