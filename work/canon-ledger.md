@@ -914,3 +914,44 @@ two disagreeing medium sources are not averaged into a confident middle.
 The abduction, the shared cohort and the plan are all Book 1 ending material and
 live behind a spoiler drawer.
 
+---
+
+### c-038 — Published translations
+
+**Claim:** *The Atlas Six* has been published in German, Spanish and Italian.
+
+- **German** — *The Atlas Six: Wissen ist tödlich*, FISCHER Tor (S. Fischer
+  Verlage), 28 September 2022, ISBN 978-3-596-70763-8. Translated by Heide Franck
+  and Alexandra Jordan.
+- **Spanish** — *Los seis de Atlas*, Umbriel (Ediciones Urano), April 2022,
+  ISBN 9788416517817.
+- **Italian** — *The Atlas Six*, Sperling & Kupfer (Mondadori), ISBN
+  9788855442176.
+
+**Category:** publication
+
+**Sources:**
+- `high` [FISCHER Tor](https://www.fischerverlage.de/buch/olivie-blake-the-atlas-six-9783596707638) — 2026-09-20 — German title, imprint, date, ISBN, both translators
+- `high` [Umbriel](https://www.umbrieleditores.com/los-seis-de-atlas) — 2026-09-20 — Spanish title, imprint, date, ISBNs
+- `high` [Sperling & Kupfer](https://www.sperling.it/libri/the-atlas-six-olivie-blake) — 2026-09-20 — Italian title, imprint, ISBN
+
+**Confidence:** publishable
+
+**Notes:** The owner supplied these and was right on all three publishers. Two
+corrections came out of checking, which is why they were checked — this is
+industry metadata, not a book fact, so owner knowledge is not `definitive` here.
+Same rule that stopped the adaptation page (`uf-014`).
+
+1. **The Italian subtitle.** The owner had *Il potere è preso*. The publisher's
+   own page carries **no subtitle** for book one; retailer listings for an earlier
+   ISBN (9788820073190) show *Conoscere è spargere sangue*. Neither is published
+   on the site. *Il potere è preso* may well belong to a later volume — unverified.
+2. **Italian dates differ by edition.** The publisher lists 2023 for
+   9788855442176; retailers show 2022 for 9788820073190. Different printings, so
+   no single date is stated.
+
+**Translators are only published where a publisher named them.** Fischer names
+both German translators. Umbriel and Sperling do not name theirs on the pages
+fetched; retailer listings credit Natalia Navarro Díaz (Spanish) and Roberta
+Verde (Italian), but retailers are not in the source table.
+

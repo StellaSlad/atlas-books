@@ -12,6 +12,45 @@ import Disclaimer from '../components/Disclaimer.astro';
 
     <Disclaimer prominent />
 
+    <section class="bio">
+      {/* Swap in a real photo: drop it in src/assets/, import it at the top of
+          this file, and replace this figure with Astro's <Image> component.
+          Keep the 1:1 ratio so the layout does not move. */}
+      <figure class="bio__portrait">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Placeholder portrait" focusable="false">
+          <rect width="120" height="120" fill="var(--accent)" opacity="0.08" />
+          <circle cx="60" cy="47" r="19" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5" />
+          <path d="M26 104c0-19 15-31 34-31s34 12 34 31" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5" />
+        </svg>
+        <figcaption>Photo coming soon</figcaption>
+      </figure>
+
+      <div class="bio__text">
+        <h2>Who writes this</h2>
+        <p>
+          I&rsquo;m a software developer who loves fantasy books. Because of my
+          passion for science and my experience working in academia, I appreciate
+          the critical lens through which the book depicts our society, and
+          academia in particular.
+        </p>
+        <p>
+          I read the first book very quickly, despite usually only reading books
+          this long in German &mdash; the closest equivalent to my native
+          language. I love how this book combines scientific knowledge with
+          magic, showing that even magicians have limitations. Each character is
+          designed to have unique flaws and virtues, and the second book explores
+          the characters in a slightly different light. Planning to start on the
+          third book soon!
+        </p>
+        <p>
+          When my children grow up, I will recommend this book to them &mdash;
+          though it is definitely designed for older readers, at least 16+ in my
+          opinion.
+        </p>
+        <p class="bio__sign">&mdash; Stella Slad</p>
+      </div>
+    </section>
+
     <h2>What this is</h2>
     <p>
       A fan-made guide to Olivie Blake&rsquo;s Atlas trilogy: interpretation
@@ -67,7 +106,8 @@ import Disclaimer from '../components/Disclaimer.astro';
       reflect it.
     </p>
     <p class="contact">
-      Contact: <span class="tbd">CONTACT-TBD</span>
+      Corrections, questions, or anything that looks wrong:
+      <a href="mailto:stella.slad@gmail.com">stella.slad@gmail.com</a>
     </p>
   </div>
 </BaseLayout>
@@ -80,8 +120,47 @@ import Disclaimer from '../components/Disclaimer.astro';
     background: var(--surface);
     font-size: 0.92rem;
   }
-  .tbd {
-    font-family: var(--font-ui);
-    color: var(--warn);
+  .bio {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 2.5rem;
+    padding-block-end: 2rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .bio__portrait {
+    margin: 0;
+    max-width: 8.5rem;
+  }
+  .bio__portrait svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--surface);
+  }
+  .bio__portrait figcaption {
+    margin-block-start: 0.45rem;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .bio__text > h2 {
+    margin-block-start: 0;
+  }
+
+  .bio__sign {
+    font-family: var(--font-display-stack);
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 40rem) {
+    .bio {
+      grid-template-columns: 8.5rem 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
   }
 </style>

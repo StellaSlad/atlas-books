@@ -4,8 +4,26 @@ description: The Atlas trilogy in order, where the short story fits, and the que
 pubDate: 2026-09-20
 spoilerLevel: none
 author: Stella Slad
-claimKeys: ["c-014", "c-015", "c-016", "c-017"]
+claimKeys: ["c-014", "c-015", "c-016", "c-017", "c-038"]
 sources:
+  - key: fischer-tor
+    title: The Atlas Six — Wissen ist tödlich
+    publisher: FISCHER Tor
+    url: https://www.fischerverlage.de/buch/olivie-blake-the-atlas-six-9783596707638
+    tier: high
+    accessed: 2026-09-20
+  - key: umbriel
+    title: Los seis de Atlas
+    publisher: Umbriel (Ediciones Urano)
+    url: https://www.umbrieleditores.com/los-seis-de-atlas
+    tier: high
+    accessed: 2026-09-20
+  - key: sperling
+    title: The Atlas Six (edizione italiana)
+    publisher: Sperling & Kupfer
+    url: https://www.sperling.it/libri/the-atlas-six-olivie-blake
+    tier: high
+    accessed: 2026-09-20
   - key: wikipedia-atlassix
     title: The Atlas Six
     publisher: Wikipedia
@@ -81,6 +99,26 @@ edition is **revised and expanded** — not merely reprinted.
 Anything you buy new today is the revised edition. If you are borrowing an old
 copy or picking one up secondhand, it may be the original self-published version,
 which is a different text. For a first read, the Tor edition is the one.
+
+## Is it available in other languages?
+
+Yes — three, confirmed with each publisher directly.
+
+| Language | Title | Publisher |
+| --- | --- | --- |
+| German | *The Atlas Six: Wissen ist tödlich* | FISCHER Tor, September 2022 |
+| Spanish | *Los seis de Atlas* | Umbriel (Ediciones Urano), April 2022 |
+| Italian | *The Atlas Six* | Sperling & Kupfer (Mondadori) |
+
+The German edition is translated by Heide Franck and Alexandra Jordan. The
+Spanish and Italian publishers do not name their translators on their own pages,
+so this site does not either.
+
+One thing worth knowing if you are reading in translation and then discussing the
+books online: **the in-world vocabulary differs.** This site uses the English
+terms throughout — *medeian*, the Alexandrian Society — and the translated
+editions render those differently. If a term here looks unfamiliar, that is
+probably why.
 
 ## Where to start if you have not begun
 
