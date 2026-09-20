@@ -16,10 +16,17 @@
  *
  * The motif is a hexagon: six sides, the shape the series turns on (`c-023`).
  */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
   slug: string;
-  /** Real artwork, when it exists. Undefined draws the placeholder. */
-  art?: string;
+  /**
+   * Real artwork, when it exists. Undefined draws the placeholder.
+   * Processed by Astro on build: converted to WebP, resized into a srcset and
+   * hashed. Source JPEGs of a megabyte or so are expected and fine.
+   */
+  art?: ImageMetadata;
   /** Overrides the derived colour; character banners pass their accent. */
   accent?: string;
 }
@@ -47,7 +54,13 @@ const uid = `b-${slug.replace(/[^a-z0-9]/gi, '')}`;
 <div class="banner">
   {
     art ? (
-      <img src={art} alt="" width="600" height="200" loading="lazy" />
+      <Image
+        src={art}
+        alt=""
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 64rem) 24rem, (min-width: 46rem) 50vw, 100vw"
+        loading="lazy"
+      />
     ) : (
       <svg
         viewBox="0 0 600 200"

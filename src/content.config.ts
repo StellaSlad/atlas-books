@@ -1,6 +1,12 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+/** The `image()` helper Astro passes into a content-collection schema. */
+type ImageFn = Parameters<
+  Extract<Parameters<typeof defineCollection>[0]['schema'], Function>
+>[0]['image'];
+type SchemaFor = (image: ImageFn) => z.ZodTypeAny;
+
 /**
  * THE CITATION GATE.
  *
@@ -41,7 +47,19 @@ const source = z.object({
   accessed: z.coerce.date(),
 });
 
-const factual = z.object({
+/**
+ * Built as a function of Astro's `image()` helper so banner artwork goes through
+ * the build pipeline rather than being served untouched from /public.
+ *
+ * That matters here: the banners arrive as 0.5-1MB JPEGs from an image model.
+ * Through the pipeline Astro converts them to WebP, emits a responsive srcset so
+ * phones do not fetch a 2048px file, hashes the filename for long-term caching,
+ * and supplies width/height so the card does not shift as it loads. None of that
+ * happens to a file dropped in /public.
+ *
+ * The practical upshot: drop in the raw JPEG, change nothing else.
+ */
+const factualSchema = (image: ImageFn) => z.object({
   title: z.string().min(1),
   /** Meta description. Length bounds match the style guide. */
   description: z.string().min(50).max(160),
@@ -74,35 +92,37 @@ const factual = z.object({
   author: z.string().optional(),
 
   /**
-   * Banner image for this page's listing card, as a path under /public
-   * (e.g. "/banners/elimination.webp"). Omitted, the generated hexagon
-   * placeholder is drawn instead.
+   * Banner image for this page's listing card. A path relative to the content
+   * file, e.g. "../../assets/banners/elimination.jpg". Any format sharp reads --
+   * JPEG is fine, it is converted on build. Omitted, the generated hexagon
+   * placeholder is drawn instead, so partial coverage is fine.
    *
    * Original or AI-generated artwork only. See docs/05-legal-and-placeholders.md
    * -- no cover art, no publisher design language, no real likenesses.
    */
-  image: z.string().optional(),
+  image: image().optional(),
 });
 
-const character = factual.extend({
-  /**
-   * Which section of /characters this belongs to.
-   *   students — the six candidates
-   *   society  — the Alexandrian Society itself
-   *   side     — everyone else
-   */
-  group: z.enum(['students', 'society', 'side']).default('students'),
-  /** Name exactly as verified in the ledger. Do not re-derive. */
-  characterName: z.string().min(1),
-  /** One-line framing -- what the character is for in the story. */
-  role: z.string().min(1),
-  /** Per-character accent for the placeholder art. */
-  accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
-  /** Real artwork, when it exists. Undefined renders the placeholder. */
-  art: z.string().optional(),
-});
+const characterSchema = (image: ImageFn) =>
+  factualSchema(image).extend({
+    /**
+     * Which section of /characters this belongs to.
+     *   students — the six candidates
+     *   society  — the Alexandrian Society itself
+     *   side     — everyone else
+     */
+    group: z.enum(['students', 'society', 'side']).default('students'),
+    /** Name exactly as verified in the ledger. Do not re-derive. */
+    characterName: z.string().min(1),
+    /** One-line framing -- what the character is for in the story. */
+    role: z.string().min(1),
+    /** Per-character accent for the placeholder art. */
+    accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    /** Real portrait artwork, when it exists. Undefined renders the placeholder. */
+    art: image().optional(),
+  });
 
-const collection = (dir: string, schema: z.ZodTypeAny = factual) =>
+const collection = (dir: string, schemaFor: SchemaFor = factualSchema) =>
   defineCollection({
     // README.md in each content directory is documentation for whoever opens the
     // folder, not a page. Excluded explicitly so it is not parsed as content and
@@ -111,14 +131,14 @@ const collection = (dir: string, schema: z.ZodTypeAny = factual) =>
       pattern: ['**/*.md', '!**/README.md'],
       base: `./src/content/${dir}`,
     }),
-    schema,
+    schema: ({ image }) => schemaFor(image),
   });
 
 export const collections = {
   analysis: collection('analysis'),
   compared: collection('compared'),
   guides: collection('guides'),
-  characters: collection('characters', character),
+  characters: collection('characters', characterSchema),
   plot: collection('plot'),
   // Scaffolded but empty on purpose -- /news/adaptation was cut from Tier 1
   // because the adaptation is currently unreportable. See the content plan.

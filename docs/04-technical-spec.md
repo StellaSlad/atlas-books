@@ -98,6 +98,32 @@ Shadows carry part of the lift in light mode and almost none in dark, where a
 drop shadow on a near-black ground is invisible. There the surface difference and
 the hairline border do the work.
 
+## Images
+
+Banner and character artwork lives in **`src/assets/`**, not `public/`, and is
+referenced from frontmatter by a path relative to the content file:
+
+```yaml
+image: ../../assets/banners/elimination.jpg
+```
+
+`public/` serves a file exactly as dropped. `src/` runs it through Astro's
+pipeline (sharp, already a dependency), which converts to WebP, generates a
+responsive srcset, hashes the filename for permanent caching, and supplies
+width/height so the card does not shift while loading.
+
+**Drop in the raw file. Do not pre-convert or pre-shrink** — the pipeline has
+more to work with from the original, and hand-optimising gets skipped by about
+the third image.
+
+**Measured, not assumed.** A 659KB source JPEG through this pipeline emitted
+WebP variants at 6KB / 29KB / 88KB / 364KB, with the markup serving 480w, 800w
+and 1200w from a srcset. A phone fetches about 6KB. The original is emitted to
+`dist/` but never referenced.
+
+The schema uses Astro's `image()` helper, which is why `content.config.ts`
+builds its schemas as functions of `image` rather than as plain objects.
+
 ## Design tokens and contrast
 
 Dark-first: the dark theme is the showpiece, the light theme is aged paper rather
