@@ -47,7 +47,7 @@ const SECTION_LABEL: Record<string, string> = {
     {
       featured && (
         <a class="lead" href={`/${featured.name}/${featured.entry.id}/`}>
-          <CardBanner slug={featured.entry.id} />
+          <CardBanner slug={featured.entry.id} art={featured.entry.data.image} />
           <div class="lead__body">
           <p class="lead__eyebrow">
             <Sigil size={13} />
@@ -69,7 +69,7 @@ const SECTION_LABEL: Record<string, string> = {
             {essays.map(({ entry, name }) => (
               <li>
                 <a class="card" href={`/${name}/${entry.id}/`}>
-                  <CardBanner slug={entry.id} />
+                  <CardBanner slug={entry.id} art={entry.data.image} />
                   <div class="card__body">
                     <span class="strip__label">{SECTION_LABEL[name]}</span>
                     <h3>{entry.data.title}</h3>
@@ -91,7 +91,7 @@ const SECTION_LABEL: Record<string, string> = {
             {guides.map(({ entry, name }) => (
               <li>
                 <a class="card" href={`/${name}/${entry.id}/`}>
-                  <CardBanner slug={entry.id} />
+                  <CardBanner slug={entry.id} art={entry.data.image} />
                   <div class="card__body">
                     <h3>{entry.data.title}</h3>
                     <p>{entry.data.description}</p>

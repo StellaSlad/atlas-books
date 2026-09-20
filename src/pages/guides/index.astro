@@ -21,7 +21,7 @@ const entries = (await getCollection('guides')).sort(
           {entries.map((entry) => (
             <li>
               <a class="card" href={`/guides/${entry.id}/`}>
-                <CardBanner slug={entry.id} />
+                <CardBanner slug={entry.id} art={entry.data.image} />
                 <div class="card__body">
                   <h3>{entry.data.title}</h3>
                   <p>{entry.data.description}</p>

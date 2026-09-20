@@ -72,6 +72,16 @@ const factual = z.object({
    * See docs/06-style-guide.md on when a byline is honest.
    */
   author: z.string().optional(),
+
+  /**
+   * Banner image for this page's listing card, as a path under /public
+   * (e.g. "/banners/elimination.webp"). Omitted, the generated hexagon
+   * placeholder is drawn instead.
+   *
+   * Original or AI-generated artwork only. See docs/05-legal-and-placeholders.md
+   * -- no cover art, no publisher design language, no real likenesses.
+   */
+  image: z.string().optional(),
 });
 
 const character = factual.extend({
