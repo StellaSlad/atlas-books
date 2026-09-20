@@ -378,23 +378,31 @@ opportunity in the explanation-intent group.
 
 ### uf-020 — Max Wolfe
 **Group:** side. **Status:** name only, Fandom wiki.
-**Verdict:**
-**Correction:**
+**Verdict:** `skip` — owner, 2026-09-20 ("maybe Max is not so important")
+**Correction:** Dropped from the characters page. Revisit only if he turns out to
+matter more than expected.
 
 ### uf-021 — Gideon Drake
-**Group:** side. **Status:** name only, Fandom wiki.
-**Verdict:**
-**Correction:**
+**Group:** side.
+**Verdict:** `confirmed` — owner, 2026-09-20
+**Correction:** Owner supplied the material. Promoted to `c-035` and written up at
+`/characters/gideon-drake`, gated at `book1`, with the Book 2 material behind a
+nested spoiler drawer.
 
 ### uf-022 — Eilif
-**Group:** side. **Status:** the owner states she is Gideon Drake's mother.
-Nothing else known, and the spelling has not been checked against the text.
-**Verdict:**
-**Correction:**
+**Group:** side.
+**Verdict:** `confirmed` — owner, 2026-09-20, **with one open point**
+**Correction:** A mermaid, Gideon Drake's mother, who trades in deals. Promoted to
+`c-036` and mentioned on Gideon's page rather than given one of her own.
+
+**Still open: the spelling.** It is owner-supplied and no source in the table
+mentions her, so it has not been cross-checked against the text. Worth a glance
+before it appears anywhere more prominent.
 
 ### uf-023 — Ezra Fowler, for the characters page
-**Group:** side. **Status:** name is publisher-confirmed (`c-013`); role is not.
-See `uf-007` — two recaps give materially different accounts of his motive.
-**Verdict:**
-**Correction:**
+**Group:** side.
+**Verdict:** `confirmed` — owner, 2026-09-20
+**Correction:** Owner supplied the material. Promoted to `c-037`, written up at
+`/characters/ezra-fowler` with the ending behind a spoiler drawer. Also resolves
+`uf-007` and most of `uf-008`, and settles what Atlas is working toward (`c-012`).
 

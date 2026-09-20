@@ -23,12 +23,7 @@ const side = byGroup('side');
  */
 const PENDING = {
   society: [] as { name: string; note: string }[],
-  side: [
-    { name: 'Max Wolfe', note: 'Nothing verified yet' },
-    { name: 'Gideon Drake', note: 'Nothing verified yet' },
-    { name: 'Eilif', note: "Named as Gideon's mother. Nothing else verified" },
-    { name: 'Ezra Fowler', note: 'Only the name is publisher-confirmed' },
-  ],
+  side: [] as { name: string; note: string }[],
 };
 ---
 
@@ -144,9 +139,9 @@ const PENDING = {
           also gated, including his relationship with Parisa.
         </p>
         <p class="drawer-note">
-          What Atlas himself is working toward is still not stated here. The
-          sources that describe it disagree with each other. →{' '}
-          <a href="/sources/">How we source</a>
+          What Atlas himself is working toward is now on{' '}
+          <a href="/characters/atlas-blakely/">his page</a>, behind a further
+          drawer &mdash; and it is not what the Society would want.
         </p>
       </SpoilerBlock>
     </section>
@@ -182,25 +177,30 @@ const PENDING = {
         )
       }
 
-      <ul class="pending">
-        {
-          PENDING.side.map((p) => (
-            <li>
-              <strong>{p.name}</strong> <span>{p.note}</span>
-            </li>
-          ))
-        }
-      </ul>
+      {
+        PENDING.side.length > 0 && (
+          <ul class="pending">
+            {PENDING.side.map((p) => (
+              <li>
+                <strong>{p.name}</strong> <span>{p.note}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
 
       <SpoilerBlock summary="How these characters affect the ending" level="book1">
         <p>
-          Also empty, for the same reason. Ezra Fowler in particular is central to
-          how book one closes, and the two recaps that describe his role give
-          materially different accounts of his motive.
+          Gideon Drake can travel through dreams, which makes him the one person
+          able to reach somewhere the Society has not authorised him to be. What he
+          does with that in book two is on{' '}
+          <a href="/characters/gideon-drake/">his page</a>, behind a further drawer.
         </p>
         <p>
-          Publishing whichever version reads better would be guessing. →{' '}
-          <a href="/sources/">How we source</a>
+          Ezra Fowler is central to how book one closes, and the two widely-copied
+          recaps describing his role contradict each other — each caught half of it
+          and inferred the rest. What actually happens is on{' '}
+          <a href="/characters/ezra-fowler/">his page</a>, behind a further drawer.
         </p>
       </SpoilerBlock>
     </section>

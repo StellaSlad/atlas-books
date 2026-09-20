@@ -28,6 +28,22 @@ import { visit } from 'unist-util-visit';
  * every card whose body began with plain text, which is most of them.
  */
 const TYPES = new Set(['card', 'key']);
+
+/**
+ * Spoiler drawers, written in Markdown as:
+ *
+ *     > [!spoiler2] What happens to Libby
+ *     > Body text.
+ *
+ * Renders a <details> element — closed until asked for, needing no JavaScript,
+ * keyboard-accessible for free, and still in the DOM so it stays indexable.
+ * Matches the SpoilerBlock component used in .astro pages.
+ */
+const SPOILERS = {
+  spoiler1: 'The Atlas Six',
+  spoiler2: 'The Atlas Paradox',
+  spoiler3: 'The Atlas Complex',
+};
 const MARKER = /^\[!(\w+)\]\s*(.*)$/;
 
 function firstTextNode(node) {
@@ -106,7 +122,9 @@ export function rehypeCards() {
       const firstLine = (nl === -1 ? raw : raw.slice(0, nl)).trim();
 
       const m = MARKER.exec(firstLine);
-      if (!m || !TYPES.has(m[1])) return;
+      if (!m) return;
+      const isSpoiler = Object.prototype.hasOwnProperty.call(SPOILERS, m[1]);
+      if (!TYPES.has(m[1]) && !isSpoiler) return;
 
       const kind = m[1];
       const title = m[2].trim();
@@ -119,6 +137,39 @@ export function rehypeCards() {
       if (remainder.trim() || otherChildren.length) {
         text.value = remainder.replace(/^\n+/, '');
         rest.unshift(firstPara);
+      }
+
+      if (isSpoiler) {
+        node.tagName = 'details';
+        node.properties = { className: ['spoilerblock'] };
+        node.children = [
+          {
+            type: 'element',
+            tagName: 'summary',
+            properties: {},
+            children: [
+              {
+                type: 'element',
+                tagName: 'span',
+                properties: { className: ['spoilerblock__label'] },
+                children: [{ type: 'text', value: title || 'Spoilers' }],
+              },
+              {
+                type: 'element',
+                tagName: 'span',
+                properties: { className: ['spoilerblock__level'] },
+                children: [{ type: 'text', value: `Spoilers · ${SPOILERS[kind]}` }],
+              },
+            ],
+          },
+          {
+            type: 'element',
+            tagName: 'div',
+            properties: { className: ['spoilerblock__body'] },
+            children: rest,
+          },
+        ];
+        return;
       }
 
       node.tagName = 'aside';

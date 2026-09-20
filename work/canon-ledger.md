@@ -326,9 +326,16 @@ the six.
 **Confidence:** publishable
 
 **Notes:** That he has an agenda of his own is stated by Locus (High) and Pan
-Macmillan's own blurb (High), so the *existence* of a hidden agenda is
-publishable. Its **content** is not — the sources disagree on what he is actually
-trying to do. Do not characterise his plan beyond "he has one".
+Macmillan's own blurb (High), so the *existence* of a hidden agenda is publishable
+on an ungated page.
+
+**Updated 2026-09-20: the content of the plan is now known.** Per `c-037`
+(owner-verified), Atlas and Ezra Fowler were initiated in the same cohort, became
+best friends, and resolved to bring the Society down by causing something like a
+big bang and remaking the world from nothing. Ezra later betrayed him.
+
+This is Book 1 ending material. It may appear **only** behind a spoiler gate or
+drawer, never in a page summary, a meta description or an index listing.
 
 ---
 
@@ -803,4 +810,107 @@ and therefore gated. Do not summarise them on an ungated index page.
 **Recorded at the level of detail supplied and no further.** Do not invent which
 cycle he was initiated in, what specifically he had to do, what the fracture is,
 or what the archives have given him. None of that was stated.
+
+---
+
+### c-035 — Gideon Drake
+
+**Claim:** Gideon Drake is Nico de Varona's best friend. His mother is Eilif, a
+mermaid; his father is an unnamed satyr, and Gideon assumes he has paternal
+half-siblings around the world whom that father ignores. He grew up in Cape
+Breton, Nova Scotia.
+
+His parentage gives him the ability to travel through dreams. It also leaves him
+unable to anchor himself to the waking world; Nico does that for him, and calls
+him "his problem". Nico has repeatedly risked himself for Gideon — the first time
+Nico changed from human to falcon was for him, and that transformation killed
+Nico, whose magic was strong enough to sustain him through it. Nico does not know
+this.
+
+After Nico enters the Society they stay in contact through Nico's dreams and by
+text message.
+
+**Category:** character
+
+**Sources:**
+- `definitive` The Atlas Six / The Atlas Paradox — owner-verified against the text, 2026-09-20
+
+**Confidence:** definitive — owner-verified
+
+**Used on:** `/characters/gideon-drake`
+
+**Notes:** Resolves `uf-021`.
+
+**The falcon detail is masked inline** on the page even though the page is already
+gated at `book1`. Nico dying in his first transformation, and not knowing it, is a
+larger reveal than the rest of the entry and does not belong in a paragraph a
+reader might skim.
+
+Do not state which book each element comes from — that was not supplied.
+
+### c-036 — Eilif
+
+**Claim:** Eilif is a mermaid and Gideon Drake's mother. She makes deals: Gideon
+obtained Nico's location from her in exchange for a promise, which she later
+called in.
+
+**Category:** character
+
+**Sources:**
+- `definitive` The Atlas Paradox — owner-verified against the text, 2026-09-20
+
+**Confidence:** definitive — owner-verified
+
+**Used on:** `/characters/gideon-drake`
+
+**Notes:** Resolves `uf-022`. Handled as a mention on Gideon's page rather than a
+page of her own — there is not enough to justify one, and the owner asked for a
+mention.
+
+**Spelling is owner-supplied and has not been cross-checked** against the text or
+any web source; no source in the table mentions her at all. Worth confirming
+before it appears anywhere prominent.
+
+The terms of her deal are Book 2 material and live behind the spoiler drawer on
+Gideon's page.
+
+---
+
+### c-037 — Ezra Fowler
+
+**Claim:** Ezra Fowler is Libby Rhodes's boyfriend and a researcher at the New
+York University for Magical Arts (NYUMA). As a medeian he is mediocre. When Libby
+takes a short break from the Society he asks what she is doing; she is forbidden
+to tell him, and they fight.
+
+**Book 1 ending.** Ezra abducts Libby into 1989. He was initiated in the same
+cohort as Atlas Blakely and the two became best friends; together they resolved to
+bring the Society down by causing something like a big bang and remaking the world
+from nothing. Ezra then betrayed Atlas. He takes Libby because he believes Atlas's
+plan cannot work without her, and allies himself with the Society's other enemies.
+
+**Category:** character, plot
+
+**Sources:**
+- `definitive` The Atlas Six — owner-verified against the text, 2026-09-20
+- `medium` [Fandom wiki](https://the-atlas-six.fandom.com/wiki/Category:Characters) — 2026-09-20 — corroborates the university's name as the New York University for Magical Arts (NYUMA), which the owner supplied but was unsure of
+
+**Confidence:** definitive — owner-verified
+
+**Used on:** `/characters/ezra-fowler`
+
+**Notes:** Supersedes `c-013`, which held only the name, and resolves `uf-007`,
+`uf-023` and the bulk of `uf-008`.
+
+**This explains why the two medium sources contradicted each other.** SuperSummary
+had him posing as Libby's boyfriend and acting as Atlas's accomplice; Recaptains
+had him a former initiate who faked his death and took Libby to keep her safe.
+Each caught part of it and inferred the rest. The relationship was real, and by
+the end he is a defector rather than an accomplice. A good demonstration of why
+two disagreeing medium sources are not averaged into a confident middle.
+
+**It also resolves what Atlas is working toward** — see the note added to `c-012`.
+
+The abduction, the shared cohort and the plan are all Book 1 ending material and
+live behind a spoiler drawer.
 

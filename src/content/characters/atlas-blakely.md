@@ -8,8 +8,13 @@ author: Stella Slad
 characterName: Atlas Blakely
 role: "The Caretaker: he chooses the six, and he has a reason he does not share"
 accent: '#7a6a3f'
-claimKeys: ["c-001", "c-002", "c-003", "c-004", "c-012"]
+claimKeys: ["c-001", "c-002", "c-003", "c-004", "c-012", "c-037"]
 sources:
+  - key: books-primary
+    title: The Atlas Six
+    publisher: Primary text, read by the author of this page
+    tier: definitive
+    accessed: 2026-09-20
   - key: panmac-complex
     title: The Atlas Complex
     publisher: Pan Macmillan
@@ -50,10 +55,17 @@ Locus's review of book one noted the larger conspiracy he appears to be part of,
 and by the trilogy's conclusion the publisher's own description has him pursuing a
 plan that endangers the world.
 
-What that plan actually is, this site does not state. The available sources
-disagree about it, and describing it confidently on the strength of a summary
-nobody has verified is exactly the failure this site is built to avoid. →
-[How we source](/sources/)
+> [!spoiler1] What Atlas is actually trying to do
+> He and Ezra Fowler were initiated in the same cohort and became best friends.
+> Together they decided to bring the Society down — to cause something like a big
+> bang and remake the world from nothing.
+>
+> Ezra then betrayed him, and abducts Libby Rhodes because he believes the plan
+> cannot work without her.
+>
+> Which reframes the whole character. Atlas is not the Society's loyal servant
+> quietly exploiting it. He is trying to destroy it, and the six he selects are
+> instruments of that rather than of its continuation.
 
 ## The reading that makes most sense of him
 

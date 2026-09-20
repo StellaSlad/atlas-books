@@ -4,8 +4,13 @@ description: Straight answers to what readers actually search — is it YA, is i
 pubDate: 2026-09-20
 spoilerLevel: none
 author: Stella Slad
-claimKeys: ["c-001", "c-002", "c-003", "c-004", "c-005", "c-016", "c-017", "c-019", "c-025", "c-027", "c-028"]
+claimKeys: ["c-001", "c-002", "c-003", "c-004", "c-005", "c-016", "c-017", "c-019", "c-025", "c-027", "c-028", "c-037"]
 sources:
+  - key: books-primary
+    title: The Atlas Six
+    publisher: Primary text, read by the author of this page
+    tier: definitive
+    accessed: 2026-09-20
   - key: macmillan-atlassix
     title: The Atlas Six
     publisher: Macmillan
@@ -164,13 +169,19 @@ That makes him the obvious answer, which is the problem with it. →
 
 ## Who dies in The Atlas Six?
 
-**This site does not answer that yet** — so there is nothing to hide from you
-here.
+The premise says one of the six must be eliminated, and that eliminated means
+killed. What happens in this particular cycle is not that.
 
-The ending rests on sources that have not been verified to the standard used on
-this site, and two of them disagree with each other. Guessing would be worse than
-leaving it open. It will be answered, spoiler-gated, once the plot pages are
-written. → [How we source](/sources/)
+> [!spoiler1] What actually happens
+> The elimination does not go the way the rule describes. Libby Rhodes disappears
+> rather than being killed — she is abducted by Ezra Fowler, and taken to 1989.
+>
+> The site does not go further than that here. The plot pages are not written yet,
+> and the widely-copied summaries of this ending contradict each other, so
+> anything beyond the above would be repeating a guess. →{' '}
+> [How we source](/sources/)
+
+*Fuller version: [Ezra Fowler](/characters/ezra-fowler/).*
 
 ## What is The Atlas Six based on?
 
