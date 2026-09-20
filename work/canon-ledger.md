@@ -672,3 +672,88 @@ The owner's reading of the scene — that pride in failure rates mistakes
 gatekeeping for rigour — is interpretation rather than plot fact, and is presented
 as argument on the page, not as a claim about what the text says.
 
+---
+
+## Comparison books
+
+Added 2026-09-20. These describe *other* books, and the same rule applies: the
+site states only what a High-tier source says. Neither the owner nor the drafting
+agent has read these four, so the comparison pages argue about **structure,
+premise and documented reception** and say so, rather than affecting the intimacy
+of a reader who has finished them.
+
+### c-030 — The Secret History (Donna Tartt, 1992)
+
+**Claim:** Six Classics students at a small elite Vermont college are selected by
+their professor, Julian Morrow, on intellect, connections and wealth. It is an
+inverted detective story: the killing of Bunny Corcoran and the identity of those
+responsible are given at the outset, and the book then shows how it happened. It
+is credited with originating dark academia.
+
+**Sources:** `high` [Wikipedia — The Secret History](https://en.wikipedia.org/wiki/The_Secret_History) — 2026-09-20. Corroborated for the comp-title framing by `high` Macmillan (`c-021`).
+
+**Confidence:** publishable
+
+**Notes:** The structural parallel is exact enough to be worth stating plainly:
+**six people, chosen by a gatekeeper, and a death inside the group.** That is not
+a vibes comparison, and it is the strongest comparison page available.
+
+### c-031 — If We Were Villains (M. L. Rio, 2017)
+
+**Claim:** Seven fourth-year acting students at a classical conservatory live
+together; a student named Richard dies suspiciously and the group conceals it as
+an accident. Framed as a retrospective confession — Oliver Marks recounts it to a
+detective on release after ten years in prison. Reception was mixed; the *New York
+Times* called it at once good and bad, Kirkus melodramatic and suspenseful.
+Frequently compared to *The Secret History*.
+
+**Sources:** `high` [Wikipedia — If We Were Villains](https://en.wikipedia.org/wiki/If_We_Were_Villains) — 2026-09-20
+
+**Confidence:** publishable
+
+**Notes:** Report the mixed reception honestly; a comparison page that oversells a
+book it has not read is worse than no page.
+
+### c-032 — Ninth House (Leigh Bardugo, 2019)
+
+**Claim:** Set at Yale, where eight secret societies practise occult magic. Galaxy
+"Alex" Stern — a twenty-year-old high school dropout and trauma survivor who can
+see ghosts — is offered a full ride and recruited into Lethe, the ninth house,
+which polices the others. Won the 2020 Goodreads Choice Award for Fantasy.
+
+**Sources:** `high` [Wikipedia — Ninth House](https://en.wikipedia.org/wiki/Ninth_House) — 2026-09-20
+
+**Confidence:** publishable
+
+**Notes:** Closest of the four on *institutional magic*. The page's own URL is
+`/wiki/Ninth_House`; `/wiki/Ninth_House_(novel)` returns 404.
+
+The sharp contrast: Alex is an outsider admitted **because** of an ability nobody
+else has, and placed there to watch the societies. The Atlas six are competing to
+get **into** one. Wikipedia does not identify themes, so do not assert any.
+
+### c-033 — The Umbrella Academy (Gerard Way and Gabriel Bá, 2007)
+
+**Claim:** A Dark Horse comics series. Forty-three superpowered infants are born
+simultaneously to unconnected women; Sir Reginald Hargreeves, an extraterrestrial
+in disguise, adopts seven and trains them as superheroes against an unspecified
+apocalypse. His harsh training causes lasting psychological damage. The team
+disbands and reunites as adults after his death, when one sibling becomes a
+supervillain. Won the 2007 Eisner Award for Best Limited Series. Described as
+absurdist superhero work mixing science fantasy, magical realism, black comedy and
+absurdism. Adapted by Netflix, premiering February 2019, four seasons through 2024.
+
+**Sources:** `high` [Wikipedia — The Umbrella Academy](https://en.wikipedia.org/wiki/The_Umbrella_Academy) — 2026-09-20. `high` Macmillan (`c-021`) for its status as the publisher's own comp title.
+
+**Confidence:** publishable
+
+**Notes:** Half of Macmillan's own pitch, so this page has a sourced reason to
+exist that the others do not.
+
+**It is a comic, not a novel** — state that early, because a reader arriving from
+the Netflix series may not know, and a comparison page that blurs the two is
+useless.
+
+Do not assert that Hargreeves numbers the children, or any detail of the
+adaptation's plot. Neither was stated by the source consulted.
+

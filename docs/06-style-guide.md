@@ -48,6 +48,24 @@ dangerous thing, wrap it in `||double pipes||` and leave the page at the level i
 *rest* deserves. Gating a page that is 90% safe costs you readers who would have
 been fine.
 
+**Card callouts** highlight a block that should not read as body text:
+
+```markdown
+> [!card] Optional title
+> Body text.
+
+> [!key] The single thing to take away
+> Body text.
+```
+
+Adjacent cards are grouped automatically and laid side by side on wide screens,
+so two or three short cards read as a set. Use `[!card]` for parallel blocks —
+this book versus that one, who should read it, what is confirmed against what is
+not — and `[!key]` once per page at most, for the line you would want quoted.
+
+Cards are for structure, not emphasis. A card around an ordinary paragraph just
+makes the page noisier.
+
 **Author material goes in a display aside** — a Markdown blockquote, with an
 attribution line as a second paragraph. These render without quotation marks on
 purpose: the text is paraphrase, not Blake's exact words, and dressing a

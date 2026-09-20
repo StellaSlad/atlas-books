@@ -82,30 +82,39 @@ many secret societies it has.
 A recommendation that satisfies three of those four will land. One that matches
 only the tweed will not.
 
-## What this site will and will not tell you
+## The comparisons
 
-The titles that come up most often alongside *The Atlas Six* are *The Secret
-History*, *If We Were Villains*, *Ninth House* and *Babel*.
+Each of these argues a specific structural claim rather than listing vibes.
 
-**This site is not going to tell you what those books are like until it can do it
-properly.** Comparison essays here argue a position, and arguing a position about
-a book requires having read it. Recycling received opinion is exactly what the
-algorithmic lists already do, and doing it in better prose would not make it more
-useful to you.
+> [!card] [The Secret History](/compared/the-secret-history/)
+> The structural ancestor, and the closest match. Six students, chosen by a
+> gatekeeper, and a death inside the group. Both books refuse suspense — about
+> opposite things.
 
-Individual comparison pieces are planned and will appear here as they are
-written. In the meantime, the list above is offered as *what people commonly
-recommend*, which is a fact about the conversation, not a judgement about the
-books.
+> [!card] [The Umbrella Academy](/compared/the-umbrella-academy/)
+> The other half of the publisher's own pitch, and a comic rather than a novel.
+> Same skeleton, opposite temperature.
 
-## The one comparison ready now
+> [!card] [Ninth House](/compared/ninth-house/)
+> Closest on institutional magic, and an exact inversion: an outsider sent to
+> watch an establishment, against insiders competing to join one.
 
-The most common reference point for anyone who has not read dark academia is
-Harry Potter, and it is the one that misleads most.
+> [!card] [If We Were Villains](/compared/if-we-were-villains/)
+> A closed group and a death among them. Rio's group has something to confess;
+> Blake's has nowhere to put the guilt.
 
-[Why The Atlas Six is not the magic school story you are
-expecting](/compared/not-harry-potter/) — a contrast piece rather than a
-similarity one.
+> [!card] [Not Harry Potter](/compared/not-harry-potter/)
+> A contrast piece, not a similarity one. The reference point most new readers
+> bring, and the one that misleads most.
+
+**How far to trust these.** The Harry Potter piece argues from a personal reading.
+The other four argue from the documented premise, structure and reception of both
+books — which supports claims about architecture, and does not support claims
+about how a book feels to read. Each page says so at its foot, and each will be
+rewritten once the book has been read properly.
+
+That is a narrower basis than a critic would claim. It is still a great deal more
+than a co-purchase algorithm knows.
 
 *Also useful: [what dark academia actually
 means](/analysis/what-dark-academia-actually-means/), which sets out the

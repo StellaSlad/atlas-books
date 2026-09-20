@@ -2,6 +2,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { rehypeInlineSpoiler } from './src/plugins/rehype-inline-spoiler.mjs';
+import { rehypeCards } from './src/plugins/rehype-cards.mjs';
 
 // Chosen 2026-09-20, but PROVISIONAL: the domain is not registered yet and the
 // trademark search has not been run. Every canonical URL and the sitemap are
@@ -57,7 +58,7 @@ export default defineConfig({
   // Lets plain Markdown mask a single passage with ||double pipes||, so a mostly
   // safe page does not have to gate itself entirely. Local plugin, no dependency.
   markdown: {
-    rehypePlugins: [rehypeInlineSpoiler],
+    rehypePlugins: [rehypeInlineSpoiler, rehypeCards],
   },
 
   integrations: [sitemap()],

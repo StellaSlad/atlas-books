@@ -49,13 +49,26 @@ literary argument from background knowledge is the same failure the protocol ban
 for Atlas Six itself. Getting *The Secret History* wrong damages the site exactly
 as much as getting Atlas Six wrong.
 
+**Revised again 2026-09-20.** Four comparison pages now ship, on a narrower basis
+than originally planned: they argue from the documented premise, structure and
+reception of both books rather than from a personal reading. Each page states that
+at its foot, and the hub page states it too. This supports claims about
+architecture and does not support claims about how a book feels to read — which is
+a real limit, and still far more than the co-purchase algorithms that own this
+query offer.
+
 | Slug | Tier | Note |
 | --- | --- | --- |
-| `/compared/not-harry-potter` | **1** | **Explicit contrast piece.** "Why this is not the magic school story you're expecting", never a similarity listicle. The owner has read it, so it can argue a real position |
-| `/compared/the-secret-history` | 2 | Highest-value of the deferred set — it is the publisher's own comp title. Read this one first |
-| `/compared/if-we-were-villains` | 2 | Deferred |
-| `/compared/ninth-house` | 2 | Deferred |
-| `/compared/babel` | 2 | Deferred |
+| `/compared/not-harry-potter` | **1** | **Explicit contrast piece**, never a similarity listicle. Argues from a personal reading |
+| `/compared/the-umbrella-academy` | **1** | Half the publisher's own comp title, and the owner knows it. **State early that it is a comic, not a novel** |
+| `/compared/the-secret-history` | **1** | The structural ancestor and the strongest of the set: six students, chosen by a gatekeeper, a death inside the group |
+| `/compared/ninth-house` | **1** | Closest on institutional magic; an exact inversion of who the outsider is |
+| `/compared/if-we-were-villains` | **1** | Closed group, a death, a confession frame — against Atlas's contract |
+| `/compared/babel` | Cut | The keyword research found no evidence of demand (`babel olivie blake` returns zero suggestions) and it is absent from the protocol's source table |
+
+**Rewrite these once the books have been read.** The pages are honest about their
+basis, but a comparison argued from a real reading is a better page, and the note
+at the foot of each is a standing promise to replace it.
 
 **The head term is still captured**, via `/guides/books-like-the-atlas-six`. That
 page works without having read the comparison books, because it reports *which
