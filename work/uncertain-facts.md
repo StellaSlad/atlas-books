@@ -8,8 +8,9 @@ and Correction, and hand the file back. Anything you can't check, mark `skip` an
 the claim stays off the site.
 
 **Stage 1 run:** 2026-09-20. 18 items raised.
-**Owner pass 1:** 2026-09-20 — 3 resolved (`uf-001`, `uf-002`, `uf-006`).
-15 open, 1 blocking (`uf-014`).
+**Owner pass 1:** 2026-09-20 — 4 resolved (`uf-001`, `uf-002`, `uf-006`,
+`uf-014`). 14 open, **none blocking**. Tier 1 is clear to build, minus
+`/news/adaptation`, which was cut.
 
 ---
 
@@ -121,7 +122,8 @@ fan site.
 
 **How to check:** not a books question.
 
-**Verdict:** `partly` — owner, 2026-09-20. **Still blocking.**
+**Verdict:** `skip` — owner, 2026-09-20. **Page dropped from Tier 1; no longer
+blocking.** Revisit if a citable source turns up.
 
 **Correction:** The owner reports **Amazon dropped the deal**. This is almost
 certainly right and settles that the page must not use the present tense. But it

@@ -86,9 +86,14 @@ Real names, placeholder art. See `05-legal-and-placeholders.md`.
 
 ### News
 
-| Slug | Content |
-| --- | --- |
-| `/news/adaptation` | Adaptation status. **Publisher- and Wikipedia-level facts only.** No cast, no dates, no network commitments unless a High source states them explicitly. Add a visible "last verified" date — this is the page that goes stale fastest |
+**Cut from Tier 1 on 2026-09-20.** `/news/adaptation` was in the launch set, but
+Stage 1 found the adaptation unreportable: every available source dates from
+2021–2022, and the owner's information that Amazon dropped the deal could not be
+cited. The site can state neither that a series is in development nor that it was
+cancelled. See `work/uncertain-facts.md` `uf-014`.
+
+Scaffold the `news` collection and route so the section exists, but ship no pages
+in it. Revisit when there is something citable to report.
 
 ---
 
@@ -104,6 +109,7 @@ against Books 1 and 2.
 | `/plot/the-atlas-complex` | **Ships as a stub only.** Owner does not have Book 3 |
 | `/theories/[slug]` | Needs plot pages to link against |
 | `/compared/a-deadly-education`, `/compared/a-darker-shade-of-magic` | Lower priority comparisons |
+| `/news/adaptation` | A citable source on the adaptation's current status |
 
 Build the `/plot` collection and route in Stage 2 so the structure exists, with
 each page as a marked stub. Do not write recap prose.
