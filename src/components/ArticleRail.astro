@@ -18,12 +18,25 @@ interface Props {
 const { headings, data } = Astro.props;
 
 const sections = headings.filter((h) => h.depth === 2);
-const strong = data.sources.filter(
-  (s: any) => s.tier === 'definitive' || s.tier === 'high',
-).length;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <aside class="rail" aria-label="About this piece">
+  <div class="rail__byline">
+    {data.author && <p class="rail__author">{data.author}</p>}
+    <p class="rail__date">
+      {fmt(data.pubDate)}
+      {data.updatedDate && <><br />updated {fmt(data.updatedDate)}</>}
+    </p>
+    {
+      data.draftStatus === 'needs-review' && (
+        <p class="rail__status">Awaiting review</p>
+      )
+    }
+  </div>
+
   {
     sections.length > 1 && (
       <nav class="rail__nav" aria-label="Sections">
@@ -39,13 +52,13 @@ const strong = data.sources.filter(
     )
   }
 
-  {/* Sources only. The spoiler level used to sit here too, but the gate or
-      banner at the top of the article already says it far more visibly. */}
+  {/* A jump link to the sources block, nothing more. The tier breakdown used to
+      sit here; it is editorial bookkeeping, and the reader can see the tiers
+      themselves in the block it links to. */}
   <dl class="rail__facts">
     <dt>Sources</dt>
     <dd>
       <a href="#sources">{data.sources.length} cited</a>
-      {strong > 0 && <span class="rail__sub">{strong} high tier or better</span>}
       {
         data.pendingItems && data.pendingItems.length > 0 && (
           <span class="rail__pending">{data.pendingItems.length} still unverified</span>
@@ -60,6 +73,26 @@ const strong = data.sources.filter(
     margin-block-end: 2.5rem;
     font-size: 0.82rem;
     line-height: 1.5;
+  }
+
+  .rail__byline {
+    margin-block-end: 1.1rem;
+    padding-block-end: 1.1rem;
+    border-block-end: 1px solid var(--rule);
+  }
+  .rail__author {
+    margin: 0;
+    font-family: var(--font-display-stack);
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .rail__date,
+  .rail__status {
+    margin: 0.15rem 0 0;
+    color: var(--ink-soft);
+  }
+  .rail__status {
+    color: var(--warn);
   }
 
   .rail__heading {
@@ -112,11 +145,6 @@ const strong = data.sources.filter(
   }
   .rail__facts dd {
     margin: 0;
-  }
-  .rail__sub {
-    display: block;
-    color: var(--ink-soft);
-    font-size: 0.76rem;
   }
   .rail__pending {
     display: block;
