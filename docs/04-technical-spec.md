@@ -170,8 +170,45 @@ Note in that file that the domain and site name are still unchosen — the check
 puts keyword research and a trademark search first, and the config should use a
 clearly marked placeholder until the owner decides.
 
+## Deleted content keeps building — read this before Stage 3
+
+Astro's content layer keeps a persistent store at
+**`node_modules/.astro/data-store.json`**. Deleting or renaming a Markdown file
+does **not** remove it from the store, so the page carries on building from a
+source file that no longer exists. Clearing `.astro/` and `dist/` does not help,
+because that is not where the store lives.
+
+This was found during Stage 2 by deleting a test fixture and watching the page
+keep appearing in `dist/` and in the sitemap across three clean rebuilds.
+
+It matters here because Stage 3 will rename and delete content files, and a stale
+page is worse than a missing one: it is a live URL, in the sitemap, that nobody
+can edit because its source is gone.
+
+```bash
+npm run rebuild   # clean + build, use this after deleting or renaming content
+```
+
+`npm run clean` removes `dist/`, `.astro/` and the data store. If a page appears
+in `dist/` that has no corresponding file in `src/content/`, this is why.
+
+## Verified in Stage 2
+
+The citation gate was tested rather than assumed, with a throwaway fixture:
+
+| Case | Result |
+| --- | --- |
+| Factual page with one source | Build fails — schema, `Array must contain at least 2 element(s)` |
+| Two sources, both `medium` tier | Build fails — `SourcesBlock` throws, exit code 1, nothing emitted |
+| Two `high` tier sources | Builds and emits normally |
+
+The middle case matters most: exit code 1 means Cloudflare Pages rejects the
+deploy rather than publishing an under-sourced page.
+
 ## Definition of done for Stage 2
 
 `npm run build` passes with the full scaffold and zero content pages. Layouts,
 components, schemas, sitemap, robots.txt and 404 all present. Then, and only
 then, start writing content.
+
+**Met on 2026-09-20:** 8 pages built, exit 0.

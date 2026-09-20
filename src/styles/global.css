@@ -1,0 +1,211 @@
+/* Design tokens. Light is the default; dark is layered on underneath so a
+   reader who prefers it gets it without a flash, and an explicit data-theme
+   always wins. */
+:root {
+  --bg: #fbfaf8;
+  --surface: #f2efea;
+  --ink: #1e1c1a;
+  --ink-soft: #5d5852;
+  --rule: #ddd7cf;
+  --accent: #6b4f8a;
+  --accent-soft: #8a6fa8;
+
+  --safe: #3f7d5a;
+  --safe-bg: #eaf3ee;
+  --warn: #a8622a;
+  --warn-bg: #f8efe6;
+
+  --font-body: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --font-display: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --measure: 42rem;
+  --measure-wide: 64rem;
+  --gutter: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #16151a;
+    --surface: #211f27;
+    --ink: #eae7e2;
+    --ink-soft: #a29c96;
+    --rule: #34313b;
+    --accent: #b79ad6;
+    --accent-soft: #9a7cbb;
+
+    --safe: #7fc09a;
+    --safe-bg: #1c2a23;
+    --warn: #dfa06a;
+    --warn-bg: #2b2119;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #16151a;
+  --surface: #211f27;
+  --ink: #eae7e2;
+  --ink-soft: #a29c96;
+  --rule: #34313b;
+  --accent: #b79ad6;
+  --accent-soft: #9a7cbb;
+
+  --safe: #7fc09a;
+  --safe-bg: #1c2a23;
+  --warn: #dfa06a;
+  --warn-bg: #2b2119;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  /* No horizontal scroll at phone width, whatever a page puts inside. */
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+}
+
+h2 {
+  margin-block: 2.5rem 0.75rem;
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.6rem);
+}
+
+h3 {
+  margin-block: 1.75rem 0.5rem;
+  font-size: 1.15rem;
+}
+
+p,
+ul,
+ol {
+  margin-block: 0 1.15rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block-end: 1.5rem;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.5rem 0.65rem;
+  border-block-end: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 3px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
+/* Shared page shells. */
+.page {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 2.5rem var(--gutter) 0;
+}
+
+.page--wide {
+  max-width: var(--measure-wide);
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card h3 {
+  margin-block: 0.6rem 0.2rem;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.card:hover h3 {
+  color: var(--accent);
+}
+
+.empty {
+  padding: 1.25rem;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

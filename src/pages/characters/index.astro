@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CharacterArt from '../../components/CharacterArt.astro';
+
+const entries = (await getCollection('characters')).sort((a, b) =>
+  a.data.characterName.localeCompare(b.data.characterName),
+);
+---
+
+<BaseLayout
+  title="Characters"
+  description="Who the six candidates of the Alexandrian Society are, what each one is for in the story, and how they are set against each other."
+>
+  <div class="page page--wide">
+    <h1>Characters</h1>
+    <p class="lede">
+      Six candidates, five places. These pages are about what each character is
+      for in the story rather than a list of statistics &mdash; the flat reference
+      data is well covered elsewhere.
+    </p>
+
+    <p class="note">
+      Artwork here is placeholder. Original illustrations are coming; nothing on
+      this site reproduces official cover art or promotional images.
+    </p>
+
+    {
+      entries.length === 0 ? (
+        <p class="empty">Nothing here yet. These pages are being written.</p>
+      ) : (
+        <ul class="card-grid">
+          {entries.map((entry) => (
+            <li>
+              <a class="card" href={`/characters/${entry.id}/`}>
+                <CharacterArt
+                  name={entry.data.characterName}
+                  slug={entry.id}
+                  accent={entry.data.accent}
+                  art={entry.data.art}
+                  compact
+                />
+                <h3>{entry.data.characterName}</h3>
+                <p>{entry.data.role}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .note {
+    margin-block-end: 2.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+</style>

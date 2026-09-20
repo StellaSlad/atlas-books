@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+
+const collections = ['analysis', 'compared', 'guides'] as const;
+const all = (
+  await Promise.all(
+    collections.map(async (name) =>
+      (await getCollection(name)).map((entry) => ({ entry, name })),
+    ),
+  )
+).flat();
+
+const latest = all
+  .sort((a, b) => b.entry.data.pubDate.valueOf() - a.entry.data.pubDate.valueOf())
+  .slice(0, 6);
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <div class="page page--wide">
+    <h1>{SITE.tagline}</h1>
+
+    <p class="lede">
+      Essays, comparisons and guides for readers of <em>The Atlas Six</em>,
+      <em>The Atlas Paradox</em> and <em>The Atlas Complex</em>. Written by a
+      reader, sourced page by page, and unaffiliated with anyone official.
+    </p>
+
+    <section class="intro">
+      <h2>Start here</h2>
+      <ul class="start">
+        <li><a href="/guides/">New to the series?</a> What you are getting into, spoiler-free.</li>
+        <li><a href="/analysis/">Finished book one?</a> What the elimination mechanic is actually doing.</li>
+        <li><a href="/compared/">Liked it?</a> What it really shares with the books it gets shelved beside.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Latest</h2>
+      {
+        latest.length === 0 ? (
+          <p class="empty">
+            Nothing published yet. The first pages are being written and checked.
+          </p>
+        ) : (
+          <ul class="card-grid">
+            {latest.map(({ entry, name }) => (
+              <li>
+                <a class="card" href={`/${name}/${entry.id}/`}>
+                  <h3>{entry.data.title}</h3>
+                  <p>{entry.data.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <section class="sourcing">
+      <h2>How this site works</h2>
+      <p>
+        Every factual claim here traces to a named source, listed at the foot of
+        the page it appears on. Where something could not be verified, the page
+        says so rather than guessing. <a href="/sources/">More on that</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .start {
+    padding-inline-start: 1.1rem;
+  }
+  .start li {
+    margin-block-end: 0.5rem;
+  }
+  .sourcing {
+    max-width: var(--measure);
+    margin-block-start: 3.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--rule);
+  }
+</style>

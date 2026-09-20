@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('guides')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title="Guides" description="Reading order, a spoiler-free guide for new readers, and where to start with Olivie Blake’s Atlas trilogy.">
+  <div class="page page--wide">
+    <h1>Guides</h1>
+    <p class="lede">Practical answers for people deciding whether to start, or coming back after a gap.</p>
+
+    {
+      entries.length === 0 ? (
+        <p class="empty">Nothing here yet. These pages are being written.</p>
+      ) : (
+        <ul class="card-grid">
+          {entries.map((entry) => (
+            <li>
+              <a class="card" href={`/guides/${entry.id}/`}>
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>

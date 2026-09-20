@@ -1,0 +1,30 @@
+---
+import { DISCLAIMER } from '../config';
+
+interface Props {
+  /** The about page renders it larger; the footer renders it small. */
+  prominent?: boolean;
+}
+const { prominent = false } = Astro.props;
+---
+
+<p class="disclaimer" class:list={[{ 'disclaimer--prominent': prominent }]}>
+  {DISCLAIMER}
+</p>
+
+<style>
+  .disclaimer {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .disclaimer--prominent {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+</style>

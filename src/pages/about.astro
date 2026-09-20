@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="An unofficial, fan-made guide to Olivie Blake's Atlas trilogy. Who runs it, what it will and will not publish, and how to ask for a correction."
+>
+  <div class="page">
+    <h1>About this site</h1>
+
+    <Disclaimer prominent />
+
+    <h2>What this is</h2>
+    <p>
+      A fan-made guide to Olivie Blake&rsquo;s Atlas trilogy: interpretation
+      essays, comparisons with the books it gets shelved beside, and practical
+      guides for new and returning readers.
+    </p>
+    <p>
+      It is written by a reader, not by anyone connected to the author or her
+      publishers. If you want the official pages, go to
+      <a href="https://www.olivieblake.com/" rel="nofollow noopener" target="_blank">olivieblake.com</a>
+      or your local Tor or Pan Macmillan site.
+    </p>
+
+    <h2>What it will not do</h2>
+    <ul>
+      <li>Reproduce text from the books. Summaries here are written from scratch.</li>
+      <li>
+        Use official cover art or promotional images. Artwork on this site is
+        original, and the character illustrations are placeholders until real
+        ones exist.
+      </li>
+      <li>Claim to be official, endorsed, or to have inside information.</li>
+      <li>Sell anything using the series&rsquo; names or characters.</li>
+    </ul>
+
+    <h2>Sourcing</h2>
+    <p>
+      Every factual claim traces to a named source, listed at the foot of the page
+      it appears on, with the date it was last checked. Where something could not
+      be confirmed, the page leaves it out or says it is unconfirmed.
+      <a href="/sources/">The full method is here</a>.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If something here is wrong, it should be fixed. Fan sites accumulate errors
+      by copying each other, and this one is trying not to. Corrections are
+      welcome and will be made, with the page&rsquo;s last-updated date changed to
+      reflect it.
+    </p>
+    <p class="contact">
+      Contact: <span class="tbd">CONTACT-TBD</span>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact {
+    padding: 0.85rem 1rem;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+    font-size: 0.92rem;
+  }
+  .tbd {
+    font-family: var(--font-ui);
+    color: var(--warn);
+  }
+</style>

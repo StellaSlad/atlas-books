@@ -1,0 +1,145 @@
+---
+/**
+ * Renders the Sources block at the foot of a factual page.
+ *
+ * SECOND HALF OF THE CITATION GATE. The content schema guarantees at least two
+ * sources; this guarantees at least one of them is High tier or better. A page
+ * resting entirely on medium sources fails the build here, loudly, rather than
+ * publishing quietly.
+ *
+ * Do not soften this to get a build passing. See
+ * docs/02-anti-hallucination-protocol.md.
+ */
+interface Source {
+  key: string;
+  title: string;
+  publisher: string;
+  url: string;
+  tier: string;
+  accessed: Date;
+}
+
+interface Props {
+  sources: Source[];
+  claimKeys: string[];
+  pendingItems?: string[];
+  pageId: string;
+}
+
+const { sources, claimKeys, pendingItems = [], pageId } = Astro.props;
+
+const STRONG_TIERS = ['definitive', 'high'];
+const hasStrongSource = sources.some((s) => STRONG_TIERS.includes(s.tier));
+
+if (!hasStrongSource) {
+  throw new Error(
+    `[citation gate] "${pageId}" cites ${sources.length} source(s) but none is ` +
+      `'definitive' or 'high' tier. The protocol requires at least one High-tier ` +
+      `source plus an independent corroborator. Tiers present: ` +
+      `${sources.map((s) => s.tier).join(', ')}. ` +
+      `Fix the sourcing -- do not weaken this check.`,
+  );
+}
+
+if (claimKeys.length === 0) {
+  throw new Error(
+    `[citation gate] "${pageId}" declares no claimKeys. Every factual page must ` +
+      `name the canon-ledger entries it rests on.`,
+  );
+}
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const lastVerified = sources.reduce(
+  (latest, s) => (s.accessed > latest ? s.accessed : latest),
+  sources[0].accessed,
+);
+---
+
+<section class="sources" aria-labelledby={`sources-${pageId}`}>
+  <h2 id={`sources-${pageId}`}>Sources</h2>
+
+  <p class="sources__note">
+    Everything stated as fact on this page traces to one of these. Interpretation
+    is labelled as such where it appears.
+  </p>
+
+  <ol class="sources__list">
+    {
+      sources.map((s) => (
+        <li>
+          <a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a>
+          <span class="sources__pub">{s.publisher}</span>
+          <span class="sources__tier" data-tier={s.tier}>{s.tier}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    pendingItems.length > 0 && (
+      <p class="sources__pending">
+        Some details on this page are still being verified against the books
+        ({pendingItems.join(', ')}). They are marked where they appear, or left
+        out until confirmed.
+      </p>
+    )
+  }
+
+  <p class="sources__verified">Sources last checked {fmt(lastVerified)}.</p>
+</section>
+
+<style>
+  .sources {
+    margin-block-start: 4rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--rule);
+    font-size: 0.9rem;
+  }
+  .sources h2 {
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .sources__note,
+  .sources__pending,
+  .sources__verified {
+    color: var(--ink-soft);
+  }
+  .sources__pending {
+    padding: 0.75rem 1rem;
+    border-inline-start: 3px solid var(--accent);
+    background: var(--surface);
+  }
+  .sources__list {
+    padding-inline-start: 1.25rem;
+  }
+  .sources__list li {
+    margin-block-end: 0.6rem;
+  }
+  .sources__pub {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .sources__tier {
+    display: inline-block;
+    margin-block-start: 0.15rem;
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .sources__tier[data-tier='definitive'],
+  .sources__tier[data-tier='high'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .sources__verified {
+    font-size: 0.82rem;
+  }
+</style>

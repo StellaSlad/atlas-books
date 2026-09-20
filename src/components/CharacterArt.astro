@@ -1,0 +1,121 @@
+---
+/**
+ * Placeholder character art.
+ *
+ * Decision on record (docs/05): real character names are kept, artwork is a
+ * placeholder until the owner commissions, draws or generates real art. Swapping
+ * in the real thing is a one-line frontmatter change per character -- set `art`
+ * and this component stops drawing.
+ *
+ * The placeholder is an inline SVG with no external asset. It is deterministic
+ * per slug, so a character's mark never shifts between builds. It deliberately
+ * does not imitate a book cover, a publisher's design language, or anyone's
+ * likeness.
+ */
+interface Props {
+  name: string;
+  slug: string;
+  accent: string;
+  art?: string;
+  /** Index tiles are smaller and skip the caption. */
+  compact?: boolean;
+}
+
+const { name, slug, accent, art, compact = false } = Astro.props;
+
+// Aspect ratio is fixed at 3:4 so the layout does not move when real art lands.
+const W = 300;
+const H = 400;
+
+// Cheap deterministic hash. Only needs to be stable, not well distributed.
+const hash = [...slug].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 7);
+
+const initial = name.trim().charAt(0).toUpperCase();
+const rotation = hash % 60;
+const ringCount = 3 + (hash % 3);
+const facets = 6; // hexagon -- see c-023 on why six matters in this series
+const cx = W / 2;
+const cy = H / 2;
+
+const polygon = (radius: number, spin: number) =>
+  Array.from({ length: facets }, (_, i) => {
+    const angle = (Math.PI * 2 * i) / facets + (spin * Math.PI) / 180;
+    return `${(cx + radius * Math.cos(angle)).toFixed(1)},${(cy + radius * Math.sin(angle)).toFixed(1)}`;
+  }).join(' ');
+
+const rings = Array.from({ length: ringCount }, (_, i) => ({
+  points: polygon(60 + i * 34, rotation + i * 9),
+  opacity: (0.42 - i * 0.1).toFixed(2),
+}));
+---
+
+<figure class="art" class:list={[{ 'art--compact': compact }]}>
+  {
+    art ? (
+      <img src={art} alt={`Illustration of ${name}`} width={W} height={H} loading="lazy" />
+    ) : (
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        width={W}
+        height={H}
+        role="img"
+        aria-label={`Placeholder illustration for ${name}`}
+        style={`--accent:${accent}`}
+      >
+        <rect width={W} height={H} fill="var(--accent)" opacity="0.14" />
+        {rings.map((r) => (
+          <polygon
+            points={r.points}
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="1.5"
+            opacity={r.opacity}
+          />
+        ))}
+        <text
+          x={cx}
+          y={cy}
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-size="88"
+          font-family="Georgia, 'Times New Roman', serif"
+          fill="var(--accent)"
+          opacity="0.9"
+        >
+          {initial}
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    !art && !compact && (
+      <figcaption>Original artwork coming soon.</figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .art {
+    margin: 0;
+  }
+  .art img,
+  .art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 300px;
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .art--compact img,
+  .art--compact svg {
+    max-width: 100%;
+  }
+  figcaption {
+    margin-block-start: 0.5rem;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+</style>

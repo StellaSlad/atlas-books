@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import CharacterArt from '../../components/CharacterArt.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('characters');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ArticleLayout data={entry.data} pageId={entry.id}>
+  <div class="character">
+    <CharacterArt
+      name={entry.data.characterName}
+      slug={entry.id}
+      accent={entry.data.accent}
+      art={entry.data.art}
+    />
+    <p class="character__role">{entry.data.role}</p>
+  </div>
+
+  <Content />
+</ArticleLayout>
+
+<style>
+  .character {
+    display: grid;
+    gap: 1.25rem;
+    margin-block-end: 2rem;
+  }
+  .character__role {
+    margin: 0;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 34rem) {
+    .character {
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+    }
+  }
+</style>

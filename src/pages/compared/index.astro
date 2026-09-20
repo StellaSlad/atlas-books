@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('compared')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title="Compared" description="How The Atlas Six sits against The Secret History, If We Were Villains, Ninth House, Babel and others it gets shelved with.">
+  <div class="page page--wide">
+    <h1>Compared</h1>
+    <p class="lede">What the obvious comparisons get right, and where they mislead.</p>
+
+    {
+      entries.length === 0 ? (
+        <p class="empty">Nothing here yet. These pages are being written.</p>
+      ) : (
+        <ul class="card-grid">
+          {entries.map((entry) => (
+            <li>
+              <a class="card" href={`/compared/${entry.id}/`}>
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>

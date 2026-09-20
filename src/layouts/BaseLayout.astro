@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../config';
+import Disclaimer from '../components/Disclaimer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Article pages pass 'article' for Open Graph. */
+  ogType?: 'website' | 'article';
+  /** Optional JSON-LD, already stringified by the caller. */
+  jsonLd?: string;
+}
+
+const { title, description, ogType = 'website', jsonLd } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const pageTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+
+// Set in Cloudflare Pages environment variables, not in the repo.
+const analyticsToken = import.meta.env.PUBLIC_ANALYTICS_TOKEN;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary" />
+
+    {/*
+      Google Search Console verification. The owner gets this value from
+      Search Console > Add property > HTML tag, then pastes it here.
+      <meta name="google-site-verification" content="PASTE-TOKEN-HERE" />
+    */}
+
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+
+    {
+      analyticsToken && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${analyticsToken}"}`}
+        />
+      )
+    }
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <a class="site-head__name" href="/">{SITE.name}</a>
+      <nav aria-label="Main">
+        <ul>
+          {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <Disclaimer />
+      <p class="site-foot__links">
+        <a href="/about/">About this site</a> ·
+        <a href="/sources/">How we source</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    inset-inline-start: -9999px;
+  }
+  .skip:focus {
+    inset-inline-start: 1rem;
+    inset-block-start: 1rem;
+    z-index: 10;
+    padding: 0.5rem 0.9rem;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+  }
+
+  .site-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    max-width: var(--measure-wide);
+    margin-inline: auto;
+    padding: 1.5rem var(--gutter);
+    border-block-end: 1px solid var(--rule);
+  }
+  .site-head__name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-head nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+  .site-head nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .site-head nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .site-foot {
+    max-width: var(--measure-wide);
+    margin-inline: auto;
+    margin-block-start: 5rem;
+    padding: 2rem var(--gutter) 3rem;
+    border-block-start: 1px solid var(--rule);
+  }
+  .site-foot__links {
+    margin-block-start: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+</style>

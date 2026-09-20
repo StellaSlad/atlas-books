@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="That page does not exist on this site. Links to the main sections of the guide."
+>
+  <div class="page">
+    <h1>Page not found</h1>
+    <p class="lede">
+      That link does not point anywhere here. It may have moved, or it may never
+      have existed.
+    </p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/guides/">Guides</a> &mdash; reading order and where to start</li>
+      <li><a href="/analysis/">Analysis</a> &mdash; essays on the books</li>
+      <li><a href="/compared/">Compared</a> &mdash; how it sits against similar books</li>
+      <li><a href="/characters/">Characters</a></li>
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('analysis')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title="Analysis" description="Interpretation essays on the Atlas trilogy: the elimination mechanic, Atlas himself, and whether anyone is meant to be likeable.">
+  <div class="page page--wide">
+    <h1>Analysis</h1>
+    <p class="lede">Essays that argue a reading of the books rather than cataloguing them.</p>
+
+    {
+      entries.length === 0 ? (
+        <p class="empty">Nothing here yet. These pages are being written.</p>
+      ) : (
+        <ul class="card-grid">
+          {entries.map((entry) => (
+            <li>
+              <a class="card" href={`/analysis/${entry.id}/`}>
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>

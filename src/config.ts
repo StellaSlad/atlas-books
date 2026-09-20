@@ -1,0 +1,52 @@
+/**
+ * Site-wide constants.
+ *
+ * SITE_NAME is a deliberate placeholder. The pre-launch checklist puts keyword
+ * research and a trademark search before picking a name, so nothing here should
+ * be treated as final. Search for SITENAME-TBD across the repo to find every
+ * place it has to change.
+ */
+export const SITE = {
+  name: 'SITENAME-TBD',
+  // Use real typographic characters here, not HTML entities: this string is
+  // rendered through an expression, which escapes entities into visible text.
+  tagline: 'An unofficial guide to Olivie Blake’s Atlas trilogy',
+  description:
+    'Essays, comparisons and guides for readers of The Atlas Six, The Atlas Paradox and The Atlas Complex. An unofficial fan project.',
+} as const;
+
+/** Rendered in the footer of every page and on /about. Do not edit casually. */
+export const DISCLAIMER =
+  'This is an unofficial fan site. It is not affiliated with or endorsed by Olivie Blake, Tor Books, or Macmillan. All book titles and character names are the property of their respective owners.';
+
+export const NAV = [
+  { href: '/analysis/', label: 'Analysis' },
+  { href: '/compared/', label: 'Compared' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/characters/', label: 'Characters' },
+  { href: '/about/', label: 'About' },
+] as const;
+
+/** Spoiler banner copy, keyed by the frontmatter value. */
+export const SPOILER_COPY = {
+  none: {
+    label: 'Safe for new readers',
+    body: 'Nothing on this page spoils the plot of any book in the trilogy.',
+    tone: 'safe',
+  },
+  book1: {
+    label: 'Spoilers for The Atlas Six',
+    body: 'This page discusses events from book one. Read on only if you have finished it.',
+    tone: 'warn',
+  },
+  book2: {
+    label: 'Spoilers for The Atlas Paradox',
+    body: 'This page discusses events from book two, and therefore book one as well.',
+    tone: 'warn',
+  },
+  book3: {
+    label: 'Spoilers for The Atlas Complex',
+    body: 'This page discusses events from the end of the trilogy.',
+    tone: 'warn',
+  },
+} as const;
