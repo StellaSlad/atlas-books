@@ -25,6 +25,7 @@ const fmt = (d: Date) =>
   <p class="masthead__standfirst">{data.description}</p>
 
   <p class="masthead__meta">
+    {data.author && <><span class="masthead__author">{data.author}</span> &middot; </>}
     {fmt(data.pubDate)}
     {data.updatedDate && <> &middot; updated {fmt(data.updatedDate)}</>}
     {data.draftStatus === 'needs-review' && <> &middot; awaiting review</>}
@@ -64,6 +65,10 @@ const fmt = (d: Date) =>
     line-height: 1.55;
     color: var(--ink-soft);
     text-wrap: pretty;
+  }
+
+  .masthead__author {
+    color: var(--ink);
   }
 
   .masthead__meta {

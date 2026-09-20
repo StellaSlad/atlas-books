@@ -31,7 +31,12 @@ const source = z.object({
   key: z.string().min(1),
   title: z.string().min(1),
   publisher: z.string().min(1),
-  url: z.string().url(),
+  /**
+   * Optional, because the highest tier has no link. "The books themselves" is
+   * `definitive` in the protocol's own source table and cannot be a URL --
+   * requiring one would have forced primary text to masquerade as a web source.
+   */
+  url: z.string().url().optional(),
   tier: z.enum(SOURCE_TIERS),
   accessed: z.coerce.date(),
 });
@@ -61,6 +66,12 @@ const factual = z.object({
 
   /** Stub pages render a placeholder instead of demanding real content. */
   isStub: z.boolean().default(false),
+
+  /**
+   * Named author. Omit where the page has no single author.
+   * See docs/06-style-guide.md on when a byline is honest.
+   */
+  author: z.string().optional(),
 });
 
 const character = factual.extend({

@@ -637,3 +637,38 @@ dark academia.
 
 **Notes:** The two reviews differ in enthusiasm, which is itself worth reporting
 honestly on `/guides/new-reader-guide` rather than cherry-picking the warmer one.
+
+---
+
+### c-029 — Academic gatekeeping in *The Atlas Paradox*
+
+**Claim:** In *The Atlas Paradox*, Libby Rhodes encounters two scientists from an
+earlier era who take pride in the severity of their examinations and in the
+number of students who fail them.
+
+**Category:** plot
+
+**Sources:**
+- `definitive` The Atlas Paradox — owner-verified against the text, 2026-09-20 — the scene and the attitude expressed in it
+
+**Confidence:** definitive — owner-verified
+
+**Used on:** `/analysis/how-realistically-does-it-show-academics`
+
+**Notes:** First entry sourced to the primary text rather than to the web. The
+owner has read Books 1 and 2 and the protocol ranks that above every other
+source, so no corroboration is required or available — no High-tier web source
+covers Book 2 at scene level, which is exactly the coverage gap the protocol
+predicted.
+
+Recorded at the level of detail supplied and no further. **Do not add the
+scientists' names, the circumstances of the meeting, or anything about how Libby
+comes to be there** — none of that was stated, and inventing it is precisely what
+the ledger exists to prevent.
+
+Book 2 material, so any page using it is `spoilerLevel: book2` and gated.
+
+The owner's reading of the scene — that pride in failure rates mistakes
+gatekeeping for rigour — is interpretation rather than plot fact, and is presented
+as argument on the page, not as a claim about what the text says.
+

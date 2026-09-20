@@ -14,7 +14,8 @@ interface Source {
   key: string;
   title: string;
   publisher: string;
-  url: string;
+  /** Absent for primary text -- the books have no URL. */
+  url?: string;
   tier: string;
   accessed: Date;
 }
@@ -69,7 +70,13 @@ const lastVerified = sources.reduce(
     {
       sources.map((s) => (
         <li>
-          <a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a>
+          {
+            s.url ? (
+              <a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a>
+            ) : (
+              <span class="sources__title">{s.title}</span>
+            )
+          }
           <span class="sources__pub">{s.publisher}</span>
           <span class="sources__tier" data-tier={s.tier}>{s.tier}</span>
         </li>
@@ -118,6 +125,10 @@ const lastVerified = sources.reduce(
   }
   .sources__list li {
     margin-block-end: 0.6rem;
+  }
+  .sources__title {
+    text-decoration: underline dotted var(--rule);
+    text-underline-offset: 0.16em;
   }
   .sources__pub {
     display: block;
