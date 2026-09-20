@@ -1,0 +1,38 @@
+---
+/**
+ * How this page was made.
+ *
+ * Sits with the sources rather than hidden on /about, because it is the same
+ * kind of claim: here is where this came from and how far to trust it. A site
+ * that grades its sources and then stays quiet about its own authorship would be
+ * applying the standard everywhere except to itself.
+ */
+import { AUTHORSHIP } from '../config';
+
+interface Props {
+  author?: string;
+  draftStatus: keyof typeof AUTHORSHIP;
+}
+
+const { author, draftStatus } = Astro.props;
+const note = AUTHORSHIP[draftStatus] ?? AUTHORSHIP['needs-review'];
+---
+
+<p class="authorship">
+  {author && <span class="authorship__name">Written by {author}.</span>}
+  <span>{note}</span>
+</p>
+
+<style>
+  .authorship {
+    margin-block-start: 1.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--rule);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .authorship__name {
+    color: var(--ink);
+  }
+</style>

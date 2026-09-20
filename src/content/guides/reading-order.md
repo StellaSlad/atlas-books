@@ -3,6 +3,7 @@ title: Atlas Six reading order, and is it a standalone?
 description: The Atlas trilogy in order, where the short story fits, and the question most people are really asking — whether you can stop after book one.
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 claimKeys: ["c-014", "c-015", "c-016", "c-017"]
 sources:
   - key: wikipedia-atlassix

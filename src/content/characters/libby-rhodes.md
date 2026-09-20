@@ -3,6 +3,7 @@ title: Libby Rhodes
 description: "Libby Rhodes is a physicist and the closest thing The Atlas Six has to a moral centre, which is exactly why the book puts pressure on her."
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 characterName: Libby Rhodes
 role: "The conscience, built on purpose so the story can test it"
 accent: '#4a6fa5'

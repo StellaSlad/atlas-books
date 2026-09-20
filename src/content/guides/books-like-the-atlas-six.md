@@ -3,6 +3,7 @@ title: Books like The Atlas Six
 description: Which books get recommended alongside The Atlas Six, why the usual lists are unreliable, and what to actually look for if you want the same thing again.
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 claimKeys: ["c-004", "c-019", "c-021", "c-025", "c-028"]
 sources:
   - key: macmillan-atlassix

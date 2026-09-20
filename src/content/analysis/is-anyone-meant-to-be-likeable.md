@@ -3,6 +3,7 @@ title: Is anyone in The Atlas Six meant to be likeable?
 description: The commonest complaint about The Atlas Six is that its characters are insufferable. The book knows — and what it wants instead of sympathy is more interesting.
 pubDate: 2026-09-20
 spoilerLevel: book2
+author: Stella Slad
 isInterpretation: true
 claimKeys: ["c-002", "c-006", "c-010", "c-011", "c-024", "c-026", "c-027", "c-028"]
 sources:

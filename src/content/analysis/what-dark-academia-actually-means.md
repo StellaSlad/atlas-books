@@ -3,6 +3,7 @@ title: What dark academia actually means, and where Atlas Six sits in it
 description: Dark academia now means everything from Donna Tartt to autumn aesthetics. Here is the definition that predicts something, and why the adult label matters.
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 isInterpretation: true
 claimKeys: ["c-004", "c-019", "c-021", "c-022", "c-025", "c-028"]
 sources:

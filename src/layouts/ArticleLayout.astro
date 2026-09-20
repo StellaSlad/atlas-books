@@ -4,6 +4,7 @@ import SpoilerGate from '../components/SpoilerGate.astro';
 import SourcesBlock from '../components/SourcesBlock.astro';
 import ArticleMasthead from '../components/ArticleMasthead.astro';
 import ArticleRail from '../components/ArticleRail.astro';
+import AuthorshipNote from '../components/AuthorshipNote.astro';
 import { SITE } from '../config';
 
 interface Props {
@@ -69,6 +70,7 @@ const jsonLd = JSON.stringify({
             pendingItems={data.pendingItems}
             pageId={pageId}
           />
+          <AuthorshipNote author={data.author} draftStatus={data.draftStatus} />
         </div>
       </div>
     </div>

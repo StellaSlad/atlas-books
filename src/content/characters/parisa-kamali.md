@@ -3,6 +3,7 @@ title: Parisa Kamali
 description: "Parisa Kamali reads minds, which in a story about six people deciding who dies makes her the most structurally dangerous of the six."
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 characterName: Parisa Kamali
 role: "The telepath, and the reason nobody in this house is safely private"
 accent: '#8a5a9e'

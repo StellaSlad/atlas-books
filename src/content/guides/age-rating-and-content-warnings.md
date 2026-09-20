@@ -3,6 +3,7 @@ title: Atlas Six age rating and content warnings
 description: Is The Atlas Six adult or YA, is it spicy, and what does it actually contain? A straight answer, plus what is still being checked against the books.
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 claimKeys: ["c-001", "c-002", "c-019", "c-028"]
 pendingItems: ["uf-018"]
 sources:

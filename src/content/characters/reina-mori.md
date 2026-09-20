@@ -3,6 +3,7 @@ title: Reina Mori
 description: "Reina Mori is a naturalist, and the member of the six least interested in the prize. Withholding turns out to be its own kind of position."
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 characterName: Reina Mori
 role: "The one who wants it least, which turns out not to be safety"
 accent: '#4f7d5c'

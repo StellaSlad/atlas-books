@@ -16,6 +16,25 @@ export const SITE = {
     'Essays, comparisons and guides for readers of The Atlas Six, The Atlas Paradox and The Atlas Complex. An unofficial fan project.',
 } as const;
 
+/**
+ * Authorship disclosure, rendered at the foot of every article.
+ *
+ * Two states, driven by `draftStatus` in the page's frontmatter, because the
+ * claim differs. A page the author has not yet checked cannot say she verified
+ * it. Set `draftStatus: verified` once a page has actually been read through,
+ * and the wording changes by itself.
+ *
+ * This exists because the site's whole argument is that it tells you how sure it
+ * is. A byline that overstated how a page was made would undercut the /sources
+ * page sitting two clicks away.
+ */
+export const AUTHORSHIP = {
+  verified:
+    'Drafted with AI assistance, then edited, sourced and verified by the author against the cited material.',
+  'needs-review':
+    'Drafted with AI assistance and sourced against the cited material. The author has not yet completed her own read-through of this page.',
+} as const;
+
 /** Rendered in the footer of every page and on /about. Do not edit casually. */
 export const DISCLAIMER =
   'This is an unofficial fan site. It is not affiliated with or endorsed by Olivie Blake, Tor Books, or Macmillan. All book titles and character names are the property of their respective owners.';

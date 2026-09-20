@@ -3,6 +3,7 @@ title: Should you read The Atlas Six? A spoiler-free guide
 description: What The Atlas Six actually is, who tends to love it, who tends to bounce off it, and how to tell which one you are before you commit.
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 claimKeys: ["c-001", "c-002", "c-003", "c-004", "c-005", "c-018", "c-019", "c-021", "c-022", "c-025", "c-028"]
 sources:
   - key: macmillan-atlassix

@@ -3,6 +3,7 @@ title: Tristan Caine
 description: "Tristan Caine sees through illusions, perceiving what is really there rather than what he is shown. Among five people managing appearances, that matters."
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 characterName: Tristan Caine
 role: "The one who sees what is actually there"
 accent: '#5a6b7d'

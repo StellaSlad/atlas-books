@@ -3,6 +3,7 @@ title: Why The Atlas Six is not the magic school story you are expecting
 description: Harry Potter is the reference point most new readers bring to The Atlas Six. Almost every assumption it gives you is wrong, starting with the school.
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 isInterpretation: true
 claimKeys: ["c-001", "c-002", "c-003", "c-004", "c-005", "c-019", "c-025", "c-028"]
 sources:

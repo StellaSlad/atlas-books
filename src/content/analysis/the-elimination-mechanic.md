@@ -3,6 +3,7 @@ title: What the elimination mechanic is actually for
 description: The Atlas Six kills one of its six candidates by design. The rule is not a plot device — it turns knowing each other into the most dangerous thing they do.
 pubDate: 2026-09-20
 spoilerLevel: none
+author: Stella Slad
 isInterpretation: true
 claimKeys: ["c-001", "c-002", "c-003", "c-004", "c-023", "c-025", "c-026", "c-028"]
 sources:

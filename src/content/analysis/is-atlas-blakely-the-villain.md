@@ -3,6 +3,7 @@ title: Is Atlas Blakely the villain of The Atlas Six?
 description: Atlas recruits six magicians knowing one will die, and hides an agenda of his own. That makes him the obvious villain — which is the problem with the reading.
 pubDate: 2026-09-20
 spoilerLevel: book1
+author: Stella Slad
 isInterpretation: true
 claimKeys: ["c-001", "c-002", "c-003", "c-012", "c-023", "c-025", "c-026"]
 sources:
