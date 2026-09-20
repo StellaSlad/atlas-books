@@ -31,7 +31,18 @@ const photo = Object.values(found)[0]?.default;
 
         {
           photo ? (
-            <Image class="bio__portrait" src={photo} alt="Stella Slad" widths={[96, 192]} sizes="5.5rem" loading="eager" />
+            <Image
+              class="bio__portrait"
+              src={photo}
+              alt="Stella Slad"
+              {/* Displayed at 5.5rem (88px). width caps the base image so Astro
+                  does not also emit a full-size fallback -- without it an 839KB
+                  source produced a 300KB variant as the src. densities covers
+                  1x and 2x screens. */}
+              width={176}
+              densities={[1, 2]}
+              loading="eager"
+            />
           ) : (
             <svg class="bio__portrait" viewBox="0 0 120 120" role="img" aria-label="Placeholder portrait" focusable="false">
               <rect width="120" height="120" fill="var(--accent)" opacity="0.08" />
@@ -65,78 +76,114 @@ const photo = Object.values(found)[0]?.default;
       </aside>
 
       <div class="about__main">
-        <Disclaimer prominent />
+        <h2>Why this exists</h2>
+        <p>
+          Search for almost anything about <em>The Atlas Six</em> and you land on
+          the same handful of summaries, which turn out to have copied each
+          other. One of the most widely read of them says Tristan Caine is an
+          illusionist. He is the opposite &mdash; he sees <em>through</em>
+          illusions, which is most of what makes the character interesting.
+        </p>
+        <p>
+          That error has spread, because nobody checked. It is a small thing, and
+          it is exactly the kind of small thing a fandom notices and a search
+          engine rewards anyway.
+        </p>
+        <p>
+          So this site is an attempt to do it properly: essays that argue
+          something rather than summarising, comparisons that go past shared
+          shelving, and guides that answer the question you actually typed. And
+          underneath all of it, a rule that nothing gets stated as fact unless it
+          can be shown.
+        </p>
 
-        <h2>What this is</h2>
-    <p>
-      A fan-made guide to Olivie Blake&rsquo;s Atlas trilogy: interpretation
-      essays, comparisons with the books it gets shelved beside, and practical
-      guides for new and returning readers.
-    </p>
-    <p>
-      It is written by a reader, not by anyone connected to the author or her
-      publishers. If you want the official pages, go to
-      <a href="https://www.olivieblake.com/" rel="nofollow noopener" target="_blank">olivieblake.com</a>
-      or your local Tor or Pan Macmillan site.
-    </p>
+        <h2>What that looks like in practice</h2>
+        <ul>
+          <li>
+            Every factual claim traces to a named source, listed at the foot of
+            the page, with the date it was last checked.
+            <a href="/sources/">The method is here</a>.
+          </li>
+          <li>
+            Where something could not be confirmed, the page says so instead of
+            guessing. The <a href="/guides/questions/">questions page</a> answers
+            &ldquo;who dies&rdquo; and declines to answer other things, and the
+            difference is always the sourcing.
+          </li>
+          <li>
+            Spoilers are covered, not merely labelled. Tell the site how far
+            you&rsquo;ve read, at the foot of any page, and it opens what you have
+            earned and keeps the rest shut.
+          </li>
+          <li>
+            Pages that have not been read end to end by a human say so, at the
+            bottom, in plain words.
+          </li>
+        </ul>
 
-    <h2>What it will not do</h2>
-    <ul>
-      <li>Reproduce text from the books. Summaries here are written from scratch.</li>
-      <li>
-        Use official cover art or promotional images. Artwork on this site is
-        original, and the character illustrations are placeholders until real
-        ones exist.
-      </li>
-      <li>Claim to be official, endorsed, or to have inside information.</li>
-      <li>Sell anything using the series&rsquo; names or characters.</li>
-    </ul>
+        <h2>How these pages are written</h2>
+        <p>
+          Drafted with AI assistance, then edited, sourced and verified by Stella
+          Slad against the material cited at the foot of each one. Every page
+          states which of those two stages it has reached.
+        </p>
+        <p>
+          Saying so is the same instinct as the rest of the site. A page that
+          grades the reliability of its sources and then went quiet about its own
+          would be applying the standard everywhere except to itself.
+        </p>
 
-    <h2>How these pages are written</h2>
-    <p>
-      Pages here are drafted with AI assistance, then edited, sourced and
-      verified by Stella Slad against the material cited at the foot of each one.
-      Every page says which of those two states it is in &mdash; a page that has
-      not yet been read through end to end says so, rather than implying it has.
-    </p>
-    <p>
-      Being straightforward about that is the same instinct as the rest of the
-      site. A page that grades the reliability of its sources and then stayed
-      quiet about its own would be applying the standard everywhere except to
-      itself.
-    </p>
+        <h2>What you won&rsquo;t find here</h2>
+        <p>
+          No text from the books &mdash; every summary is written from scratch. No
+          cover art or publisher imagery; the artwork is original and the
+          character portraits are placeholders until real ones exist. No claim to
+          be official or to know anything from the inside. And nothing for sale
+          using the series&rsquo; names.
+        </p>
+        <p>
+          If you want the official pages, they are at
+          <a href="https://www.olivieblake.com/" rel="nofollow noopener" target="_blank">olivieblake.com</a>
+          or your local Tor or Pan Macmillan site.
+        </p>
 
-    <h2>Sourcing</h2>
-    <p>
-      Every factual claim traces to a named source, listed at the foot of the page
-      it appears on, with the date it was last checked. Where something could not
-      be confirmed, the page leaves it out or says it is unconfirmed.
-      <a href="/sources/">The full method is here</a>.
-    </p>
-
-    <h2>Corrections</h2>
-    <p>
-      If something here is wrong, it should be fixed. Fan sites accumulate errors
-      by copying each other, and this one is trying not to. Corrections are
-      welcome and will be made, with the page&rsquo;s last-updated date changed to
-      reflect it.
-    </p>
+        <h2>Corrections</h2>
+        <p>
+          If something here is wrong, it should be fixed. Fan sites accumulate
+          errors by copying each other, and this one is trying hard not to &mdash;
+          but the whole argument above collapses if a mistake gets left standing
+          once somebody points it out.
+        </p>
+        <p>
+          So corrections are genuinely welcome, and get made, with the
+          page&rsquo;s last-updated date changed to show it. If you have read the
+          books and something here does not match, you know more than this page
+          does and I would like to hear it.
+        </p>
         <p class="contact">
-          Corrections, questions, or anything that looks wrong:
           <a href="mailto:stella.slad@gmail.com">stella.slad@gmail.com</a>
         </p>
+
+        <Disclaimer prominent />
       </div>
     </div>
   </div>
 </BaseLayout>
 
 <style>
+  /* Not a card -- just the last line of Corrections, set off by a rule. */
   .contact {
-    padding: 0.85rem 1rem;
-    border: 1px dashed var(--rule);
-    border-radius: 4px;
-    background: var(--surface);
-    font-size: 0.92rem;
+    margin-block-start: 1.25rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--rule);
+    font-family: var(--font-display-stack);
+    font-size: 1.05rem;
+  }
+
+  /* The disclaimer is required on this page, but it is not the reason anyone
+     came, so it sits at the foot rather than above the first heading. */
+  .about__main :global(.disclaimer--prominent) {
+    margin-block-start: 3rem;
   }
   .about__grid {
     display: grid;
