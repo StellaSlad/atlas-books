@@ -10,8 +10,6 @@
  * Below 68rem it collapses to an ordinary "In this piece" block above the text,
  * so nothing is lost on a phone.
  */
-import { SPOILER_COPY } from '../config';
-
 interface Props {
   headings: { depth: number; slug: string; text: string }[];
   data: any;
@@ -20,7 +18,6 @@ interface Props {
 const { headings, data } = Astro.props;
 
 const sections = headings.filter((h) => h.depth === 2);
-const spoiler = SPOILER_COPY[data.spoilerLevel as keyof typeof SPOILER_COPY];
 const strong = data.sources.filter(
   (s: any) => s.tier === 'definitive' || s.tier === 'high',
 ).length;
@@ -42,24 +39,19 @@ const strong = data.sources.filter(
     )
   }
 
+  {/* Sources only. The spoiler level used to sit here too, but the gate or
+      banner at the top of the article already says it far more visibly. */}
   <dl class="rail__facts">
-    <dt>Spoilers</dt>
-    <dd>{spoiler.label}</dd>
-
     <dt>Sources</dt>
     <dd>
-      <a href="#sources">{data.sources.length}</a>
-      {strong > 0 && <span class="rail__sub">{strong} high&nbsp;tier</span>}
+      <a href="#sources">{data.sources.length} cited</a>
+      {strong > 0 && <span class="rail__sub">{strong} high tier or better</span>}
+      {
+        data.pendingItems && data.pendingItems.length > 0 && (
+          <span class="rail__pending">{data.pendingItems.length} still unverified</span>
+        )
+      }
     </dd>
-
-    {
-      data.pendingItems && data.pendingItems.length > 0 && (
-        <>
-          <dt>Unverified</dt>
-          <dd class="rail__pending">{data.pendingItems.length} being checked</dd>
-        </>
-      )
-    }
   </dl>
 </aside>
 
@@ -87,15 +79,12 @@ const strong = data.sources.filter(
   }
   .rail__nav li {
     counter-increment: rail;
-    margin-block-end: 0.4rem;
-    padding-inline-start: 1.5rem;
-    text-indent: -1.5rem;
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    margin-block-end: 0.45rem;
   }
   .rail__nav li::before {
     content: counter(rail) '.';
-    display: inline-block;
-    width: 1.5rem;
-    text-indent: 0;
     color: var(--ink-soft);
     font-variant-numeric: oldstyle-num;
   }
@@ -130,7 +119,9 @@ const strong = data.sources.filter(
     font-size: 0.76rem;
   }
   .rail__pending {
+    display: block;
     color: var(--warn);
+    font-size: 0.76rem;
   }
 
   @media (min-width: 68rem) {
@@ -141,21 +132,10 @@ const strong = data.sources.filter(
       /* A hairline separating apparatus from text, as in a printed edition. */
       padding-inline-end: 1.5rem;
       border-inline-end: 1px solid var(--rule);
-      text-align: end;
-    }
-    .rail__nav li {
-      padding-inline-start: 0;
-      text-indent: 0;
-    }
-    .rail__nav li::before {
-      display: none;
     }
     .rail__facts {
       grid-template-columns: 1fr;
-      gap: 0.1rem;
-    }
-    .rail__facts dt {
-      margin-block-start: 0.55rem;
+      gap: 0.15rem;
     }
   }
 </style>

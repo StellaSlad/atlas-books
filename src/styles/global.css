@@ -392,10 +392,10 @@ blockquote {
   color: var(--warn);
 }
 .spoilerblock__label::before {
-  content: 'B8 A0';
+  content: '▸ ';
 }
 .spoilerblock[open] .spoilerblock__label::before {
-  content: 'BE A0';
+  content: '▾ ';
 }
 
 .spoilerblock__level {
