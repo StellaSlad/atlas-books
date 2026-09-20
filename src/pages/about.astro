@@ -161,6 +161,7 @@ const photo = Object.values(found)[0]?.default;
           does and I would like to hear it.
         </p>
         <p class="contact">
+          <span class="contact__label">Contact</span>
           <a href="mailto:stella.slad@gmail.com">stella.slad@gmail.com</a>
         </p>
 
@@ -173,11 +174,21 @@ const photo = Object.values(found)[0]?.default;
 <style>
   /* Not a card -- just the last line of Corrections, set off by a rule. */
   .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
     margin-block-start: 1.25rem;
     padding-block-start: 1rem;
     border-block-start: 1px solid var(--rule);
     font-family: var(--font-display-stack);
     font-size: 1.05rem;
+  }
+  .contact__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
 
   /* The disclaimer is required on this page, but it is not the reason anyone

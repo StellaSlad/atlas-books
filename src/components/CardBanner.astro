@@ -21,17 +21,29 @@ import type { ImageMetadata } from 'astro';
 
 interface Props {
   slug: string;
-  /**
-   * Real artwork, when it exists. Undefined draws the placeholder.
-   * Processed by Astro on build: converted to WebP, resized into a srcset and
-   * hashed. Source JPEGs of a megabyte or so are expected and fine.
-   */
-  art?: ImageMetadata;
   /** Overrides the derived colour; character banners pass their accent. */
   accent?: string;
 }
 
-const { slug, art, accent } = Astro.props;
+const { slug, accent } = Astro.props;
+
+/**
+ * Artwork attaches itself: drop a file in src/assets/banners/ named after the
+ * page slug and it is picked up. No frontmatter, no code change. Absent, the
+ * generated placeholder draws instead.
+ *
+ * Resolved by glob rather than through the content schema on purpose — a
+ * content-collection image is copied into dist/ at full size as well as being
+ * processed, even when nothing links to it.
+ */
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/banners/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const hit = Object.entries(files).find(
+  ([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '') === slug,
+);
+const art = hit?.[1].default;
 
 const hash = [...slug].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 11);
 
@@ -57,6 +69,10 @@ const uid = `b-${slug.replace(/[^a-z0-9]/gi, '')}`;
       <Image
         src={art}
         alt=""
+        {/* width caps the base image. Without it Astro also emits the full-size
+            original into dist -- unreferenced, but still deployed. Four banners
+            meant 2.5MB of files nobody downloads. */}
+        width={1200}
         widths={[480, 800, 1200]}
         sizes="(min-width: 64rem) 24rem, (min-width: 46rem) 50vw, 100vw"
         loading="lazy"

@@ -91,17 +91,19 @@ const factualSchema = (image: ImageFn) => z.object({
    */
   author: z.string().optional(),
 
-  /**
-   * Banner image for this page's listing card. A path relative to the content
-   * file, e.g. "../../assets/banners/elimination.jpg". Any format sharp reads --
-   * JPEG is fine, it is converted on build. Omitted, the generated hexagon
-   * placeholder is drawn instead, so partial coverage is fine.
-   *
-   * Original or AI-generated artwork only. See docs/05-legal-and-placeholders.md
-   * -- no cover art, no publisher design language, no real likenesses.
-   */
-  image: image().optional(),
 });
+
+/*
+ * Banner artwork is deliberately NOT a schema field.
+ *
+ * An image referenced through a content collection gets copied into dist/ at
+ * full size as well as being processed, whether or not anything links to it --
+ * four banners meant 2.5MB of files no visitor ever downloads. Resolving them
+ * by glob inside CardBanner instead emits only the WebP variants.
+ *
+ * It also removes a manual step: name the file after the page slug and it
+ * attaches itself. See src/assets/banners/README.md.
+ */
 
 const characterSchema = (image: ImageFn) =>
   factualSchema(image).extend({
