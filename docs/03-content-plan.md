@@ -41,17 +41,34 @@ filler.
 Real search demand ("books like The Atlas Six"). Each compares on theme,
 structure and tone — not plot detail.
 
-| Slug | Note |
-| --- | --- |
-| `/compared/the-secret-history` | The most-cited comparison. Lead with this one |
-| `/compared/if-we-were-villains` | Strong reader-side association |
-| `/compared/ninth-house` | Publisher-side comparison |
-| `/compared/babel` | Reader-side; dark academia + power + institutions |
-| `/compared/not-harry-potter` | **Explicit contrast piece.** Title and framing must make clear this is "why it's not what you're expecting", never a similarity listicle. See the brief |
+**Reduced to one page on 2026-09-20.** The owner has read Harry Potter but not
+yet *The Secret History*, *If We Were Villains*, *Ninth House* or *Babel*. The
+style guide requires these pages to argue a position, and neither the owner nor an
+agent can do that honestly about a book nobody involved has read — writing
+literary argument from background knowledge is the same failure the protocol bans
+for Atlas Six itself. Getting *The Secret History* wrong damages the site exactly
+as much as getting Atlas Six wrong.
 
-Only write a comparison page for a book you can discuss accurately. If you cannot
-source the comparison book to the same standard, skip the page and note it —
-getting *The Secret History* wrong is as damaging as getting Atlas Six wrong.
+| Slug | Tier | Note |
+| --- | --- | --- |
+| `/compared/not-harry-potter` | **1** | **Explicit contrast piece.** "Why this is not the magic school story you're expecting", never a similarity listicle. The owner has read it, so it can argue a real position |
+| `/compared/the-secret-history` | 2 | Highest-value of the deferred set — it is the publisher's own comp title. Read this one first |
+| `/compared/if-we-were-villains` | 2 | Deferred |
+| `/compared/ninth-house` | 2 | Deferred |
+| `/compared/babel` | 2 | Deferred |
+
+**The head term is still captured**, via `/guides/books-like-the-atlas-six`. That
+page works without having read the comparison books, because it reports *which
+books get shelved and marketed alongside this one* — a sourceable fact about
+reception (publisher comp copy, Goodreads shelving), not a literary judgement. Keep
+it descriptive and attributed. It must not slide into arguing what those books are
+like.
+
+**Cost, stated plainly:** the brief calls comparison content a core differentiator,
+and at launch it will be one page plus a hub. The analysis pages carry more of the
+strategy than originally planned. They are also the best-sourced content available
+(the author-interview material in `c-023`–`c-027`), so this is survivable — but it
+is a real narrowing, not a neutral reshuffle.
 
 ### Guides
 
@@ -114,6 +131,8 @@ against Books 1 and 2.
 | `/plot/the-atlas-paradox` | Owner verification of Book 2 beats |
 | `/plot/the-atlas-complex` | **Ships as a stub only.** Owner does not have Book 3 |
 | `/theories/[slug]` | Needs plot pages to link against |
+| `/compared/the-secret-history` | Owner reading it |
+| `/compared/if-we-were-villains`, `/compared/ninth-house`, `/compared/babel` | Owner reading them |
 | `/compared/a-deadly-education`, `/compared/a-darker-shade-of-magic` | Lower priority comparisons |
 | `/news/adaptation` | A citable source on the adaptation's current status |
 
