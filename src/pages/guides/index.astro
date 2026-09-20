@@ -69,10 +69,6 @@ const rest = entries.filter((e) => e !== lead);
 </BaseLayout>
 
 <style>
-  .guides-page .lede {
-    max-width: 44ch;
-  }
-
   .guides {
     margin: 2.5rem 0 0;
     padding: 0;
@@ -138,7 +134,6 @@ const rest = entries.filter((e) => e !== lead);
   }
 
   .guides__item p {
-    max-width: 48ch;
     margin: 0;
     font-size: 0.95rem;
     color: var(--ink-soft);
@@ -154,6 +149,14 @@ const rest = entries.filter((e) => e !== lead);
   }
   .guides__item--lead p {
     font-size: 1.02rem;
+  }
+
+  /* Only the two-column rows need a cap; the column already supplies one, and
+     the full-width rows above them read fine across the page. */
+  @media (min-width: 60rem) {
+    .guides--split .guides__item p {
+      max-width: 46ch;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

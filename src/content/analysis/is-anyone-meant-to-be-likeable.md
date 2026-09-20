@@ -123,6 +123,6 @@ feeling like a plot device and starts feeling like a decision you have been give
 the materials to make. Whether that trade is worth it is a matter of taste, and
 the two professional reviews landed on opposite sides of it.
 
-*Next: [what the elimination mechanic is
+*Next: [What the elimination mechanic is
 for](/analysis/the-elimination-mechanic/), or
 [whether Atlas is the villain](/analysis/is-atlas-blakely-the-villain/).*

@@ -193,6 +193,6 @@ people inside them.
 The elimination mechanic is not only a thriller device. It is what gatekeeping
 looks like when you stop describing it politely.
 
-*More: [what the elimination mechanic is
+*More: [What the elimination mechanic is
 for](/analysis/the-elimination-mechanic/), and [what dark academia actually
 means](/analysis/what-dark-academia-actually-means/).*

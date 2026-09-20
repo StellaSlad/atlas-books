@@ -61,6 +61,6 @@ than anyone else.
 Publisher material uses both "Nicolás Ferrer de Varona" and "Nico de Varona". The
 short form is what the books and the fandom use, and it is what this site uses.
 
-*More: [what the elimination mechanic is
+*More: [What the elimination mechanic is
 for](/analysis/the-elimination-mechanic/) on why the group is arranged in opposing
 pairs at all.*

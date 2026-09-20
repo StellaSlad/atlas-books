@@ -142,7 +142,7 @@ series is doing. The elimination is not an aberration in an otherwise reasonable
 system. It is what the system's own logic produces when followed all the way
 down — scarcity, applied to people who were selected for being scarce.
 
-*More: [what the elimination mechanic is
+*More: [What the elimination mechanic is
 for](/analysis/the-elimination-mechanic/), and [how realistically the series
 shows academics](/analysis/how-realistically-does-it-show-academics/), which
 follows the same thread into real research institutions.*

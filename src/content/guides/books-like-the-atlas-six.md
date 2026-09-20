@@ -116,6 +116,6 @@ rewritten once the book has been read properly.
 That is a narrower basis than a critic would claim. It is still a great deal more
 than a co-purchase algorithm knows.
 
-*Also useful: [what dark academia actually
+*Also useful: [What dark academia actually
 means](/analysis/what-dark-academia-actually-means/), which sets out the
 definition this page is matching on.*

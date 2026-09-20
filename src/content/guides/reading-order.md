@@ -122,11 +122,11 @@ probably why.
 
 ## Where to start if you have not begun
 
-- Not sure the series is for you → [the new reader
+- Not sure the series is for you → [The new reader
   guide](/guides/new-reader-guide/), which is spoiler-free.
-- Checking whether it is suitable → [age rating and content
+- Checking whether it is suitable → [Age rating and content
   warnings](/guides/age-rating-and-content-warnings/).
-- Finished book one and want to think about it → [what the elimination mechanic
+- Finished book one and want to think about it → [What the elimination mechanic
   is for](/analysis/the-elimination-mechanic/).
-- Finished the trilogy and want something similar → [books like The Atlas
+- Finished the trilogy and want something similar → [Books like The Atlas
   Six](/guides/books-like-the-atlas-six/).

@@ -69,6 +69,6 @@ deliberately declined to define it, saying it is not her business to settle.
 This site takes that at its word. The reading is left open because the author left
 it open, and closing it here would substitute our preference for her decision.
 
-*More: [is anyone meant to be
+*More: [Is anyone meant to be
 likeable?](/analysis/is-anyone-meant-to-be-likeable/) and [what the elimination
 mechanic is for](/analysis/the-elimination-mechanic/).*

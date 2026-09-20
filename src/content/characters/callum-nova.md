@@ -67,5 +67,5 @@ That refusal is worth taking at face value rather than as coyness. A character
 built around the manipulation of feeling is a strange one to hand a definitive
 romantic reading, and leaving it open keeps the question he poses intact.
 
-*More: [is anyone meant to be
+*More: [Is anyone meant to be
 likeable?](/analysis/is-anyone-meant-to-be-likeable/)*

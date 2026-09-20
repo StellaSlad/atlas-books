@@ -130,6 +130,6 @@ If you want the world to be secretly magical, this will do that for you.
 
 If you want to be told who to root for, it will not, and it never intended to.
 
-*Next: [what the elimination mechanic is
+*Next: [What the elimination mechanic is
 for](/analysis/the-elimination-mechanic/), or the spoiler-free [new reader
 guide](/guides/new-reader-guide/) if you have not started.*

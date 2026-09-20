@@ -71,6 +71,6 @@ Blake has described the cast as shades on a colour wheel, each requiring its equ
 and opposite. Libby and Nico are the clearest case of that principle — neither
 reads properly without the other.
 
-*More: [is anyone meant to be
+*More: [Is anyone meant to be
 likeable?](/analysis/is-anyone-meant-to-be-likeable/) takes Libby as its central
 example.*

@@ -66,6 +66,6 @@ not she is using it. Her power works on them even when she does nothing.
 That is unusual and worth noticing: hers is the specialty with effects that do not
 require her to act.
 
-*More: [what the elimination mechanic is
+*More: [What the elimination mechanic is
 for](/analysis/the-elimination-mechanic/) on why intimacy and threat are the same
 act in this house.*

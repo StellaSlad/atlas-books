@@ -61,6 +61,6 @@ themselves, and this site does not fill gaps with plausible guesses. What is
 confirmed: she is a naturalist, her power concerns the natural world, and it is
 substantial enough to have placed her among the six most capable medeians alive.
 
-*More: [what the elimination mechanic is
+*More: [What the elimination mechanic is
 for](/analysis/the-elimination-mechanic/) on why staying out of it is not
 available to anyone.*
