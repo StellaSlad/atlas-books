@@ -28,7 +28,7 @@ They are the safest content to write well and the hardest for a wiki to match.
 | Slug | Angle | Fact load |
 | --- | --- | --- |
 | `/analysis/the-elimination-mechanic` | What the elimination premise does to the story and to the reader's sympathies | Low — premise only |
-| `/analysis/is-atlas-a-villain` | Atlas's moral position, read against author commentary on intent | Low–medium — leans on the interview source |
+| `/analysis/is-atlas-blakely-the-villain` | Atlas's moral position, read against author commentary on intent | Low–medium — leans on the interview source. **Slug corrected 2026-09-20:** "is atlas a villain" returns Toy Story, Greek myth, BioShock and Yu-Gi-Oh. The surname disambiguates |
 | `/analysis/is-anyone-meant-to-be-likeable` | Whether the book wants you to root for anyone, and what it does instead | Low |
 | `/analysis/what-dark-academia-actually-means` | The genre label, where this book sits in it, why the "adult" framing matters | Low — genre-level, well sourced |
 
@@ -74,9 +74,10 @@ is a real narrowing, not a neutral reshuffle.
 
 | Slug | Purpose |
 | --- | --- |
-| `/guides/reading-order` | Trilogy order plus where the short story fits. High-intent search. Verify the short story's title and placement before stating it |
+| `/guides/age-rating-and-content-warnings` | **Added 2026-09-20 from the keyword research — the biggest gap in the original plan.** `the atlas six age rating` is the 3rd autocomplete suggestion on the bare head term; `is the atlas six spicy` is the 1st for "is the atlas six". The cluster recurs across nine independent seeds and the incumbents are a content farm and two Goodreads threads. Low hallucination risk: premise-level, no plot detail |
+| `/guides/reading-order` | Trilogy order plus where the short story fits. **Repointed:** the bare ordering is held by Pan Macmillan and the author's own site — do not fight the rights holder for their own metadata. Target "is it a standalone" instead, which is unowned |
 | `/guides/new-reader-guide` | Spoiler-free "should I read this / what am I getting into" |
-| `/guides/books-like-the-atlas-six` | Hub page linking every `/compared/` piece. Captures the head term |
+| `/guides/books-like-the-atlas-six` | Hub page. Captures the head term. Reports which books get shelved together — reception, not literary judgement |
 
 ### Characters
 

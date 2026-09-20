@@ -100,6 +100,81 @@ npm run rebuild    # after deleting or renaming content
 
 ---
 
-## Stage 3 — content
+## Stage 3 — content (2026-09-20)
 
-Not started.
+**Status: complete for Tier 1.** 15 content pages written, 23 pages built,
+`npm run build` exit 0.
+
+### Pages
+
+| Section | Pages |
+| --- | --- |
+| Analysis | the-elimination-mechanic, is-atlas-blakely-the-villain, is-anyone-meant-to-be-likeable, what-dark-academia-actually-means |
+| Compared | not-harry-potter |
+| Guides | age-rating-and-content-warnings, reading-order, new-reader-guide, books-like-the-atlas-six |
+| Characters | libby-rhodes, nico-de-varona, reina-mori, parisa-kamali, callum-nova, tristan-caine |
+
+Every page carries a `sources` array and `claimKeys`, so every one passed both
+halves of the citation gate. No page rests on medium-tier sources alone.
+
+### Three changes to the content plan, all from the keyword research
+
+- **Added `/guides/age-rating-and-content-warnings`.** The research found this was
+  the biggest gap in the plan: `the atlas six age rating` is the third
+  autocomplete suggestion on the bare head term, and the incumbents are a content
+  farm and two Goodreads threads.
+- **Renamed `/analysis/is-atlas-a-villain` to `is-atlas-blakely-the-villain`.**
+  The original query returns Toy Story, Greek myth, BioShock and Yu-Gi-Oh.
+- **Repointed `/guides/reading-order`** around "is it a standalone" rather than
+  the 1-2-3 ordering, which is held by Pan Macmillan and the author's own site.
+
+### How the open queue item was handled
+
+`uf-018` (content warnings) is unresolved, and it sits at the centre of the
+age-rating page. Rather than guess or drop the page, that section states what is
+confirmed, states plainly that the specific warnings rest on one medium source
+and are being verified, and tells the reader to treat it as a real signal and
+check elsewhere too. The page carries `pendingItems: ["uf-018"]`, which renders a
+visible note, and the source has a `<!-- PENDING: uf-018 -->` marker.
+
+This is arguably a better page than a confident one would have been — it is the
+only page on the subject that says how sure it is.
+
+### Embargoed material stayed out
+
+Two ledger items are marked embargoed and appear nowhere: Tristan Caine's
+later-book ability, and the fact that this cycle's elimination does not go as the
+rule describes. The elimination essay explains how the mechanic is supposed to
+work and stops there.
+
+The Tristan page does something useful with the other half of that finding: it
+states directly that some summaries describe him as an illusionist and that this
+is backwards. Correcting a widespread error is exactly what the sourcing
+discipline buys.
+
+### Two problems hit
+
+**Meta descriptions overran.** Three of the first four pages exceeded the 160
+character schema limit. The build caught all three by name — a case where the
+schema did work it was not specifically designed for.
+
+**YAML broke on colons.** Character `role` values like "The appetite: the same
+power as Libby" are valid prose and invalid unquoted YAML. The generator now
+quotes `role` and `description` and asserts neither contains a double quote.
+Worth knowing for any future content written by script.
+
+### Not done
+
+Tier 2 remains: the plot recap pages (blocked on `uf-007`, `uf-008`), and the four
+comparison essays deferred because the owner has not read those books yet.
+`/news/adaptation` stays cut.
+
+### Verification
+
+- 22 URLs in the sitemap, all on the configured domain.
+- Spoiler banners render at the correct level, including `book2` on the
+  likeability essay.
+- Interpretation notice renders on all five argued pages.
+- Placeholder art and its caption render on character pages.
+- Title tags come out as `Tristan Caine | Atlas Six Notes` — the disambiguation
+  the site name was chosen for, working as intended.
