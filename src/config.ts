@@ -43,12 +43,22 @@ export const DISCLAIMER =
  *  published on the same day, and one of these deserves the space more. */
 export const FEATURED = { collection: 'analysis', id: 'the-elimination-mechanic' } as const;
 
+/**
+ * Ordered by how people actually arrive, not by how much work went in.
+ *
+ *   Questions  — most visitors come with one specific question; this answers it
+ *   Characters — the highest-volume browse category in the keyword research
+ *   Analysis   — the site's differentiator, but browsed rather than searched
+ *   Compared   — real demand, but a need that arrives after finishing the book
+ *   Guides     — mostly reachable through Questions already
+ *   About      — last, as it should be
+ */
 export const NAV = [
   { href: '/guides/questions/', label: 'Questions' },
+  { href: '/characters/', label: 'Characters' },
   { href: '/analysis/', label: 'Analysis' },
   { href: '/compared/', label: 'Compared' },
   { href: '/guides/', label: 'Guides' },
-  { href: '/characters/', label: 'Characters' },
   { href: '/about/', label: 'About' },
 ] as const;
 

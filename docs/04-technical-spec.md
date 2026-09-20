@@ -98,6 +98,22 @@ Shadows carry part of the lift in light mode and almost none in dark, where a
 drop shadow on a near-black ground is invisible. There the surface difference and
 the hairline border do the work.
 
+## Two kinds of index page, on purpose
+
+`/analysis`, `/compared` and `/characters` use cards with artwork. `/guides`
+uses a dense list with none.
+
+That is a deliberate split, not an oversight. Essays are **chosen** — you browse,
+something catches you, and atmosphere earns its place. Guides are **looked up** —
+you arrive with a question and want the answer in one glance, and a row of
+pictures slows that down while making a reference section look like a magazine.
+
+The side effect is useful too: the two kinds of page are visibly different, so a
+reader learns which part of the site they are in without reading the heading.
+
+Do not add banners to `/guides` for consistency's sake. The inconsistency is the
+point.
+
 ## Images
 
 Banner and character artwork lives in **`src/assets/`**, not `public/`, and is
