@@ -44,12 +44,15 @@ const SECTION_LABEL: Record<string, string> = {
       </p>
     </header>
 
+    {/* The lead card carries no banner on purpose. It is already set apart by
+        its size, its accent edge and the "Start here" label, and at full width
+        the image dominated the page rather than supporting it. The essay's
+        artwork still appears on its card in /analysis. */}
     {
       featured && (
         <a class="lead" href={`/${featured.name}/${featured.entry.id}/`}>
-          <CardBanner slug={featured.entry.id} />
           <div class="lead__body">
-          <p class="lead__eyebrow">
+            <p class="lead__eyebrow">
             <Sigil size={13} />
             <span>Start here</span>
           </p>
@@ -144,7 +147,6 @@ const SECTION_LABEL: Record<string, string> = {
   .lead {
     display: block;
     margin-block-end: 3.5rem;
-    overflow: hidden;
     border: 1px solid var(--rule);
     border-inline-start: 3px solid var(--accent);
     border-radius: 4px;
@@ -166,19 +168,6 @@ const SECTION_LABEL: Record<string, string> = {
     }
     .lead:hover {
       transform: none;
-    }
-  }
-
-  /* The lead is full width on a wide screen, so the standard 4:1 would be a very
-     tall image. 6:1 keeps it distinct from the grid cards.
-
-     Source artwork is 4:1, so this does crop about a third of the height --
-     deliberate, and the reason it is not 8:1, which threw away half the picture.
-     On a phone the card is only ~343px across, where even 6:1 is a thin strip,
-     so it keeps the full 4:1 there. */
-  @media (min-width: 46rem) {
-    .lead :global(.banner) {
-      aspect-ratio: 6 / 1;
     }
   }
 
