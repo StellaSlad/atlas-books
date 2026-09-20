@@ -462,9 +462,18 @@ hr {
   list-style: none;
 }
 
-/* Character cards keep portrait artwork, so they want to be narrower. */
+/* Character cards keep portrait artwork, so they are laid out by count rather
+   than by auto-fill. Six characters at auto-fill gave five on the first row and
+   a lone sixth on the second, which is the worst available wrap. Fixed columns
+   give 3 + 3. */
 .card-grid--portrait {
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 46rem) {
+  .card-grid--portrait {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* Portrait cards: the art is the banner, so it needs no border beneath it. */

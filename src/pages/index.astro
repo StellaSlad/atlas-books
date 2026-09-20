@@ -169,9 +169,13 @@ const SECTION_LABEL: Record<string, string> = {
     }
   }
 
-  /* The lead is full width, so a 4:1 banner would be enormous on it. */
-  .lead :global(.banner) {
-    aspect-ratio: 8 / 1;
+  /* The lead is full width on a wide screen, so a 4:1 banner would be enormous
+     on it. On a phone the card is only ~343px across and 8:1 renders as a 43px
+     sliver, so it keeps the standard ratio there. */
+  @media (min-width: 46rem) {
+    .lead :global(.banner) {
+      aspect-ratio: 8 / 1;
+    }
   }
 
   .lead__body {

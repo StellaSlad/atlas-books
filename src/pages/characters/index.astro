@@ -78,6 +78,9 @@ const PENDING = {
       }
     </section>
 
+    {/* Two short sections, two characters each. Side by side on a wide screen
+        so the page is not mostly gap; stacked below 62rem. */}
+    <div class="groups-paired">
     <!-- 2. The Society --------------------------------------------------- -->
     <section class="group">
       <h2>The Alexandrian Society</h2>
@@ -204,6 +207,7 @@ const PENDING = {
         </p>
       </SpoilerBlock>
     </section>
+    </div>
   </div>
 </BaseLayout>
 
@@ -216,6 +220,23 @@ const PENDING = {
 
   .group {
     margin-block-end: 3.5rem;
+  }
+
+  .groups-paired {
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 62rem) {
+    .groups-paired {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 2.75rem;
+      align-items: start;
+    }
+    /* Each half holds two characters, so two columns inside the half. */
+    .groups-paired :global(.card-grid--portrait) {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   .group h2 {
