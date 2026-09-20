@@ -18,9 +18,6 @@ interface Props {
 const { headings, data } = Astro.props;
 
 const sections = headings.filter((h) => h.depth === 2);
-const strong = data.sources.filter(
-  (s: any) => s.tier === 'definitive' || s.tier === 'high',
-).length;
 ---
 
 <aside class="rail" aria-label="About this piece">
@@ -45,7 +42,6 @@ const strong = data.sources.filter(
     <dt>Sources</dt>
     <dd>
       <a href="#sources">{data.sources.length} cited</a>
-      {strong > 0 && <span class="rail__sub">{strong} high tier or better</span>}
       {
         data.pendingItems && data.pendingItems.length > 0 && (
           <span class="rail__pending">{data.pendingItems.length} still unverified</span>
@@ -112,11 +108,6 @@ const strong = data.sources.filter(
   }
   .rail__facts dd {
     margin: 0;
-  }
-  .rail__sub {
-    display: block;
-    color: var(--ink-soft);
-    font-size: 0.76rem;
   }
   .rail__pending {
     display: block;
