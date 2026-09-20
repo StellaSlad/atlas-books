@@ -1,7 +1,9 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { SITE, NAV } from '../config';
 import Disclaimer from '../components/Disclaimer.astro';
+import Sigil from '../components/Sigil.astro';
 
 interface Props {
   title: string;
@@ -30,6 +32,20 @@ const analyticsToken = import.meta.env.PUBLIC_ANALYTICS_TOKEN;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {/* Self-hosted by Astro's fonts API at build time -- no request to Google,
+        which keeps the site's no-consent-banner position honest.
+
+        Neither family preloads. `preload` applies to every variant of a family,
+        so it put 8 blocking requests in the head -- exactly what Astro's docs
+        warn against, and bad for the Core Web Vitals this project is trying to
+        win on. Astro emits a metric-adjusted Georgia fallback for each face, so
+        text paints immediately and the swap barely shifts anything.
+
+        If LCP ever needs the body face sooner, add `preload` back to the body
+        line and measure -- do not add it to both. */}
+    <Font cssVariable="--font-body" />
+    <Font cssVariable="--font-display" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
@@ -61,7 +77,10 @@ const analyticsToken = import.meta.env.PUBLIC_ANALYTICS_TOKEN;
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="site-head">
-      <a class="site-head__name" href="/">{SITE.name}</a>
+      <a class="site-head__name" href="/">
+        <Sigil size={20} />
+        <span>{SITE.name}</span>
+      </a>
       <nav aria-label="Main">
         <ul>
           {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
@@ -110,21 +129,27 @@ const analyticsToken = import.meta.env.PUBLIC_ANALYTICS_TOKEN;
     border-block-end: 1px solid var(--rule);
   }
   .site-head__name {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display-stack);
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--ink);
     text-decoration: none;
   }
   .site-head nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.1rem;
+    gap: 0.4rem 1.2rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.92rem;
+    font-size: 0.95rem;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
   }
   .site-head nav a {
     color: var(--ink-soft);

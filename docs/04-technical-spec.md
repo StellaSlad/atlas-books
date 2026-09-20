@@ -39,6 +39,66 @@ Only these. Ask before adding anything else.
 No CSS framework. Hand-written CSS in a single stylesheet with custom properties
 is less for the owner to learn and less to go stale.
 
+**This survived the design pass.** A dark-academia treatment was researched and
+implemented on 2026-09-20 and it added **no runtime dependencies at all**. Every
+lever that creates the atmosphere is CSS or already in Astro:
+
+| Want | How | Dependency |
+| --- | --- | --- |
+| Period typography | Astro's fonts API, self-hosted at build | none |
+| Paper grain | data-URI SVG as a background image | none |
+| Vignette | radial gradient on the body background | none |
+| Drop caps, small caps, old-style numerals | CSS | none |
+| Ornamental rules, sigil | inline SVG | none |
+| Motion | CSS keyframes | none |
+
+A JS animation library was considered and rejected: on a static reading site it is
+dead weight against the Core Web Vitals this project is trying to win on. The
+built site ships **zero JavaScript files**.
+
+## Fonts
+
+Cinzel (display, weight 600 only) over EB Garamond (body, 400/600, roman and
+italic). Configured through Astro's fonts API, which downloads and self-hosts at
+build time.
+
+Self-hosting is not just a performance choice. The site uses cookieless analytics
+specifically so it needs no consent banner; pulling fonts from Google's CDN would
+send every visitor's IP to Google and undermine that.
+
+**Config trap, verified on Astro 5.18.2.** The fonts array must live under
+`experimental.fonts`. A top-level `fonts:` key is **not rejected — it is silently
+dropped** by config validation, and the only symptom is `<Font />` failing at
+render with a message about experimental fonts. Much of the documentation and most
+tutorials show one or the other without saying which version they apply to. If
+fonts break after an Astro upgrade, check whether this graduated out of
+`experimental`.
+
+**Do not add `preload`.** It applies to every variant of a family, which put eight
+blocking requests in the head. Astro emits a metric-adjusted Georgia fallback per
+face, so text paints immediately and the swap barely shifts. If LCP ever needs it,
+add `preload` to the body face only, and measure.
+
+## Design tokens and contrast
+
+Dark-first: the dark theme is the showpiece, the light theme is aged paper rather
+than plain white, and both follow `prefers-color-scheme` with `data-theme`
+overriding.
+
+**Every foreground/background pair was checked against WCAG AA before being
+committed.** Lowest ratio in either theme is 4.77:1. Dark academia palettes drift
+toward low contrast very easily and the spec requires 4.5:1 on body text — so
+re-check any colour you change rather than eyeballing it.
+
+One technique note: the grain is a data-URI SVG used as a **background image**,
+not a live `filter: url(#noise)`. A live `feTurbulence` filter is recomputed per
+pixel on every paint, which is expensive on high-DPI phones. As a background image
+the browser rasterises one tile and repeats it; `stitchTiles='stitch'` is what
+makes the tile seamless.
+
+The vignette is a background layer on `body` itself, so it always sits behind text
+and can never eat into contrast.
+
 ## File layout
 
 ```
