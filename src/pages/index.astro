@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sigil from '../components/Sigil.astro';
+import CardBanner from '../components/CardBanner.astro';
 import { SITE, FEATURED } from '../config';
 
 const COLLECTIONS = ['analysis', 'compared', 'guides'] as const;
@@ -46,6 +47,8 @@ const SECTION_LABEL: Record<string, string> = {
     {
       featured && (
         <a class="lead" href={`/${featured.name}/${featured.entry.id}/`}>
+          <CardBanner slug={featured.entry.id} />
+          <div class="lead__body">
           <p class="lead__eyebrow">
             <Sigil size={13} />
             <span>Start here</span>
@@ -53,6 +56,7 @@ const SECTION_LABEL: Record<string, string> = {
           <h2>{featured.entry.data.title}</h2>
           <p class="lead__standfirst">{featured.entry.data.description}</p>
           <span class="lead__cta">Read the essay</span>
+          </div>
         </a>
       )
     }
@@ -61,13 +65,16 @@ const SECTION_LABEL: Record<string, string> = {
       essays.length > 0 && (
         <section class="strip">
           <h2 class="strip__heading">Essays</h2>
-          <ul class="strip__list">
+          <ul class="strip__list card-grid">
             {essays.map(({ entry, name }) => (
               <li>
-                <a href={`/${name}/${entry.id}/`}>
-                  <span class="strip__label">{SECTION_LABEL[name]}</span>
-                  <h3>{entry.data.title}</h3>
-                  <p>{entry.data.description}</p>
+                <a class="card" href={`/${name}/${entry.id}/`}>
+                  <CardBanner slug={entry.id} />
+                  <div class="card__body">
+                    <span class="strip__label">{SECTION_LABEL[name]}</span>
+                    <h3>{entry.data.title}</h3>
+                    <p>{entry.data.description}</p>
+                  </div>
                 </a>
               </li>
             ))}
@@ -80,12 +87,15 @@ const SECTION_LABEL: Record<string, string> = {
       guides.length > 0 && (
         <section class="strip strip--guides">
           <h2 class="strip__heading">Guides</h2>
-          <ul class="strip__list strip__list--compact">
+          <ul class="strip__list card-grid">
             {guides.map(({ entry, name }) => (
               <li>
-                <a href={`/${name}/${entry.id}/`}>
-                  <h3>{entry.data.title}</h3>
-                  <p>{entry.data.description}</p>
+                <a class="card" href={`/${name}/${entry.id}/`}>
+                  <CardBanner slug={entry.id} />
+                  <div class="card__body">
+                    <h3>{entry.data.title}</h3>
+                    <p>{entry.data.description}</p>
+                  </div>
                 </a>
               </li>
             ))}
@@ -134,7 +144,7 @@ const SECTION_LABEL: Record<string, string> = {
   .lead {
     display: block;
     margin-block-end: 3.5rem;
-    padding: 2rem 1.75rem 2.25rem;
+    overflow: hidden;
     border: 1px solid var(--rule);
     border-inline-start: 3px solid var(--accent);
     border-radius: 4px;
@@ -159,6 +169,15 @@ const SECTION_LABEL: Record<string, string> = {
     }
   }
 
+  /* The lead is full width, so a 4:1 banner would be enormous on it. */
+  .lead :global(.banner) {
+    aspect-ratio: 8 / 1;
+  }
+
+  .lead__body {
+    padding: 1.9rem 1.75rem 2.15rem;
+  }
+
   .lead__eyebrow {
     display: flex;
     align-items: center;
@@ -172,7 +191,9 @@ const SECTION_LABEL: Record<string, string> = {
   }
 
   .lead h2 {
-    margin-block: 0 0.9rem;
+    margin-block: 0 1rem;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--rule);
     max-width: 22ch;
     font-size: clamp(1.7rem, 1.1rem + 2.6vw, 2.7rem);
     line-height: 1.15;
@@ -212,41 +233,6 @@ const SECTION_LABEL: Record<string, string> = {
     color: var(--ink-soft);
   }
 
-  .strip__list {
-    display: grid;
-    gap: 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .strip__list a {
-    display: block;
-    height: 100%;
-    padding: 1.25rem 1.35rem 1.4rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--surface);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 2px 8px rgb(0 0 0 / 0.04);
-    color: inherit;
-    text-decoration: none;
-    transition: box-shadow 200ms ease, transform 200ms ease;
-  }
-
-  .strip__list a:hover {
-    box-shadow: 0 2px 4px rgb(0 0 0 / 0.07), 0 6px 16px rgb(0 0 0 / 0.06);
-    transform: translateY(-2px);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .strip__list a {
-      transition: none;
-    }
-    .strip__list a:hover {
-      transform: none;
-    }
-  }
-
   .strip__label {
     font-family: var(--font-display-stack);
     font-size: 0.64rem;
@@ -255,36 +241,9 @@ const SECTION_LABEL: Record<string, string> = {
     color: var(--accent);
   }
 
-  .strip__list h3 {
-    margin-block: 0.4rem 0.35rem;
-    font-family: var(--font-display-stack);
-    font-size: 1.12rem;
-    font-variant-caps: normal;
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1.3;
-  }
-
-  .strip__list p {
-    margin: 0;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
-
-  .strip__list a:hover h3 {
-    color: var(--accent);
-  }
-
-  @media (min-width: 46rem) {
-    .strip__list {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-    .strip__list--compact {
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-      gap: 1.5rem;
-    }
+  .strip__label {
+    display: block;
+    margin-block-end: 0.45rem;
   }
 
   /* --- footer note ------------------------------------------------------- */

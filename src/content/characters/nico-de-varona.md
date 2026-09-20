@@ -4,6 +4,7 @@ description: "Nico de Varona is a physicist with the same specialty as Libby Rho
 pubDate: 2026-09-20
 spoilerLevel: none
 author: Stella Slad
+group: students
 characterName: Nico de Varona
 role: "The appetite: the same power as Libby, with none of the hesitation"
 accent: '#c05746'

@@ -4,6 +4,7 @@ description: "Parisa Kamali reads minds, which in a story about six people decid
 pubDate: 2026-09-20
 spoilerLevel: none
 author: Stella Slad
+group: students
 characterName: Parisa Kamali
 role: "The telepath, and the reason nobody in this house is safely private"
 accent: '#8a5a9e'

@@ -75,6 +75,13 @@ const factual = z.object({
 });
 
 const character = factual.extend({
+  /**
+   * Which section of /characters this belongs to.
+   *   students — the six candidates
+   *   society  — the Alexandrian Society itself
+   *   side     — everyone else
+   */
+  group: z.enum(['students', 'society', 'side']).default('students'),
   /** Name exactly as verified in the ledger. Do not re-derive. */
   characterName: z.string().min(1),
   /** One-line framing -- what the character is for in the story. */

@@ -354,3 +354,47 @@ analysis pages if it's accurate.
 **How to check:** Books 1–2.
 **Verdict:**
 **Correction:**
+
+---
+
+## Characters named by the owner, not yet documented
+
+Added 2026-09-20. The owner asked for Society and side-character sections on
+`/characters`. The sections exist; these entries are what is needed to fill them.
+No bios were written, because nothing about these characters is verified and
+assembling one from background knowledge is the exact failure the protocol bans.
+
+Each needs, at minimum: who they are, their relationship to the six, and whether
+anything about them is a spoiler.
+
+### uf-019 — Dalton Ellery
+**Group:** Alexandrian Society.
+**Why it mattered:** `the atlas six dalton explained` is a live autocomplete query
+with no page owning it — the keyword research flagged it as the single best
+opportunity in the explanation-intent group.
+**Verdict:** `confirmed` — owner, 2026-09-20
+**Correction:** Owner supplied the material directly. Promoted to `c-034` at
+`definitive` and written up at `/characters/dalton-ellery`, gated at `book1`.
+
+### uf-020 — Max Wolfe
+**Group:** side. **Status:** name only, Fandom wiki.
+**Verdict:**
+**Correction:**
+
+### uf-021 — Gideon Drake
+**Group:** side. **Status:** name only, Fandom wiki.
+**Verdict:**
+**Correction:**
+
+### uf-022 — Eilif
+**Group:** side. **Status:** the owner states she is Gideon Drake's mother.
+Nothing else known, and the spelling has not been checked against the text.
+**Verdict:**
+**Correction:**
+
+### uf-023 — Ezra Fowler, for the characters page
+**Group:** side. **Status:** name is publisher-confirmed (`c-013`); role is not.
+See `uf-007` — two recaps give materially different accounts of his motive.
+**Verdict:**
+**Correction:**
+

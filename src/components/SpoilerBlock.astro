@@ -1,0 +1,87 @@
+---
+/**
+ * A collapsible spoiler drawer for use inside .astro pages.
+ *
+ * Same principle as SpoilerGate: nothing is removed from the DOM, so it stays
+ * indexable; it is simply closed until someone asks for it. Uses <details>,
+ * which needs no JavaScript and is keyboard-accessible for free.
+ *
+ * For masking a phrase mid-sentence in Markdown, use ||double pipes|| instead.
+ */
+interface Props {
+  summary: string;
+  /** Which book this spoils, shown so nobody opens it blind. */
+  level?: 'book1' | 'book2' | 'book3';
+}
+
+const { summary, level = 'book1' } = Astro.props;
+
+const LABEL = {
+  book1: 'The Atlas Six',
+  book2: 'The Atlas Paradox',
+  book3: 'The Atlas Complex',
+} as const;
+---
+
+<details class="spoilerblock">
+  <summary>
+    <span class="spoilerblock__label">{summary}</span>
+    <span class="spoilerblock__level">Spoilers &middot; {LABEL[level]}</span>
+  </summary>
+  <div class="spoilerblock__body">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .spoilerblock {
+    margin-block: 1.5rem;
+    border: 1px solid var(--warn);
+    border-radius: 3px;
+    background: var(--warn-bg);
+  }
+
+  .spoilerblock summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+    padding: 0.85rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .spoilerblock summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .spoilerblock__label {
+    font-family: var(--font-display-stack);
+    font-weight: 600;
+    color: var(--warn);
+  }
+  .spoilerblock__label::before {
+    content: '▸ ';
+  }
+  .spoilerblock[open] .spoilerblock__label::before {
+    content: '▾ ';
+  }
+
+  .spoilerblock__level {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+
+  .spoilerblock summary:focus-visible {
+    outline: 2px solid var(--warn);
+    outline-offset: -2px;
+  }
+
+  .spoilerblock__body {
+    padding: 0 1.1rem 1.1rem;
+    font-size: 0.95rem;
+  }
+  .spoilerblock__body > :last-child {
+    margin-block-end: 0;
+  }
+</style>

@@ -4,6 +4,7 @@ description: "Libby Rhodes is a physicist and the closest thing The Atlas Six ha
 pubDate: 2026-09-20
 spoilerLevel: none
 author: Stella Slad
+group: students
 characterName: Libby Rhodes
 role: "The conscience, built on purpose so the story can test it"
 accent: '#4a6fa5'

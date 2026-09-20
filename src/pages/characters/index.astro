@@ -2,59 +2,255 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CharacterArt from '../../components/CharacterArt.astro';
+import SpoilerBlock from '../../components/SpoilerBlock.astro';
 
-const entries = (await getCollection('characters')).sort((a, b) =>
-  a.data.characterName.localeCompare(b.data.characterName),
-);
+const all = await getCollection('characters');
+const byGroup = (g: string) =>
+  all
+    .filter((e) => e.data.group === g)
+    .sort((a, b) => a.data.characterName.localeCompare(b.data.characterName));
+
+const students = byGroup('students');
+const society = byGroup('society');
+const side = byGroup('side');
+
+/**
+ * Characters the owner has named but for which nothing is verified yet.
+ *
+ * Listed rather than written up, because the protocol does not allow a bio
+ * assembled from background knowledge. Each has an entry in
+ * work/uncertain-facts.md waiting on the owner.
+ */
+const PENDING = {
+  society: [] as { name: string; note: string }[],
+  side: [
+    { name: 'Max Wolfe', note: 'Nothing verified yet' },
+    { name: 'Gideon Drake', note: 'Nothing verified yet' },
+    { name: 'Eilif', note: "Named as Gideon's mother. Nothing else verified" },
+    { name: 'Ezra Fowler', note: 'Only the name is publisher-confirmed' },
+  ],
+};
 ---
 
 <BaseLayout
   title="Characters"
-  description="Who the six candidates of the Alexandrian Society are, what each one is for in the story, and how they are set against each other."
+  description="The six candidates, the Alexandrian Society, and the people around them. Who each one is for in the story, rather than a list of statistics."
 >
   <div class="page page--wide">
     <h1>Characters</h1>
     <p class="lede">
-      Six candidates, five places. These pages are about what each character is
-      for in the story rather than a list of statistics &mdash; the flat reference
-      data is well covered elsewhere.
+      These pages are about what each character is <em>for</em> in the story
+      rather than a list of statistics &mdash; the flat reference data is well
+      covered elsewhere, and it is the worst-sourced material available.
     </p>
 
     <p class="note">
-      Artwork here is placeholder. Original illustrations are coming; nothing on
-      this site reproduces official cover art or promotional images.
+      Artwork is placeholder. Original illustrations are coming; nothing here
+      reproduces official cover art or promotional images.
     </p>
 
-    {
-      entries.length === 0 ? (
-        <p class="empty">Nothing here yet. These pages are being written.</p>
-      ) : (
-        <ul class="card-grid">
-          {entries.map((entry) => (
+    <!-- 1. The six ------------------------------------------------------- -->
+    <section class="group">
+      <h2>The six candidates</h2>
+      <p class="group__intro">
+        The students selected for this cycle. Five will be initiated.
+      </p>
+
+      {
+        students.length === 0 ? (
+          <p class="empty">Nothing here yet.</p>
+        ) : (
+          <ul class="card-grid card-grid--portrait">
+            {students.map((entry) => (
+              <li>
+                <a class="card card--portrait" href={`/characters/${entry.id}/`}>
+                  <CharacterArt
+                    name={entry.data.characterName}
+                    slug={entry.id}
+                    accent={entry.data.accent}
+                    art={entry.data.art}
+                    compact
+                  />
+                  <div class="card__body">
+                    <h3>{entry.data.characterName}</h3>
+                    <p>{entry.data.role}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <!-- 2. The Society --------------------------------------------------- -->
+    <section class="group">
+      <h2>The Alexandrian Society</h2>
+      <p class="group__intro">
+        The institution itself, and the people who run it rather than compete for
+        it.
+      </p>
+
+      {
+        society.length > 0 && (
+          <ul class="card-grid card-grid--portrait">
+            {society.map((entry) => (
+              <li>
+                <a class="card card--portrait" href={`/characters/${entry.id}/`}>
+                  <CharacterArt
+                    name={entry.data.characterName}
+                    slug={entry.id}
+                    accent={entry.data.accent}
+                    art={entry.data.art}
+                    compact
+                  />
+                  <div class="card__body">
+                    <h3>{entry.data.characterName}</h3>
+                    <p>{entry.data.role}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        PENDING.society.length > 0 && (
+          <ul class="pending">
+            {PENDING.society.map((p) => (
+              <li>
+                <strong>{p.name}</strong> <span>{p.note}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <SpoilerBlock summary="Dalton, and what the Society costs its graduates" level="book1">
+        <p>
+          Dalton Ellery was initiated in an earlier cycle and is the only graduate
+          the six see up close. He is an <strong>animator</strong> &mdash; he makes
+          things that live, rather than altering what exists or deceiving the
+          senses &mdash; and his research into how life is made is never refused by
+          the archives, in an institution whose entire purpose is refusing people.
+        </p>
+        <p>
+          Something in his mind is fractured, and it does not stay contained. He is
+          what winning this competition looks like from the far side.
+        </p>
+        <p>
+          <a href="/characters/dalton-ellery/">The full page on Dalton</a> &mdash;
+          also gated, including his relationship with Parisa.
+        </p>
+        <p class="drawer-note">
+          What Atlas himself is working toward is still not stated here. The
+          sources that describe it disagree with each other. →{' '}
+          <a href="/sources/">How we source</a>
+        </p>
+      </SpoilerBlock>
+    </section>
+
+    <!-- 3. Side characters ----------------------------------------------- -->
+    <section class="group">
+      <h2>Side characters</h2>
+      <p class="group__intro">
+        People outside the house who matter to what happens inside it.
+      </p>
+
+      {
+        side.length > 0 && (
+          <ul class="card-grid card-grid--portrait">
+            {side.map((entry) => (
+              <li>
+                <a class="card card--portrait" href={`/characters/${entry.id}/`}>
+                  <CharacterArt
+                    name={entry.data.characterName}
+                    slug={entry.id}
+                    accent={entry.data.accent}
+                    art={entry.data.art}
+                    compact
+                  />
+                  <div class="card__body">
+                    <h3>{entry.data.characterName}</h3>
+                    <p>{entry.data.role}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <ul class="pending">
+        {
+          PENDING.side.map((p) => (
             <li>
-              <a class="card" href={`/characters/${entry.id}/`}>
-                <CharacterArt
-                  name={entry.data.characterName}
-                  slug={entry.id}
-                  accent={entry.data.accent}
-                  art={entry.data.art}
-                  compact
-                />
-                <h3>{entry.data.characterName}</h3>
-                <p>{entry.data.role}</p>
-              </a>
+              <strong>{p.name}</strong> <span>{p.note}</span>
             </li>
-          ))}
-        </ul>
-      )
-    }
+          ))
+        }
+      </ul>
+
+      <SpoilerBlock summary="How these characters affect the ending" level="book1">
+        <p>
+          Also empty, for the same reason. Ezra Fowler in particular is central to
+          how book one closes, and the two recaps that describe his role give
+          materially different accounts of his motive.
+        </p>
+        <p>
+          Publishing whichever version reads better would be guessing. →{' '}
+          <a href="/sources/">How we source</a>
+        </p>
+      </SpoilerBlock>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
   .note {
-    margin-block-end: 2.5rem;
+    margin-block-end: 3rem;
     font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .group {
+    margin-block-end: 3.5rem;
+  }
+
+  .group h2 {
+    margin-block: 0 0.4rem;
+    padding-block-end: 0.6rem;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .group__intro {
+    margin-block-end: 1.5rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .pending {
+    margin-block: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+  .pending li {
+    padding-block: 0.35rem;
+    border-block-end: 1px dashed var(--rule);
+    color: var(--ink-soft);
+  }
+  .pending li:last-child {
+    border-block-end: 0;
+  }
+  .pending strong {
+    color: var(--ink);
+    font-family: var(--font-display-stack);
+  }
+
+  .drawer-note {
+    font-size: 0.88rem;
     color: var(--ink-soft);
   }
 </style>

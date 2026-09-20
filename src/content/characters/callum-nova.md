@@ -4,6 +4,7 @@ description: "Callum Nova can influence what other people feel. The Atlas Six tr
 pubDate: 2026-09-20
 spoilerLevel: none
 author: Stella Slad
+group: students
 characterName: Callum Nova
 role: "The empath, which in this book is not a warm word"
 accent: '#a67c2e'

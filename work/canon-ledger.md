@@ -757,3 +757,50 @@ useless.
 Do not assert that Hargreeves numbers the children, or any detail of the
 adaptation's plot. Neither was stated by the source consulted.
 
+---
+
+### c-034 — Dalton Ellery
+
+**Claim:** Dalton Ellery is a member of the Alexandrian Society, initiated in an
+earlier cycle. His specialism is **animation**: animators bring inanimate objects
+to life, or generate complex, life-like physical copies. This is distinct from
+illusion, which deceives the senses, and from the physicists' manipulation of
+matter, which alters things that already exist.
+
+He keeps his distance from the initiates, with the exception of Parisa Kamali. The
+others largely find him dull; she knows otherwise. Something in his mind is
+fractured, and it affects both him and what is around him. He may be haunted by
+what initiation required of him.
+
+The archives never refuse him material. His research concerns the foundations of
+life and creation through magic, extending to theories about gods.
+
+Parisa uses sex with him as a route into his mind, to extract what he knows. He is
+aware of this and continues regardless. He is most likely in love with her, and it
+is not returned.
+
+**Category:** character
+
+**Sources:**
+- `definitive` The Atlas Six / The Atlas Paradox — owner-verified against the text, 2026-09-20
+
+**Confidence:** definitive — owner-verified
+
+**Used on:** `/characters/dalton-ellery`
+
+**Notes:** Resolves `uf-019`. Second entry sourced to the primary text rather than
+the web, and the first substantial one — no web source in the table covers Dalton
+at all beyond a name on the Fandom character list.
+
+**Animation is a new specialism** not previously in the ledger, and it is a useful
+one: it sharpens the distinction `c-011` already rests on, since Tristan sees
+through illusions and Dalton makes things that are not illusions at all.
+
+**Spoiler scope.** The fractured mind, what initiation cost him, and the Parisa
+dynamic are all reveals. Any page using them is at least `spoilerLevel: book1`
+and therefore gated. Do not summarise them on an ungated index page.
+
+**Recorded at the level of detail supplied and no further.** Do not invent which
+cycle he was initiated in, what specifically he had to do, what the fracture is,
+or what the archives have given him. None of that was stated.
+

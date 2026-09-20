@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CardBanner from '../../components/CardBanner.astro';
 
 const entries = (await getCollection('compared')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -20,8 +21,11 @@ const entries = (await getCollection('compared')).sort(
           {entries.map((entry) => (
             <li>
               <a class="card" href={`/compared/${entry.id}/`}>
-                <h3>{entry.data.title}</h3>
-                <p>{entry.data.description}</p>
+                <CardBanner slug={entry.id} />
+                <div class="card__body">
+                  <h3>{entry.data.title}</h3>
+                  <p>{entry.data.description}</p>
+                </div>
               </a>
             </li>
           ))}
