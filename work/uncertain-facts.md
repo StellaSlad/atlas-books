@@ -7,7 +7,9 @@ Claims the agent wanted but could not support to the standard in
 and Correction, and hand the file back. Anything you can't check, mark `skip` and
 the claim stays off the site.
 
-**Stage 1 run:** 2026-09-20. 18 open items — 3 blocking.
+**Stage 1 run:** 2026-09-20. 18 items raised.
+**Owner pass 1:** 2026-09-20 — 3 resolved (`uf-001`, `uf-002`, `uf-006`).
+15 open, 1 blocking (`uf-014`).
 
 ---
 
@@ -57,13 +59,14 @@ are close to opposites.
 - `medium` Recaptains — can see through illusions
 - `medium-high` SuperSummary — calls him **an illusionist**
 
-**How to check:** Book 1, wherever his specialty is first established. Does he
-*create* illusions or *see past* them? If it's the latter, SuperSummary is simply
-wrong and we can say so.
+**How to check:** Book 1, wherever his specialty is first established.
 
-**Verdict:**
+**Verdict:** `confirmed` — owner, 2026-09-20
 
-**Correction:**
+**Correction:** None. The ability is seeing through illusions: perceiving what is
+actually there rather than what he is being shown. **SuperSummary is wrong.**
+Promoted to `c-011` at `definitive`. Treat SuperSummary as unreliable on character
+detail from here on.
 
 ---
 
@@ -86,12 +89,15 @@ and a reading-order page that gets this wrong spoils people.
   ahead of Book 2, and is bundled into some editions of *The Atlas Six*
 
 **How to check:** you may already own it — it's included in some *Atlas Six*
-editions. The question is only whether reading it first spoils Book 1. "Set
-before" doesn't settle that; plenty of prequels assume you've read the first book.
+editions.
 
-**Verdict:**
+**Verdict:** `confirmed` — owner, 2026-09-20
 
-**Correction:**
+**Correction:** None. It is a **prequel to the trilogy**, so the 0.5 numbering
+reflects story chronology and it can be listed as an optional starting point.
+Promoted to `c-017`. The reading-order page should also note that it ships inside
+some *Atlas Six* editions, and that readers who followed the series as it released
+met it between Books 1 and 2.
 
 ---
 
@@ -113,15 +119,29 @@ fan site.
   December 2021; Brightstar; Blake executive producing
 - `high` In Between Drafts interview (2022) — series in early creative development
 
-**How to check:** this one isn't a books question — it needs a fresh search rather
-than your shelf. Options: publish the page strictly as "what was announced, and
-when", with a visible last-verified date and no present-tense claims; or hold the
-page until the current status is confirmed. **Recommend the first** — dated
-historical framing is honest and still ranks.
+**How to check:** not a books question.
 
-**Verdict:**
+**Verdict:** `partly` — owner, 2026-09-20. **Still blocking.**
 
-**Correction:**
+**Correction:** The owner reports **Amazon dropped the deal**. This is almost
+certainly right and settles that the page must not use the present tense. But it
+could not be sourced on 2026-09-20: searches returned only the original December
+2021 announcements (Deadline, Reactor, Collider), and Blake's own series page
+makes no mention of an adaptation — suggestive, but not a citation.
+
+So the site currently cannot say either thing. Not "in development" (probably
+false). Not "cancelled" (probably true, uncitable). Under the protocol, owner
+knowledge is `definitive` for **book** facts; this is industry news, where the
+owner is not the primary source.
+
+**To unblock, any one of:**
+1. A link to wherever you saw it — trade press, the author's newsletter or socials,
+   a con panel. One citable source and the page ships.
+2. Ship `/news/adaptation` as strictly dated history: what was announced in
+   December 2021, flagged as the last confirmed development, with a visible
+   last-verified date and no claim about the present. Honest, still ranks, and is
+   easy to update later. **Recommended if there's no link to hand.**
+3. Drop the page from Tier 1 and revisit.
 
 ---
 
@@ -133,10 +153,15 @@ historical framing is honest and still ranks.
 **Would appear on:** `/characters/tristan-caine`
 **Why it's here:** single medium source, uncorroborated anywhere else.
 **What the agent found:** `medium` Recaptains only.
-**How to check:** Books 1–2. Likely a later-book development or a recapper's
-compression of something more specific.
-**Verdict:**
-**Correction:**
+**How to check:** Books 1–2.
+**Verdict:** `confirmed` — owner, 2026-09-20, **but embargoed**
+**Correction:** There is something to this, but it is a **later-book reveal and a
+major spoiler**. It is not part of Tristan's ability description and does not
+appear on any Tier 1 page. If ever used it needs `spoilerLevel: book2` or higher
+plus spoiler-gated presentation. Recorded under `c-011` as embargoed.
+
+Sourcing note: Recaptains leaked this inside a page billed as a *Book 1* recap.
+Its spoiler discipline is not trustworthy — check scope before citing it again.
 
 ---
 

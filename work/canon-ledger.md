@@ -271,15 +271,25 @@ illusions — to perceive what is actually there.
 - `medium` [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) — 2026-09-20 — can see through illusions
 - `medium` [Fandom wiki](https://the-atlas-six.fandom.com/wiki/Category:Characters) — 2026-09-20 — spelling "Tristan Caine"
 
-**Confidence:** publishable, with the conflict below stated or worked around
+**Confidence:** `definitive` — **owner-verified against Book 1, 2026-09-20**
 
-**Notes:** **SuperSummary contradicts this**, calling Tristan an illusionist —
-roughly the opposite ability. PW (High) and Recaptains (Medium) agree against it,
-so the ledger follows them, but this goes to the owner as `uf-001` before any
-character page ships. It is exactly the sort of detail the fandom would notice.
+**Notes:** **SuperSummary is wrong.** It calls Tristan an illusionist, roughly the
+opposite ability. PW (High) and Recaptains (Medium) agreed against it, and the
+owner has now confirmed from Book 1 that the ability is seeing through illusions —
+perceiving what is actually there rather than what he is being shown. Resolves
+`uf-001`.
 
-Recaptains additionally says Tristan is "able to see time". Single medium source,
-not corroborated anywhere — excluded, see `uf-002`.
+Treat this as a standing caution about SuperSummary on character detail: it is the
+only source in the set that got a headline ability backwards.
+
+**Embargoed — do not publish:** Recaptains also says Tristan is "able to see
+time". The owner confirms there is something to this, but it is a **later-book
+reveal and a major spoiler**. It is not part of his ability description, does not
+appear on any Tier 1 page, and if it is ever used it needs `spoilerLevel: book2`
+or higher plus spoiler-gated presentation. See `uf-002`.
+
+Sourcing note: Recaptains leaked that reveal inside a page billed as a *Book 1*
+recap. Downgrade trust in its spoiler discipline accordingly.
 
 Separately: the planning doc cites the Fandom wiki's "Tristan Cane" typo. On the
 character category page today the spelling is correct. The typo may have been
@@ -392,13 +402,17 @@ and numbered 0.5 in the series.
 - `high` [Wikipedia — Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) — 2026-09-20 — title, 2022, The Atlas #0.5, set before the novel
 - `high` [Pan Macmillan Australia](https://www.panmacmillan.com.au/9781761264375/) — 2026-09-20 — publisher listing for the short story
 
-**Confidence:** publishable for existence and title; **queued for reading placement**
+**Confidence:** publishable; placement **owner-verified 2026-09-20**
 
-**Notes:** Needed by `/guides/reading-order`, which is a Tier 1 page. The number
-0.5 implies "read first", but it was published in 2022 between Books 1 and 2 and
-was marketed ahead of Book 2. Whether it is spoiler-safe before Book 1 is not
-answerable from these sources and matters a lot on a reading-order page. `uf-006`
-— **blocking**.
+**Notes:** *Sacred Hospitality* is a **prequel to the trilogy** — owner-confirmed.
+The 0.5 numbering reflects story chronology, and it can be listed as an optional
+starting point on `/guides/reading-order` rather than as a between-books extra.
+Resolves `uf-006`.
+
+Two things for the reading-order page: it is bundled into some editions of *The
+Atlas Six*, so readers may already own it without realising; and since it was
+published in 2022, between Books 1 and 2, readers who followed the series as it
+released will have met it in a different position. Say both.
 
 ---
 
@@ -454,12 +468,22 @@ television series with Brightstar, with Blake involved.
 - `high` [Wikipedia — Olivie Blake](https://en.wikipedia.org/wiki/Olivie_Blake) — 2026-09-20 — same
 - `high` [In Between Drafts interview](https://inbetweendrafts.com/olivie-blake-interview-the-atlas-six-and-the-atlas-paradox-author-talks-her-characters-the-tv-show-and-more/) — 2026-09-20 — independently confirms a series in early creative development
 
-**Confidence:** publishable **as of 2022**, with a visible date
+**Confidence:** publishable **only as a dated December 2021 announcement**, never
+in the present tense
 
-**Notes:** Every source here is from 2021–2022. It is now September 2026. The
-claim "a series is in development" is four years stale and may simply be false
-now. State it as what was announced and when, never in the present tense, and put
-a last-verified date on the page. `uf-014` — **blocking** for `/news/adaptation`.
+**Notes:** Every source here is from 2021–2022. It is now September 2026, so
+"a series is in development" is four years stale.
+
+**The owner reports that Amazon has since dropped the deal.** That is very likely
+correct, but as of this run it is **unsourced**. Searches surfaced only the
+original December 2021 announcements (Deadline, Reactor, Collider) and nothing
+about a cancellation. Blake's own series page does not mention an adaptation at
+all — a weak negative signal, not a citation.
+
+Consequence for the site: it may state what was announced in December 2021 and
+when. It may **not** say the series is in development (probably false), and it may
+**not** say it was cancelled (probably true, but uncitable). `/news/adaptation`
+stays held. `uf-014` remains open.
 
 ---
 
