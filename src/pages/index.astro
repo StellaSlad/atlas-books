@@ -169,12 +169,16 @@ const SECTION_LABEL: Record<string, string> = {
     }
   }
 
-  /* The lead is full width on a wide screen, so a 4:1 banner would be enormous
-     on it. On a phone the card is only ~343px across and 8:1 renders as a 43px
-     sliver, so it keeps the standard ratio there. */
+  /* The lead is full width on a wide screen, so the standard 4:1 would be a very
+     tall image. 6:1 keeps it distinct from the grid cards.
+
+     Source artwork is 4:1, so this does crop about a third of the height --
+     deliberate, and the reason it is not 8:1, which threw away half the picture.
+     On a phone the card is only ~343px across, where even 6:1 is a thin strip,
+     so it keeps the full 4:1 there. */
   @media (min-width: 46rem) {
     .lead :global(.banner) {
-      aspect-ratio: 8 / 1;
+      aspect-ratio: 6 / 1;
     }
   }
 
