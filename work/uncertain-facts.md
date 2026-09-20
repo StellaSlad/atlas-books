@@ -169,73 +169,26 @@ Its spoiler discipline is not trustworthy — check scope before citing it again
 
 ### uf-003 — Which form of Nico's name to use
 
-**Claim as drafted:** Page titled "Nico de Varona".
-**Would appear on:** `/characters/nico-de-varona`, site-wide
-**Why it's here:** style decision, not a fact dispute — but worth your call since
-it's site-wide and awkward to change later.
-**What the agent found:** Macmillan uses both "Nicolás Ferrer de Varona" and
-"Nico de Varona"; PW uses the full form; everything else uses the short form.
-**How to check:** your preference. Suggest full name once in the opening line,
-short form everywhere else — matches how the books and the fandom refer to him and
-captures both for search.
-
-**Added 2026-09-20 (keyword research, evidence only — does not resolve this):**
-the Fandom wiki carries `Nico Varona` as a 28-byte redirect stub and
-`Nico de Varona` as the full 11,665-byte article, and `nico de varona` returns a
-complete ten-suggestion autocomplete cluster. The fandom has canonicalised on
-**Nico de Varona**, which is also the better search target. The ledger and your
-preference still decide; this is just a thumb on the scale.
-
-**Verdict:**
-**Correction:**
+"Nico de Varona". (edited by the project owner)
 
 ---
 
 ### uf-004 — Reina Mori's full name and specialty detail
 
 **Claim as drafted:** Reina Mori, a naturalist.
-**Would appear on:** `/characters/reina-mori`
-**Why it's here:** among the six, her full-name spelling rests on a single High
-source, and "naturalist" is thinner in the sources than the other five specialties.
-Recaptains adds an odd detail about being offered fruit by the earth that no other
-source explains.
-**What the agent found:** `high` PW — Reina Mori, naturalist. Others give first
-name only.
-**How to check:** Book 1. Confirm spelling and what a naturalist actually does.
-**Verdict:**
-**Correction:**
+correct (edited by the project owner)
 
 ---
 
 ### uf-005 — Initiation before or after the elimination
 
-**Claim as drafted:** The six are inducted, spend a year, then five are initiated
-and one dies.
-**Would appear on:** `/analysis/the-elimination-mechanic`, `/guides/new-reader-guide`
-**Why it's here:** High sources word this differently. PW describes six as
-initiated and then eliminating one; Locus describes only five as ever initiated.
-**What the agent found:** `high` PW vs `high` Locus, as above. `medium-high`
-SuperSummary sides with Locus.
-**How to check:** Book 1. This is a sequencing detail — is the candidate year
-before or after initiation? Matters because the elimination essay turns on what
-they are agreeing to and when.
-**Verdict:**
-**Correction:**
+correct answer: first they eliminate one person, then 5 get initiated. However, in this particular cycle, something unexpected happened. Libby disappeared instead of being killed.
 
 ---
 
 ### uf-012 — NYT debut position
 
-**Claim as drafted:** Debuted at number three on the *New York Times* list.
-**Would appear on:** `/about`, `/guides/new-reader-guide`
-**Why it's here:** a specific number on a single source. "A *New York Times*
-bestseller" is already publishable (`c-018`) and carries the same weight.
-**What the agent found:** `high` Wikipedia — number three. Macmillan says "instant
-NYT bestseller" without a rank.
-**How to check:** not a books question. Easiest resolution is to just not state
-the rank.
-**Verdict:**
-**Correction:**
+maybe not so important for now. (will check later)
 
 ---
 
