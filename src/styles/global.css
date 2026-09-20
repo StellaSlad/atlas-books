@@ -293,6 +293,14 @@ blockquote {
   line-height: 1.6;
 }
 
+/* Reusable card surface for .astro pages that are not listing cards. */
+.card-surface {
+  padding: 1.5rem 1.6rem 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
 /* A card is a raised surface. The page ground is darker than the card in both
    themes, and a hairline plus a soft shadow does the rest.
 
