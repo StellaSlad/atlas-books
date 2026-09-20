@@ -42,7 +42,9 @@ const jsonLd = JSON.stringify({
     <ArticleMasthead data={data} section={section} />
 
     <div class="article__body">
-      <ArticleRail headings={headings} data={data} />
+      <div class="article__rail">
+        <ArticleRail headings={headings} data={data} />
+      </div>
 
       <div class="article__main">
         {
@@ -103,6 +105,9 @@ const jsonLd = JSON.stringify({
       grid-template-columns: 11rem minmax(0, var(--measure));
       gap: 0 2.5rem;
       align-items: start;
+    }
+    .article__rail {
+      align-self: stretch;
     }
     .article header.masthead,
     .article > :global(.masthead) {

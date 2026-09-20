@@ -27,7 +27,7 @@ const rest = entries.filter((e) => e !== lead);
   title="Guides"
   description="Reading order, age rating and content warnings, a spoiler-free guide for new readers, and straight answers to what people actually ask."
 >
-  <div class="page">
+  <div class="page page--wide guides-page">
     <h1>Guides</h1>
     <p class="lede">
       Practical answers for people deciding whether to start, or coming back
@@ -39,35 +39,65 @@ const rest = entries.filter((e) => e !== lead);
       entries.length === 0 ? (
         <p class="empty">Nothing here yet. These pages are being written.</p>
       ) : (
-        <ul class="guides">
+        <>
           {lead && (
-            <li class="guides__item guides__item--lead">
-              <a href={`/guides/${lead.id}/`}>
-                <h2>{lead.data.title}</h2>
-                <p>{lead.data.description}</p>
-              </a>
-            </li>
+            <ul class="guides guides--lead">
+              <li class="guides__item guides__item--lead">
+                <a href={`/guides/${lead.id}/`}>
+                  <h2>{lead.data.title}</h2>
+                  <p>{lead.data.description}</p>
+                </a>
+              </li>
+            </ul>
           )}
-          {rest.map((entry) => (
-            <li class="guides__item">
-              <a href={`/guides/${entry.id}/`}>
-                <h2>{entry.data.title}</h2>
-                <p>{entry.data.description}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+          {/* Two columns above 60rem. Still a list, not cards -- the point is
+              to scan it quickly, and two columns means less scrolling. */}
+          <ul class="guides guides--split">
+            {rest.map((entry) => (
+              <li class="guides__item">
+                <a href={`/guides/${entry.id}/`}>
+                  <h2>{entry.data.title}</h2>
+                  <p>{entry.data.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
       )
     }
   </div>
 </BaseLayout>
 
 <style>
+  .guides-page .lede {
+    max-width: 44ch;
+  }
+
   .guides {
     margin: 2.5rem 0 0;
     padding: 0;
     list-style: none;
     border-block-start: 1px solid var(--rule);
+  }
+
+  .guides--lead {
+    margin-block-end: 0;
+  }
+  .guides--split {
+    margin-block-start: 0;
+    border-block-start: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .guides--split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+    /* Without this the two columns' rules do not line up at the top. */
+    .guides--split > :nth-child(-n + 2) {
+      border-block-start: 0;
+    }
   }
 
   .guides__item {
@@ -108,7 +138,7 @@ const rest = entries.filter((e) => e !== lead);
   }
 
   .guides__item p {
-    max-width: 52ch;
+    max-width: 48ch;
     margin: 0;
     font-size: 0.95rem;
     color: var(--ink-soft);

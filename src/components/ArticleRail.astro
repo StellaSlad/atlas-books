@@ -129,6 +129,11 @@ const strong = data.sources.filter(
       position: sticky;
       top: 2rem;
       margin-block-end: 0;
+      /* The rail and the article column start at the same y, but the first
+         thing in the article is a banner with 0.85rem of top padding, so its
+         text sat 14px lower than the rail's first line. Boxes were aligned;
+         text was not, and text is what the eye compares. Measured, not guessed. */
+      padding-block-start: 0.85rem;
       /* A hairline separating apparatus from text, as in a printed edition. */
       padding-inline-end: 1.5rem;
       border-inline-end: 1px solid var(--rule);
