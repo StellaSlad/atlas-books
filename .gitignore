@@ -24,3 +24,8 @@ npm-debug.log*
 # local-only research: verbatim book text, never pushed
 # see work/quote-index.md ("The rule this file obeys")
 work/*.local.md
+
+# quarantined source material: raw third-party text, never committed
+# see work/archive/README.md
+work/archive/*
+!work/archive/README.md

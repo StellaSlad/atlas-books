@@ -386,7 +386,7 @@ and are the two exceptions noted above — treat their book as unknown.
 **Keywords:** perception is reality, illusion, nothing is real, how we see things
 **Likes:** 28 (2026-09-21)
 **Locator:** https://www.goodreads.com/quotes/11013197
-**Note:** listed under `book/show/59108922`, not Book 1's id. Book unknown — see the provenance section.
+**Note:** listed under `book/show/59108922`, not Book 1's id. **Probably Book 1 all the same:** a Goodreads review of Book 1 dated November 2021 quotes this line among five others it takes from the novel, four of which are indexed here (`gr-r-001` in `work/reviews.json`). A reader review is `low` tier, so this narrows the question rather than closing it — but a Book 1 reviewer quoting it in 2021 is hard to explain otherwise.
 **Hooks:** `analysis/medeians-and-magicians`, `characters/callum-nova`
 
 ### q-030 — what is distasteful about villains

@@ -175,6 +175,45 @@ rather than published on private knowledge.
 When owner input resolves a queue item, record the verdict, the date, and promote
 the claim in the ledger with `owner-verified` in the confidence field.
 
+### Third-party sources: a different question, a different gate
+
+Added 2026-09-21, with `work/reviews.json` and `work/archive/`.
+
+When the owner reads a **review** rather than a book, they are not settling
+whether the reviewer was right. They are settling **whether we rendered the
+reviewer accurately** — a narrower and more useful check, and the one place
+reception writing usually goes wrong. Summarising a mixed review as a warm one is
+the failure mode, and no amount of sourcing catches it.
+
+Two consequences:
+
+1. **`owner-read` on a review means the findings match the original**, nothing
+   more. The review's tier is unchanged by having been read. A `low`-tier reader
+   review that the owner has read is still `low`, and still evidence only of what
+   a reader said.
+2. **The gate is on publication, not on reading.** An agent may draft from a
+   review the owner has not yet read; the *claim* waits for `owner-read`. Gating
+   ingestion instead would stall every draft behind the queue, and the pressure
+   that creates — write it now, source it later — is the exact failure this
+   document exists to prevent. Do not move the gate earlier to feel safer.
+
+### The archive
+
+Raw source text is fetched into `work/archive/`, which is **untracked** apart from
+its README. Findings move to `work/reviews.json` as structured fields, and the
+wording stays behind.
+
+That split is not only a rights precaution. An agent holding a full review in
+context paraphrases closer and closer to the original until the distinctive
+judgement arrives in the site's prose wearing the reviewer's phrasing. Keeping raw
+text out of the file agents read is a structural guard against that, and it holds
+whether or not the repository is private.
+
+**Reader reviews are a sample, and the sample is part of the claim.** Goodreads'
+default sort is neither chronological nor random. Record where a review sat and in
+what order, and when a page counts them, say what was counted: "of the fourteen
+most-visible Goodreads reviews", not "readers say".
+
 ## Book 3 restriction
 
 The owner has Books 1 and 2 and can verify against those. *The Atlas Complex*

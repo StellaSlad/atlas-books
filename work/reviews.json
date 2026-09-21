@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "purpose": "Reception evidence in structured form. Each entry records what a review found, never how it said it. The raw text lives untracked in work/archive/ and is never committed.",
+    "updated": "2026-09-21",
+    "binding": [
+      "docs/02-anti-hallucination-protocol.md",
+      "docs/05-legal-and-placeholders.md"
+    ],
+    "rules": [
+      "No field in this file may contain a sentence quoted or closely paraphrased from a review. praises/criticisms are short labels, not phrasing. If a finding cannot be reduced to a label, it is probably the reviewer's wording and belongs in the archive only.",
+      "Structure is the guard: a record with fields cannot smuggle prose. Keep it that way. Do not add a 'summary' or 'excerpt' field.",
+      "Tier is unchanged by archiving. Thirty saved blog reviews are still low tier and still cannot meet the two-source minimum in docs/02.",
+      "A reader review supports claims about what readers say. It never supports a claim about the text.",
+      "status gates publication, not drafting. An agent may draft from an unread review; the claim waits for owner review. See docs/02, 'What owner review of a third-party source settles'.",
+      "Reader entries carry no handle. Identity stays in the archive file. Professional entries carry outlet and byline, because that is how a review is properly cited."
+    ],
+    "status_values": {
+      "unfetched": "Known to exist, not retrieved. No findings may be drawn from it.",
+      "fetched": "Archived, findings derived by an agent, not yet checked by the owner. Draftable, not publishable.",
+      "owner-read": "Owner has read the original and confirms the findings below match it. Publishable subject to tier.",
+      "owner-corrected": "Owner read it and the findings were wrong. See owner_notes; the corrected version is what stands.",
+      "rejected": "Read and not worth using. Kept so it is not re-fetched and re-argued later.",
+      "derived-from-ledger": "Findings carried over from work/canon-ledger.md, where the source was read during an earlier run. No archive copy exists."
+    },
+    "kind_values": {
+      "professional": "Editorially reviewed publication. Tier per the docs/02 source table.",
+      "reader": "Individual reader on a platform. Low tier by definition, and evidence only of reader sentiment."
+    },
+    "sampling_note": "A sentiment claim is a claim about a sample. Every reader entry records selection: where it sat, in which sort order, on what date. Goodreads' default sort is not chronological or random, so 'the top reviews' is a specific and non-neutral slice. Say so on any page that counts them.",
+    "counting_note": "The point of the structure is arithmetic. 'Nine of fourteen reviews name the same complaint' is a stronger and more honest sentence than any single review yields, and it is only available if criticisms use consistent labels. Reuse an existing label rather than coining a synonym."
+  },
+
+  "labels": {
+    "criticisms": [
+      "characters-unlikeable",
+      "characters-undifferentiated",
+      "dialogue-aphoristic",
+      "style-pretentious",
+      "plot-thin",
+      "pacing-slow",
+      "pov-uneven",
+      "arc-unconvincing",
+      "worldbuilding-underexplained",
+      "ending-unresolved"
+    ],
+    "praises": [
+      "prose-quality",
+      "premise-strong",
+      "atmosphere",
+      "dark-academia-delivery",
+      "character-interiority",
+      "readability",
+      "ideas-ambitious",
+      "dynamics-between-characters"
+    ]
+  },
+
+  "reviews": [
+    {
+      "id": "pw-atlas6",
+      "kind": "professional",
+      "outlet": "Publishers Weekly",
+      "byline": null,
+      "url": "https://publishersweekly.com/9781250854513",
+      "published": null,
+      "fetched": "2026-09-20",
+      "tier": "high",
+      "archive": null,
+      "sentiment": "mixed",
+      "stars": null,
+      "praises": [],
+      "criticisms": ["plot-thin"],
+      "findings": [
+        "Favours cerebral and emotional beats over action.",
+        "Appeal judged strongest for readers already inclined to dark academia."
+      ],
+      "supports_claims": ["c-028"],
+      "status": "derived-from-ledger",
+      "selection": "Named in the docs/02 source table.",
+      "owner_notes": ""
+    },
+    {
+      "id": "locus-martini",
+      "kind": "professional",
+      "outlet": "Locus",
+      "byline": "Adrienne Martini",
+      "url": "https://locusmag.com/2022/05/gary-k-wolfe-reviews-the-atlas-six-by-olivie-blake/",
+      "published": "2022-05-11",
+      "fetched": "2026-09-20",
+      "tier": "high",
+      "archive": null,
+      "sentiment": "positive",
+      "stars": null,
+      "praises": ["readability"],
+      "criticisms": [],
+      "findings": [
+        "Broadly positive.",
+        "Notes the book's TikTok origin as part of its story."
+      ],
+      "supports_claims": ["c-028", "c-022"],
+      "status": "derived-from-ledger",
+      "selection": "Named in the docs/02 source table.",
+      "owner_notes": "Byline is Martini despite the URL slug naming Gary K. Wolfe. Blocks the plain fetcher with 403; retrieve in a browser. An archive copy would be worth having before the link rots."
+    },
+    {
+      "id": "vulture-best-2022",
+      "kind": "professional",
+      "outlet": "Vulture",
+      "byline": null,
+      "url": null,
+      "published": "2022",
+      "fetched": null,
+      "tier": "high",
+      "archive": null,
+      "sentiment": null,
+      "stars": null,
+      "praises": [],
+      "criticisms": [],
+      "findings": [],
+      "supports_claims": ["c-040"],
+      "status": "unfetched",
+      "selection": "Named in Macmillan's publisher copy as a best-fantasy-of-2022 selection; the original list has not been located.",
+      "owner_notes": "Attributed only until the list itself is found. Finding it would upgrade half of c-040."
+    },
+    {
+      "id": "gr-r-001",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "byline": null,
+      "url": null,
+      "published": "2021-11-07",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-r-001.md",
+      "sentiment": "negative",
+      "stars": null,
+      "praises": [],
+      "criticisms": [
+        "characters-unlikeable",
+        "characters-undifferentiated",
+        "dialogue-aphoristic",
+        "style-pretentious",
+        "plot-thin",
+        "pov-uneven",
+        "arc-unconvincing"
+      ],
+      "findings": [
+        "Holds that every character speaks in the same aphoristic register regardless of who is talking.",
+        "Reads the aphorisms as decorative rather than load-bearing: they do not follow from the conversation they sit in.",
+        "Judges the cast insufficiently differentiated, with POV time distributed unevenly across the six.",
+        "Finds the central competition under-plotted relative to how the book is framed.",
+        "Objects to a corruption arc on the grounds that the steps into it are not shown."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Goodreads community reviews, book/show/50520939, first position in the default sort, read 2026-09-21. Default sort is neither chronological nor random.",
+      "owner_notes": "AWAITING OWNER READ. Note for that read: this review quotes the novel repeatedly, and four of its quotations match q-005, q-014, q-022 and q-029 in work/quote-index.md. The q-029 match matters — it is one of the two quotes whose Goodreads book id was not Book 1's, and a Book 1 review quoting it is corroboration that it belongs to Book 1."
+    }
+  ]
+}

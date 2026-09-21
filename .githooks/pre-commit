@@ -1,0 +1,24 @@
+#!/bin/sh
+# Refuses to commit quarantined source material.
+#
+# work/archive/ holds raw third-party text -- full reviews, page captures -- and
+# *.local.md holds verbatim book text. Neither may enter git history, because a
+# later `git rm` would not remove it: the blob survives in every clone and on the
+# remote. See work/archive/README.md.
+#
+# Installed with: git config core.hooksPath .githooks
+
+blocked=$(git diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '^work/archive/|\.local\.md$' \
+  | grep -v '^work/archive/README\.md$')
+
+if [ -n "$blocked" ]; then
+  echo "pre-commit: refusing to commit quarantined source material:"
+  echo "$blocked" | sed 's/^/  /'
+  echo
+  echo "These files hold text belonging to someone else and must stay untracked."
+  echo "Committing one is not undone by deleting it later -- git keeps the blob."
+  echo "If a file here genuinely belongs in the repo, it is in the wrong place:"
+  echo "put the findings in work/reviews.json instead."
+  exit 1
+fi
