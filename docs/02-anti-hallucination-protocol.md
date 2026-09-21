@@ -32,7 +32,8 @@ document exists to prevent.
 | [Recaptains](https://recaptains.co.uk/2022/09/the-atlas-six-by-olivie-blake/) | Full plot recap | Book 1 | `medium` — purpose-built recap blog, single author. Accurate where checked, but **its scope labelling is not trustworthy**: its Book 1 recap leaks a later-book reveal (`uf-002`). Check whether a detail actually belongs to the book the page claims to cover |
 | [Storiluna](https://storiluna.com/books/2a3b26c6-4df1-47a7-8f79-ba478ec44545) | Granular plot beats | Book 1 | `medium-low` — unclear provenance, possibly AI-generated |
 | ursummary, booklovingnut, newbookrecommendation | Summaries, character arcs | Book 1 | `low` — SEO content farms. **Do not count toward the two-source minimum** |
-| Goodreads | Reader sentiment, popular theories | All 3 | `low` as a fact source. Usable only to describe *what readers say*, never as a fact about the text |
+| [Goodreads](https://www.goodreads.com/book/show/50520939) — book and quote pages | Reader sentiment, popular theories, which passages readers mark | All 3 | `low` as a fact source. Usable only to describe *what readers say*, never as a fact about the text. **Book pages return an empty shell to the fetcher** — read them in a browser. Reader-submitted quote text is unreliable as to exact wording and often duplicated under several ids; see `work/quote-index.md` |
+| [Goodreads Choice Awards](https://www.goodreads.com/choiceawards/best-fantasy-books-2022), and Goodreads' own rating counts | Nominations and results for the award Goodreads runs; the aggregate rating and rating/review counts it computes | All 3 | `definitive` **for facts about Goodreads itself**, and `low` for everything else, unchanged. Added 2026-09-21 — see the licensing note below |
 
 ### What each tier licenses
 
@@ -46,6 +47,14 @@ document exists to prevent.
 - `medium-high` or `medium` x2 independent → publishable **only if** hedged
   ("widely reported as", "according to fan documentation") **and** logged in the
   uncertain-facts queue for owner verification.
+- **Platform self-reported data** — added 2026-09-21. A platform is the primary
+  record for its own operations: the award it runs, the count it computes, the
+  list it publishes. On those it outranks every secondary source, whatever tier
+  the rest of its content sits at. Two conditions come with it. **Date every
+  number**, because a live metric is wrong the moment it is written down, and
+  publish it rounded rather than exact. And **keep the scope narrow**: a platform
+  is definitive about itself and no better than its own tier about anything else.
+  Goodreads settles that it nominated a book; it settles nothing about the book.
 - `medium-low` / `low` alone → never publishable. Lead only.
 - Anything sourced solely to the Fandom wiki → never publishable as fact.
 
@@ -117,12 +126,18 @@ genre, regardless of how confident you feel:
 - Dialogue or narration of any kind, quoted or reconstructed
 - Specific magical mechanics beyond what a cited source states
 - Publication dates, page counts, ISBNs, printing details, sales figures
-- Award wins, nominations, bestseller-list placements
+- Award wins, nominations, bestseller-list placements, star ratings and rating counts
 - Adaptation details: cast, showrunner, network commitments, release windows
 - Anything at all about Book 3 beyond the publisher's own blurb
 
 If a page seems to need one of these, it goes to the uncertain queue, or the page
 gets written without it.
+
+The ban is on *producing* these, not on reporting them. An award nomination
+fetched from the body that gives the award, or from publisher copy, is a sourced
+claim and belongs in the ledger (`c-039`). The same nomination recalled rather
+than fetched is exactly the failure this list describes, and the two feel
+identical from the inside. Fetch it.
 
 ## The character roster — verified 2026-09-20
 

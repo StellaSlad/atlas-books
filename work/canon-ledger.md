@@ -12,6 +12,8 @@ confident-sounding claim.
 flag it here rather than silently editing the site.
 
 **Stage 1 run:** 2026-09-20. All sources accessed that date.
+**Stage 1b:** 2026-09-21. Three reception entries added (`c-039`-`c-041`)
+from platform data; those sources accessed 2026-09-21.
 
 ---
 
@@ -71,6 +73,14 @@ flag it here rather than silently editing the site.
    from the interview are single-source by nature. Rather than stretch the
    two-source rule or drop the interview material — which is the strongest
    content on the site — intent claims are published as explicit attributions.
+3. **The source table had no room for a platform's data about itself.** Added
+   2026-09-21. Goodreads is listed as `low`, "usable only to describe *what
+   readers say*, never as a fact about the text" — written with reader opinion in
+   mind. It does not cover the Goodreads Choice Awards, which Goodreads runs, or
+   the rating counts Goodreads computes. On those, Goodreads is the primary
+   record and nothing else can outrank it. Splitting the row rather than raising
+   it keeps the original restriction exactly where it belongs: on claims about
+   the books. See `c-039` and `c-041`, and the amended row in `docs/02`.
 
 ---
 
@@ -955,3 +965,107 @@ both German translators. Umbriel and Sperling do not name theirs on the pages
 fetched; retailer listings credit Natalia Navarro Díaz (Spanish) and Roberta
 Verde (Italian), but retailers are not in the source table.
 
+
+---
+
+## Stage 1b — added 2026-09-21
+
+Three entries about *platform data*: facts about Goodreads rather than facts
+about the text. See amendment 3 under "Protocol amendments" above for why the
+source table needed extending before these could be written.
+
+---
+
+### c-039 — Goodreads Choice Award nomination
+
+**Claim:** *The Atlas Six* was a nominee in the Fantasy category of the 2022
+Goodreads Choice Awards. It did not win; *House of Sky and Breath* by Sarah J.
+Maas took the category.
+
+**Category:** reception
+
+**Sources:**
+- `definitive` [Goodreads — Best Fantasy 2022](https://www.goodreads.com/choiceawards/best-fantasy-books-2022) — 2026-09-21 — the book appears in the Fantasy nominee list; the awarding body is the source for its own award
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-21 — publisher copy reads "A Goodreads Best Fantasy Choice Award Nominee"
+
+**Confidence:** publishable
+
+**Notes:** Raised by the owner, who had it right. Two independent sources, so it
+clears the bar without relying on that.
+
+**Say "nominee", never "winner", and always with the year.** The awards run
+annually; an undated "Goodreads Choice Award nominee" reads as a current claim.
+
+**The vote count is recorded but not published.** The category page showed 57,401
+votes for the book, fourth-highest in a field of twenty. That is one source, it
+is a number, and a relative placing among nominees is not something Goodreads
+declares — it is inferred from a vote list. Protocol treats both as high-risk.
+State the nomination; leave the arithmetic alone.
+
+**Supersedes nothing, but note the neighbour:** `c-018` already carries the
+*New York Times* bestseller claim, with the same instruction not to state the
+rank. Same shape of problem, same answer.
+
+---
+
+### c-040 — Other accolades in publisher copy
+
+**Claim:** Macmillan's copy for *The Atlas Six* also lists a *Vulture* Best
+Fantasy Novel of 2022 selection and an Amazon Best Books of the Year listing.
+
+**Category:** reception
+
+**Sources:**
+- `high` [Macmillan](https://academic.macmillan.com/academictrade/9781250854544/theatlassix) — 2026-09-21 — "A Vulture Best Fantasy Novel of 2022", "Amazon.com Best Books of the Year"
+
+**Confidence:** attributed
+
+**Notes:** Publisher marketing describing its own book, which the source table
+licenses as `attributed` and nothing more. **Not yet checked against Vulture or
+Amazon**, and the Amazon line is incomplete in the copy fetched — a "Best Books
+of the Year" listing has a category and often a rank, neither of which is stated.
+
+To upgrade either to publishable, fetch the original list. Until then, if these
+appear at all they appear as "the publisher lists it among…", and the *Vulture*
+one is the better prospect: an editorial year-end list from a named publication
+is checkable, where Amazon's is not reliably archived.
+
+---
+
+### c-041 — Goodreads rating and volume, as a dated snapshot
+
+**Claim:** On 2026-09-21 the Goodreads page for *The Atlas Six* showed an average
+rating of 3.53 from 289,686 ratings, with 45,723 written reviews.
+
+**Category:** reception
+
+**Sources:**
+- owner observation of the Goodreads book page — 2026-09-21 — the figures above
+
+**Confidence:** hedged — publishable only rounded and dated
+
+**Notes:** **I could not verify this.** `book/show/50520939` returns an empty
+shell to the fetcher, as the Stage 1 run also found for Goodreads pages generally.
+The figures rest entirely on the owner reading the page, and the owner is
+`definitive` for the books, not for a website's metrics — the same limit recorded
+under `c-038`.
+
+**These numbers decay.** They were rising on the day they were taken and will not
+match by the time anyone reads the page. Rules for using them:
+
+- Round, and date: "around 290,000 ratings, averaging about 3.5 (September 2026)".
+- Never publish the exact integers. A precise figure claims a currency the site
+  cannot maintain, and 289,686 will be wrong within a week.
+- Re-check before any page that leans on them ships, and re-date this entry.
+
+**Why it is worth keeping at all:** the interesting fact is not the volume, it is
+the gap between them. A book with a quarter of a million ratings averaging ~3.5
+is both a genuine phenomenon and genuinely divisive — that is a low average for a
+bestseller with this profile, and roughly one reader in six wrote a review, which
+is a high engagement ratio. The site already argues the divisiveness from reviews
+(`c-028`, `/analysis/is-anyone-meant-to-be-likeable`). This is the same claim in
+aggregate form, and it supports the page rather than duplicating it.
+
+**What it may not be used for:** anything about the text. Goodreads remains `low`
+as a fact source about the books, and an average rating is not evidence about
+quality, only about reception.
