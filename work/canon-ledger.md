@@ -1040,15 +1040,30 @@ rating of 3.53 from 289,686 ratings, with 45,723 written reviews.
 **Category:** reception
 
 **Sources:**
-- owner observation of the Goodreads book page — 2026-09-21 — the figures above
+- `definitive` [Goodreads — The Atlas Six](https://www.goodreads.com/book/show/50520939-the-atlas-six) — 2026-09-21 — read in a browser: average, rating count, review count and the full star distribution
+- owner observation of the same page — 2026-09-21 — the same three figures, arrived at independently
 
-**Confidence:** hedged — publishable only rounded and dated
+**Confidence:** publishable, rounded and dated. Never as exact integers.
 
-**Notes:** **I could not verify this.** `book/show/50520939` returns an empty
-shell to the fetcher, as the Stage 1 run also found for Goodreads pages generally.
-The figures rest entirely on the owner reading the page, and the owner is
-`definitive` for the books, not for a website's metrics — the same limit recorded
-under `c-038`.
+**Star distribution, which is the better fact than the average:**
+
+| Stars | Ratings | Share |
+| --- | --- | --- |
+| 5 | 54,879 | 18% |
+| 4 | 103,401 | 35% |
+| 3 | 85,273 | 29% |
+| 2 | 33,356 | 11% |
+| 1 | 12,777 | 4% |
+
+**Upgraded from `hedged` on 2026-09-21, same day it was raised.** The plain
+fetcher gets an empty shell from this page — the Stage 1 finding for Goodreads
+generally — but that is JavaScript rendering, not an access wall: the page loads
+normally in a browser with **no account and no login**. Worth knowing for every
+other Goodreads page this site might need.
+
+The owner's three figures matched the page exactly. The `c-038` caveat about
+owner knowledge not extending to a website's metrics no longer bites, because the
+site's own page is now the source rather than a report of it.
 
 **These numbers decay.** They were rising on the day they were taken and will not
 match by the time anyone reads the page. Rules for using them:
@@ -1062,7 +1077,13 @@ match by the time anyone reads the page. Rules for using them:
 the gap between them. A book with a quarter of a million ratings averaging ~3.5
 is both a genuine phenomenon and genuinely divisive — that is a low average for a
 bestseller with this profile, and roughly one reader in six wrote a review, which
-is a high engagement ratio. The site already argues the divisiveness from reviews
+is a high engagement ratio.
+
+The distribution says it more precisely than the average does. A little over half
+the ratings are 4 or 5 stars, but **15% sit at 1 or 2** — nearly one rating in
+seven is actively negative, and the largest single band is 4 stars rather than 5.
+That is the shape of a book people argue about, not one they mildly like, and it
+is a stronger foundation for the page than "3.53" is. The site already argues the divisiveness from reviews
 (`c-028`, `/analysis/is-anyone-meant-to-be-likeable`). This is the same claim in
 aggregate form, and it supports the page rather than duplicating it.
 
