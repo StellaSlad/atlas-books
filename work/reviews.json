@@ -11,7 +11,7 @@
       "Structure is the guard: a record with fields cannot smuggle prose. Keep it that way. Do not add a 'summary' or 'excerpt' field.",
       "Tier is unchanged by archiving. Thirty saved blog reviews are still low tier and still cannot meet the two-source minimum in docs/02.",
       "A reader review supports claims about what readers say. It never supports a claim about the text.",
-      "status gates publication, not drafting. An agent may draft from an unread review; the claim waits for owner review. See docs/02, 'What owner review of a third-party source settles'.",
+      "status gates publication, not drafting. An agent may draft from an unread review; the claim waits for owner review. See docs/02, 'Third-party sources: a different question, a different gate'.",
       "Reader entries carry no handle. Identity stays in the archive file. Professional entries carry outlet and byline, because that is how a review is properly cited."
     ],
     "status_values": {
@@ -26,10 +26,37 @@
       "professional": "Editorially reviewed publication. Tier per the docs/02 source table.",
       "reader": "Individual reader on a platform. Low tier by definition, and evidence only of reader sentiment."
     },
-    "sampling_note": "A sentiment claim is a claim about a sample. Every reader entry records selection: where it sat, in which sort order, on what date. Goodreads' default sort is not chronological or random, so 'the top reviews' is a specific and non-neutral slice. Say so on any page that counts them.",
     "counting_note": "The point of the structure is arithmetic. 'Nine of fourteen reviews name the same complaint' is a stronger and more honest sentence than any single review yields, and it is only available if criticisms use consistent labels. Reuse an existing label rather than coining a synonym."
   },
-
+  "sample": {
+    "captured": "2026-09-21",
+    "n_reader": 20,
+    "population_distribution": {
+      "5": "18%",
+      "4": "35%",
+      "3": "29%",
+      "2": "11%",
+      "1": "4%"
+    },
+    "sample_distribution": {
+      "5": 4,
+      "4": 7,
+      "3": 6,
+      "2": 2,
+      "1": 1
+    },
+    "design": "Stratified to match the population's star distribution, rather than taking the reviews Goodreads shows first.",
+    "why_stratified": "Goodreads' default sort is 'Popular reviews', and its first 30 cards ran 37% at one or two stars against 15% in the population. Sampling the default sort would have over-represented negative reviews by about 2.5x.",
+    "method": "No star filter is available to a logged-out reader: the filter panel offers sort order, edition and language only, and the star bars do nothing when clicked. Bands were filled by hand from two slices -- the popular sort, then the newest-first sort for the 4-star and 3-star slots the first slice could not fill.",
+    "known_biases": [
+      "Reviews under ~300 characters were skipped, so the sample favours readers who explain themselves and excludes one-line raves and one-line pans.",
+      "Slice B is 'newest first', so seven entries are from the days around the capture date and are not comparable in visibility to the popular-sort entries.",
+      "gr-r-007 is a published author writing in blurb register. Exclude it from sentiment tallies or say it is included.",
+      "Goodreads has no half stars. Three reviewers state a different rating in their text than the card records (see stars_stated), all rounding upward except one who says 3 feels too low.",
+      "At least two negative reviewers read the self-published edition rather than the Tor release, and both editions share one rating pool."
+    ],
+    "how_to_describe_on_site": "'Of twenty Goodreads reviews sampled to match the book's star distribution in September 2026...' -- never 'readers say'."
+  },
   "labels": {
     "criticisms": [
       "characters-unlikeable",
@@ -39,9 +66,19 @@
       "plot-thin",
       "pacing-slow",
       "pov-uneven",
+      "multiple-pov-confusing",
       "arc-unconvincing",
       "worldbuilding-underexplained",
-      "ending-unresolved"
+      "premise-underused",
+      "second-half-drags",
+      "telling-not-showing",
+      "ending-unearned",
+      "ending-predictable",
+      "info-dump-ending",
+      "subplots-abandoned",
+      "description-repetitive",
+      "hype-mismatch",
+      "density"
     ],
     "praises": [
       "prose-quality",
@@ -49,12 +86,15 @@
       "atmosphere",
       "dark-academia-delivery",
       "character-interiority",
+      "characters-morally-grey",
       "readability",
       "ideas-ambitious",
-      "dynamics-between-characters"
+      "dynamics-between-characters",
+      "multiple-pov-effective",
+      "magic-system-scientific",
+      "banter"
     ]
   },
-
   "reviews": [
     {
       "id": "pw-atlas6",
@@ -69,12 +109,16 @@
       "sentiment": "mixed",
       "stars": null,
       "praises": [],
-      "criticisms": ["plot-thin"],
+      "criticisms": [
+        "plot-thin"
+      ],
       "findings": [
         "Favours cerebral and emotional beats over action.",
         "Appeal judged strongest for readers already inclined to dark academia."
       ],
-      "supports_claims": ["c-028"],
+      "supports_claims": [
+        "c-028"
+      ],
       "status": "derived-from-ledger",
       "selection": "Named in the docs/02 source table.",
       "owner_notes": ""
@@ -91,13 +135,18 @@
       "archive": null,
       "sentiment": "positive",
       "stars": null,
-      "praises": ["readability"],
+      "praises": [
+        "readability"
+      ],
       "criticisms": [],
       "findings": [
         "Broadly positive.",
         "Notes the book's TikTok origin as part of its story."
       ],
-      "supports_claims": ["c-028", "c-022"],
+      "supports_claims": [
+        "c-028",
+        "c-022"
+      ],
       "status": "derived-from-ledger",
       "selection": "Named in the docs/02 source table.",
       "owner_notes": "Byline is Martini despite the URL slug naming Gary K. Wolfe. Blocks the plain fetcher with 403; retrieve in a browser. An archive copy would be worth having before the link rots."
@@ -117,7 +166,9 @@
       "praises": [],
       "criticisms": [],
       "findings": [],
-      "supports_claims": ["c-040"],
+      "supports_claims": [
+        "c-040"
+      ],
       "status": "unfetched",
       "selection": "Named in Macmillan's publisher copy as a best-fantasy-of-2022 selection; the original list has not been located.",
       "owner_notes": "Attributed only until the list itself is found. Finding it would upgrade half of c-040."
@@ -126,14 +177,13 @@
       "id": "gr-r-001",
       "kind": "reader",
       "outlet": "Goodreads",
-      "byline": null,
-      "url": null,
+      "language": "en",
       "published": "2021-11-07",
       "fetched": "2026-09-21",
       "tier": "low",
       "archive": "gr-r-001.md",
       "sentiment": "negative",
-      "stars": null,
+      "stars": 1,
       "praises": [],
       "criticisms": [
         "characters-unlikeable",
@@ -148,13 +198,547 @@
         "Holds that every character speaks in the same aphoristic register regardless of who is talking.",
         "Reads the aphorisms as decorative rather than load-bearing: they do not follow from the conversation they sit in.",
         "Judges the cast insufficiently differentiated, with POV time distributed unevenly across the six.",
-        "Finds the central competition under-plotted relative to how the book is framed.",
-        "Objects to a corruption arc on the grounds that the steps into it are not shown."
+        "Finds the central competition under-plotted relative to how the book is framed."
       ],
       "supports_claims": [],
       "status": "fetched",
-      "selection": "Goodreads community reviews, book/show/50520939, first position in the default sort, read 2026-09-21. Default sort is neither chronological nor random.",
-      "owner_notes": "AWAITING OWNER READ. Note for that read: this review quotes the novel repeatedly, and four of its quotations match q-005, q-014, q-022 and q-029 in work/quote-index.md. The q-029 match matters — it is one of the two quotes whose Goodreads book id was not Book 1's, and a Book 1 review quoting it is corroboration that it belongs to Book 1."
+      "selection": "Popular sort, position 1, 2026-09-21.",
+      "owner_notes": "AWAITING OWNER READ. Star rating was unknown at first capture and is now confirmed as 1 from the card. This review quotes the novel four times, matching q-005, q-014, q-022 and q-029; the q-029 match is corroboration that the line is from Book 1."
+    },
+    {
+      "id": "gr-r-002",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-04-15",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 5,
+      "praises": [
+        "ideas-ambitious",
+        "atmosphere"
+      ],
+      "criticisms": [],
+      "findings": [
+        "Reports being unable to say what the book is about while rating it top marks.",
+        "Frames the absence of a summarisable plot as part of the appeal rather than a fault."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 924 likes.",
+      "owner_notes": "Note the symmetry with gr-r-001 and gr-r-010: three readers agree the plot is hard to summarise and disagree entirely about whether that is a flaw."
+    },
+    {
+      "id": "gr-r-003",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-06-22",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "negative",
+      "stars": 2,
+      "praises": [
+        "ideas-ambitious"
+      ],
+      "criticisms": [
+        "hype-mismatch",
+        "arc-unconvincing"
+      ],
+      "findings": [
+        "States explicitly that they read the self-published edition and cannot speak to the Tor release.",
+        "Holds that of the book's stated themes only the treatment of time pays off, and credits the ending for drawing that together.",
+        "Came to it through BookTok and social recommendation, and measures it against that."
+      ],
+      "supports_claims": [
+        "c-022"
+      ],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 1,221 likes.",
+      "owner_notes": "The edition caveat is the important part. See sample.known_biases and uf-010."
+    },
+    {
+      "id": "gr-r-004",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2022-01-06",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "negative",
+      "stars": 2,
+      "praises": [],
+      "criticisms": [
+        "hype-mismatch"
+      ],
+      "findings": [
+        "Reads it explicitly as dark academia measured against Donna Tartt and Ninth House, and finds it short of both.",
+        "Notes unprompted that it is not young adult, contrary to how it is often shelved.",
+        "Refers to having waited for a revised version, implying the self-published text was the point of comparison."
+      ],
+      "supports_claims": [
+        "c-019",
+        "c-030",
+        "c-032"
+      ],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 1,166 likes.",
+      "owner_notes": "AWAITING OWNER READ. Capture is truncated mid-sentence before the specifics; the criticisms list is thin on purpose. Directly relevant to /compared/the-secret-history and /compared/ninth-house."
+    },
+    {
+      "id": "gr-r-005",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-10-20",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 4,
+      "stars_stated": 4.5,
+      "praises": [
+        "dynamics-between-characters",
+        "character-interiority",
+        "characters-morally-grey"
+      ],
+      "criticisms": [],
+      "findings": [
+        "Values the cast as individuals and gives a one-line read on each of the six.",
+        "Reads the group through queer attraction between the characters.",
+        "Anticipates a corruption arc for one character in the sequel."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 2,125 likes -- the most-liked review in the sample.",
+      "owner_notes": ""
+    },
+    {
+      "id": "gr-r-006",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-12-03",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "mixed",
+      "stars": 3,
+      "praises": [
+        "premise-strong"
+      ],
+      "criticisms": [
+        "characters-unlikeable",
+        "telling-not-showing",
+        "plot-thin"
+      ],
+      "findings": [
+        "Calls the rating generous and the experience frustrating.",
+        "Separates an interesting magic system from an unfocused story.",
+        "Distinguishes unlikeable done well from unlikeable done badly, and places this book in the second.",
+        "Would continue the series conditionally, on the sequel's reviews."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 1,321 likes.",
+      "owner_notes": ""
+    },
+    {
+      "id": "gr-r-007",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-12-03",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 5,
+      "praises": [
+        "dynamics-between-characters",
+        "readability"
+      ],
+      "criticisms": [],
+      "findings": [
+        "Endorsement written in two registers, one blurb-like and one as a fan of a specific pairing."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 1,375 likes.",
+      "owner_notes": "Written by a published novelist in cover-quote register. Closer to an endorsement than a reader assessment -- exclude from tallies or say it is included."
+    },
+    {
+      "id": "gr-r-008",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-12-04",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 4,
+      "stars_stated": 3.5,
+      "praises": [
+        "magic-system-scientific",
+        "characters-morally-grey",
+        "character-interiority"
+      ],
+      "criticisms": [
+        "pacing-slow",
+        "hype-mismatch"
+      ],
+      "findings": [
+        "Credits the magic system's scientific framing with strengthening the dark academia register.",
+        "Holds the characters complex but not likeable, and treats that as a virtue.",
+        "Names pacing as the single thing they would change, and the book as wholly character-driven.",
+        "Says they do not understand the scale of the hype while still enjoying it."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 496 likes.",
+      "owner_notes": "Compares it favourably to A Deadly Education -- a comparison title the site does not currently cover."
+    },
+    {
+      "id": "gr-r-009",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2022-01-15",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "mixed",
+      "stars": 3,
+      "praises": [
+        "premise-strong"
+      ],
+      "criticisms": [
+        "pacing-slow",
+        "characters-unlikeable"
+      ],
+      "findings": [
+        "Arrived expecting to rate it five stars on premise alone.",
+        "Distinguishes slow-burn from simply slow, and places the book in the second.",
+        "Found most of the six irritating, with two exceptions."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 413 likes.",
+      "owner_notes": ""
+    },
+    {
+      "id": "gr-r-010",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2022-05-22",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "mixed",
+      "stars": 3,
+      "praises": [],
+      "criticisms": [
+        "style-pretentious",
+        "plot-thin",
+        "worldbuilding-underexplained",
+        "subplots-abandoned"
+      ],
+      "findings": [
+        "Openly undecided between loving it and disliking it.",
+        "Reports finishing the book unable to say what it was about.",
+        "Names two subplots raised and dropped, on overpopulation and on the perception of time.",
+        "Holds that the classes and the magic are described too thinly to follow."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 366 likes.",
+      "owner_notes": "The most specific negative in the sample and the most useful for /analysis/how-realistically-does-it-show-academics, which argues about exactly this thinness."
+    },
+    {
+      "id": "gr-r-011",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-10-17",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 5,
+      "praises": [
+        "dark-academia-delivery",
+        "atmosphere",
+        "characters-morally-grey"
+      ],
+      "criticisms": [
+        "ending-predictable",
+        "description-repetitive"
+      ],
+      "findings": [
+        "Reads the pretension as deliberate register rather than as a flaw, because the characters would speak that way.",
+        "Credits sustained wariness between the characters for the book's grit.",
+        "Faults repetition in character description, and says it telegraphed the ending."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 340 likes.",
+      "owner_notes": "Deliberately carries no label for the pretension: gr-r-011 reads it as intended register, gr-r-001 and gr-r-010 attack it as a flaw. Decide whether that stance deserves its own praise label before the next capture -- it is the crux of the book's divisiveness."
+    },
+    {
+      "id": "gr-r-012",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-08-14",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 4,
+      "praises": [
+        "readability"
+      ],
+      "criticisms": [],
+      "findings": [
+        "The second half is what won them over."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 335 likes.",
+      "owner_notes": "Thin review, kept because it is the exact inverse of gr-r-016, for whom the second half is where the book lost its grip."
+    },
+    {
+      "id": "gr-r-013",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2021-02-20",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 5,
+      "praises": [
+        "ideas-ambitious",
+        "multiple-pov-effective",
+        "dynamics-between-characters",
+        "character-interiority",
+        "prose-quality"
+      ],
+      "criticisms": [],
+      "findings": [
+        "Holds the six voices distinct enough that the POV is never in doubt.",
+        "Values the philosophical and physics material as executed, not decorative.",
+        "Acknowledges the common complaint that there is no plot, and says it did not matter."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 305 likes.",
+      "owner_notes": "The direct contradiction of gr-r-001, which holds the voices indistinguishable and the philosophy decorative. Same two features, opposite verdicts."
+    },
+    {
+      "id": "gr-r-014",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "it",
+      "published": "2021-08-28",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "mixed",
+      "stars": 3,
+      "praises": [
+        "character-interiority",
+        "dark-academia-delivery"
+      ],
+      "criticisms": [
+        "worldbuilding-underexplained",
+        "arc-unconvincing"
+      ],
+      "findings": [
+        "Reads the thin worldbuilding as a deliberate and efficient use of genre convention, freeing space for the characters.",
+        "Holds that the characters' points of view carry the story and little else is given room.",
+        "Faults specific plot turns as needing more explanation than they get."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Popular sort, 2026-09-21. 229 likes. Italian.",
+      "owner_notes": "The most analytically framed review in the sample: it identifies the same thinness gr-r-010 attacks and argues it is a choice rather than a failure."
+    },
+    {
+      "id": "gr-r-015",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2026-09-19",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 4,
+      "praises": [
+        "premise-strong",
+        "dynamics-between-characters"
+      ],
+      "criticisms": [
+        "density"
+      ],
+      "findings": [
+        "Found the more academic passages harder going than the rest.",
+        "Intends to continue the series."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Newest-first sort, 2026-09-21.",
+      "owner_notes": ""
+    },
+    {
+      "id": "gr-r-016",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2026-09-19",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "mixed",
+      "stars": 3,
+      "praises": [
+        "banter",
+        "premise-strong",
+        "character-interiority"
+      ],
+      "criticisms": [
+        "second-half-drags",
+        "premise-underused",
+        "info-dump-ending"
+      ],
+      "findings": [
+        "Hooked by the first half's controlled release of information, lost by the second.",
+        "Holds that the archive premise is set up and then not used.",
+        "Faults the closing chapters for delivering reveals in bulk."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Newest-first sort, 2026-09-21.",
+      "owner_notes": "Quotes a line about forbidden knowledge that is not in work/quote-index.md. Worth adding if it can be located."
+    },
+    {
+      "id": "gr-r-017",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2026-09-18",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 4,
+      "praises": [
+        "multiple-pov-effective",
+        "magic-system-scientific",
+        "dynamics-between-characters"
+      ],
+      "criticisms": [],
+      "findings": [
+        "Reads the switching narrators as aiding the storytelling.",
+        "Takes the moments of confusion as deliberate withholding rather than as a failure."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Newest-first sort, 2026-09-21.",
+      "owner_notes": ""
+    },
+    {
+      "id": "gr-r-018",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2026-09-18",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 4,
+      "praises": [
+        "dynamics-between-characters",
+        "character-interiority"
+      ],
+      "criticisms": [
+        "ending-unearned"
+      ],
+      "findings": [
+        "Holds the ending unseeded by the rest of the book, and says it upends the world in a single chapter.",
+        "Rated four despite that, and defers a final view until the sequel."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Newest-first sort, 2026-09-21.",
+      "owner_notes": "Pairs with gr-r-011, who also faults the ending but for the opposite reason -- too predictable rather than unseeded."
+    },
+    {
+      "id": "gr-r-019",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "el",
+      "published": "2026-09-18",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "positive",
+      "stars": 4,
+      "praises": [
+        "magic-system-scientific",
+        "prose-quality",
+        "multiple-pov-effective",
+        "characters-morally-grey"
+      ],
+      "criticisms": [],
+      "findings": [
+        "Credits the magic system's link to the natural sciences as what makes it distinctive.",
+        "Holds the multiple POVs sustain interest without tiring the reader.",
+        "Names the deeply flawed protagonists as the book's strength, and the uncertainty about whom to like as lasting nearly to the end."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Newest-first sort, 2026-09-21. Greek.",
+      "owner_notes": ""
+    },
+    {
+      "id": "gr-r-020",
+      "kind": "reader",
+      "outlet": "Goodreads",
+      "language": "en",
+      "published": "2026-09-17",
+      "fetched": "2026-09-21",
+      "tier": "low",
+      "archive": "gr-capture-2026-09-21.md",
+      "sentiment": "mixed",
+      "stars": 3,
+      "stars_stated": "3, stated as too low, bordering 4",
+      "praises": [
+        "prose-quality",
+        "premise-strong",
+        "ideas-ambitious"
+      ],
+      "criticisms": [
+        "multiple-pov-confusing"
+      ],
+      "findings": [
+        "Separates a five-star premise from an execution that did not match it.",
+        "Holds that the number of narrators broke the connections between storylines.",
+        "Reports chapters ending just as investment in a perspective arrived."
+      ],
+      "supports_claims": [],
+      "status": "fetched",
+      "selection": "Newest-first sort, 2026-09-21.",
+      "owner_notes": ""
     }
   ]
 }

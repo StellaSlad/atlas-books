@@ -50,8 +50,19 @@ re-reading this file.
 ## File naming
 
 `<review-id>.md`, matching the `id` in `work/reviews.json`, so an entry and its
-evidence are one lookup apart. Each file opens with what was fetched, from where,
-and when.
+evidence are one lookup apart.
+
+A capture that takes many reviews in one pass may instead be one batch file,
+`<source>-capture-<date>.md`, with each review under an `### <review-id>` heading.
+Every entry's `archive` field names the file that holds it either way.
+
+Each file opens with what was fetched, from where, when, and **how much was
+truncated** — a capture cut at a character limit is not the review, and anything
+resting on a reviewer's full argument has to go back to the source.
+
+A batch file also carries the sampling record: how those reviews were selected,
+what the selection excludes, and any pattern noticed across them that is an
+observation about the sample rather than a finding from one review.
 
 ## Reader reviews and names
 
