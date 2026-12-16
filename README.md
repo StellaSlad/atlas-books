@@ -33,13 +33,6 @@ Astro is chosen partly for its content-collection schemas, which are used here t
 make the sourcing rule mechanical: a factual page without at least two cited
 sources fails the build.
 
-## Open blockers
-
-- Site name and domain are unchosen. Keyword research and a trademark search come
-  first — the config uses a marked placeholder until then.
-- *The Atlas Complex* (Book 3) content is limited to publisher-blurb level and
-  ships as a stub.
-
 ## Content rules
 
 No book text is reproduced. No official cover art or promotional images are used.
